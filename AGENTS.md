@@ -21,6 +21,7 @@ Bu dosya, bu klasörde çalışan yapay zekâ ajanının her oturumda uyması ge
 - Kaggle'da veri yolu sabit kodlanmamalıdır. Veri klasörü `/kaggle/input` altında aranarak bulunmalıdır (bkz. `notebooks/01_rsna_eda.ipynb`).
 - Yerel bilgisayarda yalnızca küçük örneklerle (birkaç düzine görüntü) test yapılır. Tam veri seti yerele indirilmez.
 - Teknoloji: Python 3.10+, PyTorch, torchvision, TorchXRayVision, pydicom, OpenCV, scikit-learn, pytorch-grad-cam, Streamlit.
+- Bu bilgisayar Windows'tur ve terminal PowerShell kullanır. Komutları `&&` ile birleştirme; her komutu ayrı çalıştır veya `;` kullan.
 
 ## Veri kuralları (asla ihlal etme)
 

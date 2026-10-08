@@ -16,5 +16,5 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ### 2026-10-08 · Muhammed · Proje deposu kuruldu
 - Ne denendi: Depo yapısı, ajan kuralları (AGENTS.md), rapor iskeleti ve ilk keşif notebook'u oluşturuldu.
-- Sonuç: TODO — notebook 01 Kaggle'da çalıştırılınca `results/eda/eda_summary.json` eklenecek.
-- Sonraki adım: RSNA görüntülerinin NIH hasta kimlikleriyle eşlenip eşlenemeyeceğini araştırmak (hasta bazlı bölme için).
+- Sonuç: Notebook 01 Kaggle'da çalıştırıldı. Çıktılar results/eda/ klasöründe. Toplam 26.684 görüntü var ve pozitif oran %22,5. AP çekimlerde pozitif oran %38,3, PA çekimlerde %9,3. Bu fark kısayol öğrenme riski oluşturuyor.
+- Sonraki adım: RSNA görüntülerinin NIH hasta kimlikleriyle eşlenip eşlenemeyeceğini araştırmak (hasta bazlı bölme için). Bölme yapılırken çekim yönü (AP/PA) dağılımı korunacak ve metrikler AP ve PA için ayrı raporlanacak.

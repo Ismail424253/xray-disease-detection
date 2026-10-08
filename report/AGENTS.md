@@ -13,6 +13,8 @@ Bu kurallar yalnızca `report/` klasöründe geçerlidir ve kök klasördeki `AG
 
 - Rapordaki her sayı `results/` klasöründeki bir dosyadan (örneğin `results/experiments.csv`, `results/eda/eda_summary.json`) alınır. Hangi dosyadan alındığı, sayının yanına HTML yorumu olarak yazılır: `<!-- source: results/eda/eda_summary.json -->`.
 - Henüz elde edilmemiş bir sonuç için asla tahmini veya örnek sayı yazılmaz. Bunun yerine `TODO(result): ...` yazılır.
+- Bir şekil veya görüntü hakkında açıklama yazmadan önce dosyayı mutlaka aç ve incele. Göremiyorsan tahmin etme, kullanıcıya sor.
+- Henüz yapılmamış bir işlemi yapılmış gibi yazma. Planlanan işler gelecek zamanla anlatılır.
 
 ## Kaynaklar
 
@@ -24,6 +26,7 @@ Bu kurallar yalnızca `report/` klasöründe geçerlidir ve kök klasördeki `AG
 
 - Ajanın yazdığı her taslak, ekip üyeleri tarafından okunup kendi cümleleriyle düzenlenecek bir taslaktır.
 - Ajan bir bölüme taslak yazdığında `report/ai_usage_log.md` dosyasına tarih, bölüm ve ne yaptığını tek satır olarak ekler. Bu kayıt, TÜBİTAK'ın üretken yapay zekâ kullanım beyanı ve bölümün kuralları için gereklidir.
+- `ai_usage_log.md` dosyasına kayıt eklerken araç adı olarak işi gerçekten yapan aracı ve modeli yaz, örneğin "Antigravity (Claude Sonnet 4.6)". Dosyadaki eski satırlardaki araç adlarını kopyalama.
 
 ## Bölümler ve sırası
 
