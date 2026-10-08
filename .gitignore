@@ -1,0 +1,25 @@
+# Data and model files are never committed
+data/raw/
+data/processed/
+*.dcm
+*.pth
+*.pt
+*.ckpt
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Kaggle credentials
+kaggle.json
+
+# Build outputs
+report/build/
+
+# OS / editor
+.DS_Store
+Thumbs.db

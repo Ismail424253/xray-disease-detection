@@ -1,0 +1,12 @@
+# Core (versions pinned once the first training run works)
+numpy
+pandas
+matplotlib
+pydicom
+opencv-python
+scikit-learn
+torch
+torchvision
+torchxrayvision
+grad-cam
+streamlit
