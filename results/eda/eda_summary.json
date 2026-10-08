@@ -1,0 +1,40 @@
+{
+  "label_rows": 30227,
+  "images": 26684,
+  "positive_images": 6012,
+  "negative_images": 20672,
+  "positive_rate": 0.2253,
+  "class_counts": {
+    "No Lung Opacity / Not Normal": 11821,
+    "Normal": 8851,
+    "Lung Opacity": 6012
+  },
+  "boxes_total": 9555,
+  "boxes_per_positive_image": {
+    "1": 2614,
+    "2": 3266,
+    "3": 119,
+    "4": 13
+  },
+  "dicom_files": 26684,
+  "labelled_without_file": 0,
+  "files_without_label": 0,
+  "headers_read": 26684,
+  "view_counts": {
+    "PA": 14511,
+    "AP": 12173
+  },
+  "positive_rate_by_view": {
+    "AP": 0.3831,
+    "PA": 0.0929
+  },
+  "sex_counts": {
+    "M": 15166,
+    "F": 11518
+  },
+  "age_median": 49.0,
+  "age_over_100": 5,
+  "image_sizes": {
+    "1024x1024": 26684
+  }
+}
