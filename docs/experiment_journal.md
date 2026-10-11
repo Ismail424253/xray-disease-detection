@@ -14,6 +14,11 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ---
 
+### 2026-10-11 · Muhammed · Hasta bazlı veri bölmesi
+- Ne denendi: Notebook 02 ile RSNA görüntüleri, RSNA'nın yayınladığı eşleme dosyası kullanılarak NIH'deki gerçek hasta numaralarına bağlandı. Veri, StratifiedGroupKFold (20 katman, tohum 42) ile hasta bazında ve etiket × çekim yönüne göre katmanlı olarak eğitim, doğrulama ve test setlerine bölündü.
+- Sonuç: 26.684 görüntünün tamamı eşleşti ve 11.452 farklı hastaya ait olduğu görüldü. Görüntülerin %73,4'ü birden fazla görüntüsü olan hastalardan geliyor. Setler: eğitim 18.322, doğrulama 4.164, test 4.198 görüntü. Hiçbir hasta iki sette yer almıyor. Dosyalar: data/splits/rsna_splits.csv ve results/splits/split_summary.json.
+- Ne öğrendik / sonraki adım: Rastgele bölme ciddi veri sızıntısına yol açardı. Test setindeki AP oranı (%48,4) eğitim setinden (%44,9) biraz yüksek; metrikler AP ve PA için ayrı raporlanacak. Test seti artık sabit. Sonraki adım: ön işleme ve ilk temel model.
+
 ### 2026-10-08 · Muhammed · Proje deposu kuruldu
 - Ne denendi: Depo yapısı, ajan kuralları (AGENTS.md), rapor iskeleti ve ilk keşif notebook'u oluşturuldu.
 - Sonuç: Notebook 01 Kaggle'da çalıştırıldı. Çıktılar results/eda/ klasöründe. Toplam 26.684 görüntü var ve pozitif oran %22,5. AP çekimlerde pozitif oran %38,3, PA çekimlerde %9,3. Bu fark kısayol öğrenme riski oluşturuyor.
