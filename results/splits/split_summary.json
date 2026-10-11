@@ -1,0 +1,52 @@
+{
+  "seed": 42,
+  "method": "StratifiedGroupKFold(n_splits=20); folds 0-2 test, 3-5 val, 6-19 train; groups = NIH patient; strata = target x view",
+  "mapping_records": 30000,
+  "mapping_columns_used": {
+    "rsna_id": "subset_img_id",
+    "nih_image": "img_id"
+  },
+  "images": 26684,
+  "images_matched_to_nih_patient": 26684,
+  "distinct_patients": 11452,
+  "patients_with_multiple_images": 4355,
+  "images_from_patients_with_multiple_images": 19587,
+  "max_images_per_patient": 65,
+  "splits": {
+    "train": {
+      "images": 18322,
+      "patients": 7979,
+      "share": 0.6866,
+      "positive_rate": 0.2251,
+      "ap_share": 0.4489
+    },
+    "val": {
+      "images": 4164,
+      "patients": 1743,
+      "share": 0.156,
+      "positive_rate": 0.2243,
+      "ap_share": 0.4606
+    },
+    "test": {
+      "images": 4198,
+      "patients": 1730,
+      "share": 0.1573,
+      "positive_rate": 0.227,
+      "ap_share": 0.4838
+    }
+  },
+  "positive_rate_by_view_and_split": {
+    "train": {
+      "AP": 0.387,
+      "PA": 0.0933
+    },
+    "val": {
+      "AP": 0.3717,
+      "PA": 0.0984
+    },
+    "test": {
+      "AP": 0.3781,
+      "PA": 0.0854
+    }
+  }
+}
