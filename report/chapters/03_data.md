@@ -84,4 +84,19 @@ All model selection, hyperparameter tuning, and decision-threshold optimisation 
 
 ## Preprocessing
 
-TODO: DICOM decoding, resizing, normalisation, CLAHE experiment.
+All 26,684 <!-- source: results/preprocessing/preprocessing_summary.json --> DICOM files were decoded with pydicom.
+Each pixel array was inspected for photometric interpretation and bit depth: images stored as MONOCHROME1 would have been intensity-inverted, and images not stored as 8-bit unsigned integers would have been rescaled; in practice, every image in the dataset was already MONOCHROME2 and uint8, so neither correction was applied. <!-- source: results/preprocessing/preprocessing_summary.json -->
+Each image was then resized from 1024 × 1024 to 512 × 512 using OpenCV with the INTER\_AREA interpolation method, which is well suited to downsampling.
+
+The resulting arrays were written as a single uint8 NumPy memory-mapped file of 7.0 GB, <!-- source: results/preprocessing/preprocessing_summary.json --> with row *i* of the array corresponding to row *i* of the image index table.
+Storing all images in this format avoids repeated DICOM decoding at training time.
+The 9,555 <!-- source: results/preprocessing/preprocessing_summary.json --> radiologist bounding boxes were rescaled proportionally to the 512 × 512 coordinate space.
+
+Two sanity checks were applied: no stored image was completely black, and 20 randomly chosen images, when converted again from their original DICOM files, were byte-for-byte identical to the stored arrays (0 mismatches). <!-- source: results/preprocessing/preprocessing_summary.json -->
+In addition, a visual comparison of original and resized images confirmed that the rescaled bounding boxes remain aligned with the image content (see figure below).
+The full procedure is implemented in `notebooks/03_rsna_preprocess_512.ipynb`.
+
+![Three randomly selected training images that each carry at least one bounding box, shown before resizing (left, 1024 × 1024) and after resizing (right, 512 × 512) with the boxes drawn at each resolution. The purpose of this figure is to confirm that the bounding boxes remain correctly aligned after the coordinate rescaling step.](../../results/preprocessing/fig_box_check.png)
+
+Intensity normalisation, contrast enhancement and data augmentation will be applied at training time and will be described in the Methods chapter.
+TODO(result): CLAHE experiment — compare training with and without CLAHE pre-processing on the validation AUROC.

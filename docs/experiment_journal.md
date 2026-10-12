@@ -14,6 +14,12 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ---
 
+### 2026-10-12 · Muhammed · Görüntüler 512 × 512'ye dönüştürüldü
+- Ne denendi: Notebook 03 ile 26.684 DICOM görüntüsü pydicom ile okundu, OpenCV INTER_AREA ile 512 × 512'ye küçültüldü ve tek bir uint8 NumPy bellek eşlemeli dosyasına yazıldı. 9.555 radyolog sınırlayıcı kutusu da yeni çözünürlüğe orantılı olarak ölçeklendi.
+- Ayarlar / kod sürümü (git commit): 1e260a9 (notebook 03 ve ağırlık kuralı), b663400 (ön işleme sonuçları)
+- Sonuç: results/preprocessing/preprocessing_summary.json — 26.684 görüntü, 7,0 GB çıktı, 0 siyah görüntü, 20 görüntüde 0 yeniden dönüşüm uyuşmazlığı.
+- Ne öğrendik / sonraki adım: Tüm görüntüler zaten MONOCHROME2 ve uint8'di; ek düzeltme gerekmedi. Sonraki adım: GPU'da ilk temel model eğitimi (ImageNet başlangıç ağırlıkları ile CheXpert ön eğitimli ağırlıkları karşılaştırması).
+
 ### 2026-10-11 · Muhammed · Hasta bazlı veri bölmesi
 - Ne denendi: Notebook 02 ile RSNA görüntüleri, RSNA'nın yayınladığı eşleme dosyası kullanılarak NIH'deki gerçek hasta numaralarına bağlandı. Veri, StratifiedGroupKFold (20 katman, tohum 42) ile hasta bazında ve etiket × çekim yönüne göre katmanlı olarak eğitim, doğrulama ve test setlerine bölündü.
 - Sonuç: 26.684 görüntünün tamamı eşleşti ve 11.452 farklı hastaya ait olduğu görüldü. Görüntülerin %73,4'ü birden fazla görüntüsü olan hastalardan geliyor. Setler: eğitim 18.322, doğrulama 4.164, test 4.198 görüntü. Hiçbir hasta iki sette yer almıyor. Dosyalar: data/splits/rsna_splits.csv ve results/splits/split_summary.json.
