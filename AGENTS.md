@@ -32,6 +32,13 @@ Bu dosya, bu klasörde çalışan yapay zekâ ajanının her oturumda uyması ge
 5. Veri artırmada dikey çevirme ve anatomik olarak gerçekçi olmayan bozulmalar kullanılmaz.
 6. Veri dosyaları (DICOM, PNG, model ağırlıkları) Git'e eklenmez.
 
+## Önceden eğitilmiş ağırlıklar (veri sızıntısı)
+
+- RSNA Pneumonia görüntüleri, NIH ChestX-ray14 veri setinin bir alt kümesidir. NIH ChestX-ray14 veya RSNA üzerinde eğitilmiş her model ağırlığı, bizim test görüntülerimizi daha önce görmüştür.
+- Bu yüzden TorchXRayVision'ın "densenet121-res224-all", "densenet121-res224-nih" ve "densenet121-res224-rsna" ağırlıkları bu projede YASAKTIR. Bu ağırlıklar hiçbir zaman önerilmez, indirilmez ve kullanılmaz.
+- İzin verilen başlangıç ağırlıkları şunlardır: torchvision ImageNet ağırlıkları ve TorchXRayVision'ın "densenet121-res224-chex", "densenet121-res224-mimic_ch", "densenet121-res224-mimic_nb" ve "densenet121-res224-pc" ağırlıkları.
+- Başka bir önceden eğitilmiş model kullanılmadan önce o modelin hangi veri setleriyle eğitildiği kontrol edilir ve ekibe sorulur.
+
 ## Deney kuralları
 
 - Her eğitim ve değerlendirme çalışması `src/experiment_log.py` içindeki `log_experiment()` ile `results/experiments.csv` dosyasına kaydedilir.
