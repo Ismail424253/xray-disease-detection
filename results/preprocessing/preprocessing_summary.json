@@ -1,0 +1,28 @@
+{
+  "images": 26684,
+  "output_shape": [
+    26684,
+    512,
+    512
+  ],
+  "dtype": "uint8",
+  "file_size_gb": 7.0,
+  "resize_method": "cv2.INTER_AREA",
+  "original_sizes": {
+    "1024x1024": 26684
+  },
+  "photometric": {
+    "MONOCHROME2": 26684
+  },
+  "stored_dtype": {
+    "uint8": 26684
+  },
+  "boxes": 9555,
+  "completely_black_images": 0,
+  "reconversion_check": {
+    "images": 20,
+    "mismatches": 0
+  },
+  "minutes": 3.0,
+  "workers": 4
+}
