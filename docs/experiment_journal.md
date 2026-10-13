@@ -14,6 +14,12 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ---
 
+### 2026-10-13 · Muhammed · İlk model: ImageNet ve CheXpert başlangıcı karşılaştırıldı
+- Ne denendi: Notebook 04 ile DenseNet-121 modelinde ImageNet ve CheXpert başlangıç ağırlıkları karşılaştırıldı. Test setine dokunulmadan yalnızca eğitim ve doğrulama setleri kullanıldı.
+- Ayarlar / kod sürümü (git commit): 4edb108 (kod), 067218f (sonuçlar)
+- Sonuç: results/baseline/metrics.json ve results/experiments.csv içindeki iki satır.
+- Ne öğrendik / sonraki adım: Doğrulama setinde ImageNet başlangıcı biraz daha iyi sonuç verdi ve erken durdurma sayesinde yarı sürede bitti (tur başına süre iki modelde de benzer). ImageNet koşusu 3. epoch'tan sonra aşırı öğrenmeye (overfitting) girdi; sonuç tek bir tohumdan (seed 42) elde edildi. Sonraki adım: ImageNet başlangıcı ile yola devam etmek; daha yüksek girdi çözünürlüğü ve daha güçlü düzenlileştirme denemek.
+
 ### 2026-10-12 · Muhammed · Görüntüler 512 × 512'ye dönüştürüldü
 - Ne denendi: Notebook 03 ile 26.684 DICOM görüntüsü pydicom ile okundu, OpenCV INTER_AREA ile 512 × 512'ye küçültüldü ve tek bir uint8 NumPy bellek eşlemeli dosyasına yazıldı. 9.555 radyolog sınırlayıcı kutusu da yeni çözünürlüğe orantılı olarak ölçeklendi.
 - Ayarlar / kod sürümü (git commit): 1e260a9 (notebook 03 ve ağırlık kuralı), b663400 (ön işleme sonuçları)

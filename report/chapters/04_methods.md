@@ -1,14 +1,55 @@
 <!-- When to write: November–December 2026, as experiments finish. -->
+
 # Methods
 
 ## Model Architectures
 
-TODO: Architectures compared and pretrained weights used.
+The baseline experiment uses DenseNet-121 [@huang2017densely] as the backbone.
+The convolutional part of a pretrained network is retained; a ReLU activation, global average pooling and a new linear layer with a single output (the pneumonia logit) are appended.
+Both runs described below share this architecture exactly; only the initial weights differ.
+
+**Initialisation 1 — ImageNet.**
+The network is initialised with the torchvision `IMAGENET1K_V1` weights [@deng2009imagenet].
+Because the weights expect three-channel input, each single-channel radiograph is copied to three channels and normalised with the ImageNet channel mean and standard deviation.
+
+**Initialisation 2 — CheXpert.**
+The network is initialised with the TorchXRayVision weights `densenet121-res224-chex` [@cohen2022torchxrayvision], pretrained on CheXpert [@irvin2019chexpert].
+The library expects a single input channel with intensities scaled to \[−1024, 1024\], and this convention is followed here.
+
+TorchXRayVision weights trained on NIH ChestX-ray14 or on the RSNA Pneumonia Detection Challenge data (weight keys `densenet121-res224-all`, `densenet121-res224-nih` and `densenet121-res224-rsna`) were deliberately excluded.
+The RSNA images are a subset of NIH ChestX-ray14 [@rsna2018challenge], so those weights have already been exposed to images that appear in our test split; using them would constitute a form of data leakage.
 
 ## Training Setup
 
-TODO: Loss functions, optimiser, learning rate, augmentation, epochs, hardware.
+Images were loaded from the stored 512 × 512 arrays and resized to 224 × 224 at training time using area interpolation, matching the input resolution expected by the CheXpert weights.
+The same input size was used for both initialisations so that the comparison is fair.
+Only training and validation images were read; the test images were not accessed at any point during this experiment. <!-- source: results/baseline/metrics.json -->
+
+The loss function was binary cross-entropy with logits without class weighting.
+The optimiser was AdamW [@loshchilov2019decoupled] with a learning rate of 1 × 10⁻⁴, <!-- source: results/baseline/metrics.json -->
+weight decay of 1 × 10⁻⁵ <!-- source: results/baseline/metrics.json --> and a batch size of 64. <!-- source: results/baseline/metrics.json -->
+The learning-rate schedule followed the one-cycle policy with a 10% linear warm-up phase and cosine decay [@smith2019superconvergence]. <!-- source: results/baseline/metrics.json -->
+
+Training ran for at most 12 epochs. <!-- source: results/baseline/metrics.json -->
+Early stopping halted training when the validation AUROC did not improve for 3 consecutive epochs; <!-- source: results/baseline/metrics.json -->
+the weights of the epoch with the highest validation AUROC were restored for evaluation.
+
+The following augmentations were applied to training images only: random rotation of up to ±10°, random scaling between 0.9 and 1.1, random translation of up to 5% of the image width, random brightness change of up to ±0.05 and a random contrast factor between 0.9 and 1.1 (intensities in \[0, 1\]). <!-- source: results/baseline/metrics.json -->
+Horizontal and vertical flipping were not used, because a mirrored chest radiograph is anatomically unrealistic.
+
+Training used automatic mixed precision with a fixed random seed of 42 on a single NVIDIA Tesla T4 GPU on Kaggle. <!-- source: results/baseline/metrics.json -->
+Library versions: PyTorch 2.11.0+cu128, torchvision 0.26.0+cu128, TorchXRayVision 1.5.5. <!-- source: results/baseline/metrics.json -->
+The full procedure is implemented in `notebooks/04_rsna_baseline_densenet121.ipynb`.
 
 ## Evaluation Metrics
 
-TODO: AUROC, sensitivity, specificity, F1, threshold selection on the validation set, bootstrap confidence intervals.
+AUROC is the primary metric; the area under the precision-recall curve (AUPRC) is also reported.
+
+Because the positive rate differs substantially between AP and PA images (see the Data chapter), AUROC is computed separately within AP images and within PA images in addition to the overall figure.
+As a reference for shortcut learning, we also report the AUROC obtained by using the view position alone as the predictor (AP = 1, PA = 0).
+
+95% confidence intervals are computed by bootstrap with 1,000 resamples [@efron1993bootstrap]. <!-- source: results/baseline/metrics.json -->
+Patients, not individual images, are the resampling unit, because images from the same patient are not independent.
+The same set of bootstrap resamples is applied to both models, which yields a paired confidence interval for the difference between their AUROCs.
+
+TODO(result): sensitivity, specificity, F1 and the decision threshold (chosen on the validation set only) for the final model.
