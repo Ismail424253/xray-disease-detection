@@ -1,0 +1,127 @@
+{
+  "split_used": "validation (test split not loaded)",
+  "train_images": 18322,
+  "val_images": 4164,
+  "val_patients": 1743,
+  "bootstrap": {
+    "resamples": 1000,
+    "unit": "patient"
+  },
+  "device": "Tesla T4",
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "torchxrayvision": "1.5.5"
+  },
+  "view_only_auroc": {
+    "value": 0.6952,
+    "ci95": [
+      0.6727,
+      0.714
+    ]
+  },
+  "models": {
+    "imagenet": {
+      "auroc": 0.882,
+      "auroc_ci95": [
+        0.8666,
+        0.8958
+      ],
+      "auprc": 0.6906,
+      "auroc_AP": 0.8328,
+      "auroc_PA": 0.8706,
+      "best_epoch": 3,
+      "epochs_run": 6,
+      "train_minutes": 8.3
+    },
+    "chexpert": {
+      "auroc": 0.8728,
+      "auroc_ci95": [
+        0.8573,
+        0.8863
+      ],
+      "auprc": 0.6725,
+      "auroc_AP": 0.8326,
+      "auroc_PA": 0.8443,
+      "best_epoch": 12,
+      "epochs_run": 12,
+      "train_minutes": 16.1
+    }
+  },
+  "chexpert_minus_imagenet_auroc": {
+    "value": -0.0092,
+    "ci95": [
+      -0.0177,
+      -0.0009
+    ]
+  },
+  "runs": [
+    {
+      "name": "rsna_densenet121_imagenet_224",
+      "params": {
+        "architecture": "densenet121",
+        "img_size": 224,
+        "batch_size": 64,
+        "max_epochs": 12,
+        "early_stopping_patience": 3,
+        "optimizer": "AdamW",
+        "lr": 0.0001,
+        "weight_decay": 1e-05,
+        "lr_schedule": "OneCycle (10% warm-up, cosine decay)",
+        "loss": "BCEWithLogits (unweighted)",
+        "augmentation": "rotation +-10 deg, scale 0.9-1.1, shift +-5%, brightness +-0.05, contrast 0.9-1.1, no flips",
+        "mixed_precision": true,
+        "seed": 42,
+        "selection": "best validation AUROC epoch",
+        "pretrained": "torchvision IMAGENET1K_V1"
+      },
+      "metrics": {
+        "val_auroc": 0.882,
+        "val_auroc_ci95": [
+          0.8666,
+          0.8958
+        ],
+        "val_auprc": 0.6906,
+        "val_auroc_AP": 0.8328,
+        "val_auroc_PA": 0.8706,
+        "val_best_epoch": 3,
+        "val_epochs_run": 6,
+        "val_train_minutes": 8.3
+      }
+    },
+    {
+      "name": "rsna_densenet121_chexpert_224",
+      "params": {
+        "architecture": "densenet121",
+        "img_size": 224,
+        "batch_size": 64,
+        "max_epochs": 12,
+        "early_stopping_patience": 3,
+        "optimizer": "AdamW",
+        "lr": 0.0001,
+        "weight_decay": 1e-05,
+        "lr_schedule": "OneCycle (10% warm-up, cosine decay)",
+        "loss": "BCEWithLogits (unweighted)",
+        "augmentation": "rotation +-10 deg, scale 0.9-1.1, shift +-5%, brightness +-0.05, contrast 0.9-1.1, no flips",
+        "mixed_precision": true,
+        "seed": 42,
+        "selection": "best validation AUROC epoch",
+        "pretrained": "torchxrayvision densenet121-res224-chex"
+      },
+      "metrics": {
+        "val_auroc": 0.8728,
+        "val_auroc_ci95": [
+          0.8573,
+          0.8863
+        ],
+        "val_auprc": 0.6725,
+        "val_auroc_AP": 0.8326,
+        "val_auroc_PA": 0.8443,
+        "val_best_epoch": 12,
+        "val_epochs_run": 12,
+        "val_train_minutes": 16.1
+      }
+    }
+  ],
+  "quick_test": false
+}
