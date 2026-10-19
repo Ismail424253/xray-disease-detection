@@ -39,7 +39,11 @@ Horizontal and vertical flipping were not used, because a mirrored chest radiogr
 
 Training used automatic mixed precision with a fixed random seed of 42 on a single NVIDIA Tesla T4 GPU on Kaggle. <!-- source: results/baseline/metrics.json -->
 Library versions: PyTorch 2.11.0+cu128, torchvision 0.26.0+cu128, TorchXRayVision 1.5.5. <!-- source: results/baseline/metrics.json -->
-The full procedure is implemented in `notebooks/04_rsna_baseline_densenet121.ipynb`.
+For the input-resolution experiment, the stored 512 × 512 images were also used at 384 × 384 (resized with area interpolation) and at their full 512 × 512 size, with ImageNet initialisation and all other settings unchanged. <!-- source: results/resolution/metrics.json -->
+Because a batch of 64 large images does not fit into GPU memory, the images were processed in micro-batches of 32 (at 384 × 384) <!-- source: results/resolution/metrics.json --> or 16 (at 512 × 512) <!-- source: results/resolution/metrics.json --> and the gradients were accumulated so that each weight update still used 64 images. <!-- source: results/resolution/metrics.json -->
+
+The full procedure for the baseline experiment is implemented in `notebooks/04_rsna_baseline_densenet121.ipynb`.
+The full procedure for the input-resolution experiment is implemented in `notebooks/05_rsna_resolution_imagenet.ipynb`.
 
 ## Evaluation Metrics
 

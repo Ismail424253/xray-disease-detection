@@ -14,6 +14,12 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ---
 
+### 2026-10-19 · Muhammed · Görüntü boyutu deneyi: 224, 384 ve 512 karşılaştırıldı
+- Ne denendi: Notebook 05 ile DenseNet-121 (ImageNet başlangıcı) aynı ayarlarla 384 × 384 ve 512 × 512 girdi boyutlarında eğitildi. 224 × 224 sonucu notebook 04'ten alındı (yeniden eğitilmedi). Üç boyut aynı doğrulama görüntüleri üzerinde eşleştirilmiş hasta bazlı bootstrap ile karşılaştırıldı.
+- Ayarlar / kod sürümü (git commit): 80b7437 (kod), 8e0eed3 (sonuçlar)
+- Sonuç: results/resolution/metrics.json ve results/experiments.csv içindeki iki yeni satır (rsna_densenet121_imagenet_384, rsna_densenet121_imagenet_512).
+- Ne öğrendik / sonraki adım: 384 × 384, en yüksek doğrulama AUROC'unu verdi (0.888) ama 224 × 224'e (0.882) karşı fark anlamlılık sınırında (farkın CI alt sınırı 0.000). 512 × 512 daha iyi değildi ve 384'ün yaklaşık 1,8 katı sürdü (42.9 dk vs 24.4 dk). Üç boyut da 3. epoch'tan sonra aşırı öğrenmeye girdi. Sonraki adım: 384 × 384 ile devam etmek; aşırı öğrenmeyi azaltmak (daha düşük öğrenme hızı, daha güçlü düzenlileştirme).
+
 ### 2026-10-13 · Muhammed · İlk model: ImageNet ve CheXpert başlangıcı karşılaştırıldı
 - Ne denendi: Notebook 04 ile DenseNet-121 modelinde ImageNet ve CheXpert başlangıç ağırlıkları karşılaştırıldı. Test setine dokunulmadan yalnızca eğitim ve doğrulama setleri kullanıldı.
 - Ayarlar / kod sürümü (git commit): 4edb108 (kod), 067218f (sonuçlar)
