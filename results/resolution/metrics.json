@@ -1,0 +1,163 @@
+{
+  "split_used": "validation (test split not loaded)",
+  "train_images": 18322,
+  "val_images": 4164,
+  "val_patients": 1743,
+  "bootstrap": {
+    "resamples": 1000,
+    "unit": "patient",
+    "paired": true
+  },
+  "reference_224": "validation predictions of notebook 04 (ImageNet initialisation), not retrained",
+  "device": "Tesla T4",
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128"
+  },
+  "models": {
+    "224": {
+      "auroc": 0.882,
+      "auroc_ci95": [
+        0.8666,
+        0.8958
+      ],
+      "auprc": 0.6906,
+      "auroc_AP": 0.8328,
+      "auroc_PA": 0.8706,
+      "best_epoch": 3,
+      "epochs_run": 6,
+      "train_minutes": 8.3,
+      "source": "notebook 04 (not retrained)"
+    },
+    "384": {
+      "auroc": 0.8878,
+      "auroc_ci95": [
+        0.8728,
+        0.9009
+      ],
+      "auprc": 0.6952,
+      "auroc_AP": 0.8442,
+      "auroc_PA": 0.8715,
+      "best_epoch": 3,
+      "epochs_run": 6,
+      "train_minutes": 24.4,
+      "minutes_per_epoch": 4.06,
+      "micro_batch": 32,
+      "accumulation_steps": 2
+    },
+    "512": {
+      "auroc": 0.8851,
+      "auroc_ci95": [
+        0.8716,
+        0.8982
+      ],
+      "auprc": 0.6878,
+      "auroc_AP": 0.839,
+      "auroc_PA": 0.8765,
+      "best_epoch": 3,
+      "epochs_run": 6,
+      "train_minutes": 42.9,
+      "minutes_per_epoch": 7.15,
+      "micro_batch": 16,
+      "accumulation_steps": 4
+    }
+  },
+  "differences_vs_224": {
+    "384": {
+      "value": 0.0058,
+      "ci95": [
+        0.0,
+        0.0125
+      ]
+    },
+    "512": {
+      "value": 0.0031,
+      "ci95": [
+        -0.0034,
+        0.0098
+      ]
+    }
+  },
+  "difference_512_vs_384": {
+    "value": -0.0027,
+    "ci95": [
+      -0.008,
+      0.0021
+    ]
+  },
+  "runs": [
+    {
+      "name": "rsna_densenet121_imagenet_384",
+      "params": {
+        "architecture": "densenet121",
+        "pretrained": "torchvision IMAGENET1K_V1",
+        "effective_batch_size": 64,
+        "max_epochs": 12,
+        "early_stopping_patience": 3,
+        "optimizer": "AdamW",
+        "lr": 0.0001,
+        "weight_decay": 1e-05,
+        "lr_schedule": "OneCycle (10% warm-up, cosine decay)",
+        "loss": "BCEWithLogits (unweighted)",
+        "augmentation": "rotation +-10 deg, scale 0.9-1.1, shift +-5%, brightness +-0.05, contrast 0.9-1.1, no flips",
+        "mixed_precision": true,
+        "seed": 42,
+        "selection": "best validation AUROC epoch",
+        "img_size": 384,
+        "micro_batch": 32,
+        "gradient_accumulation_steps": 2
+      },
+      "metrics": {
+        "val_auroc": 0.8878,
+        "val_auroc_ci95": [
+          0.8728,
+          0.9009
+        ],
+        "val_auprc": 0.6952,
+        "val_auroc_AP": 0.8442,
+        "val_auroc_PA": 0.8715,
+        "val_best_epoch": 3,
+        "val_epochs_run": 6,
+        "val_train_minutes": 24.4,
+        "val_minutes_per_epoch": 4.06
+      }
+    },
+    {
+      "name": "rsna_densenet121_imagenet_512",
+      "params": {
+        "architecture": "densenet121",
+        "pretrained": "torchvision IMAGENET1K_V1",
+        "effective_batch_size": 64,
+        "max_epochs": 12,
+        "early_stopping_patience": 3,
+        "optimizer": "AdamW",
+        "lr": 0.0001,
+        "weight_decay": 1e-05,
+        "lr_schedule": "OneCycle (10% warm-up, cosine decay)",
+        "loss": "BCEWithLogits (unweighted)",
+        "augmentation": "rotation +-10 deg, scale 0.9-1.1, shift +-5%, brightness +-0.05, contrast 0.9-1.1, no flips",
+        "mixed_precision": true,
+        "seed": 42,
+        "selection": "best validation AUROC epoch",
+        "img_size": 512,
+        "micro_batch": 16,
+        "gradient_accumulation_steps": 4
+      },
+      "metrics": {
+        "val_auroc": 0.8851,
+        "val_auroc_ci95": [
+          0.8716,
+          0.8982
+        ],
+        "val_auprc": 0.6878,
+        "val_auroc_AP": 0.839,
+        "val_auroc_PA": 0.8765,
+        "val_best_epoch": 3,
+        "val_epochs_run": 6,
+        "val_train_minutes": 42.9,
+        "val_minutes_per_epoch": 7.15
+      }
+    }
+  ],
+  "quick_test": false
+}
