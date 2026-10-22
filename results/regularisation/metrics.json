@@ -1,0 +1,240 @@
+{
+  "split_used": "validation (test split not loaded)",
+  "train_images": 18322,
+  "val_images": 4164,
+  "val_patients": 1743,
+  "bootstrap": {
+    "resamples": 1000,
+    "unit": "patient",
+    "paired": true
+  },
+  "reference": "validation predictions of the 384 x 384 run of notebook 05, not retrained",
+  "device": "Tesla T4",
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128"
+  },
+  "models": {
+    "reference": {
+      "auroc": 0.8878,
+      "auroc_ci95": [
+        0.8728,
+        0.9009
+      ],
+      "auprc": 0.6952,
+      "auroc_AP": 0.8442,
+      "auroc_PA": 0.8715,
+      "best_epoch": 3,
+      "epochs_run": 6,
+      "train_minutes": 24.4,
+      "source": "notebook 05, 384 x 384 (not retrained)",
+      "settings": {
+        "lr": 0.0001,
+        "weight_decay": 1e-05,
+        "dropout": 0.0,
+        "augmentation": "standard"
+      },
+      "loss_gap_at_best_epoch": 0.0039
+    },
+    "lower_lr": {
+      "auroc": 0.8834,
+      "auroc_ci95": [
+        0.8678,
+        0.8965
+      ],
+      "auprc": 0.6918,
+      "auroc_AP": 0.8395,
+      "auroc_PA": 0.8701,
+      "best_epoch": 3,
+      "epochs_run": 6,
+      "train_minutes": 25.6,
+      "minutes_per_epoch": 4.26,
+      "settings": {
+        "lr": 3e-05,
+        "weight_decay": 1e-05,
+        "dropout": 0.0,
+        "augmentation": "standard"
+      },
+      "loss_gap_at_best_epoch": -0.0002
+    },
+    "regularised": {
+      "auroc": 0.8886,
+      "auroc_ci95": [
+        0.8745,
+        0.9012
+      ],
+      "auprc": 0.6956,
+      "auroc_AP": 0.8419,
+      "auroc_PA": 0.8772,
+      "best_epoch": 3,
+      "epochs_run": 6,
+      "train_minutes": 25.3,
+      "minutes_per_epoch": 4.22,
+      "settings": {
+        "lr": 0.0001,
+        "weight_decay": 0.01,
+        "dropout": 0.5,
+        "augmentation": "standard"
+      },
+      "loss_gap_at_best_epoch": 0.0007
+    },
+    "strong_aug": {
+      "auroc": 0.8888,
+      "auroc_ci95": [
+        0.8751,
+        0.9017
+      ],
+      "auprc": 0.71,
+      "auroc_AP": 0.835,
+      "auroc_PA": 0.8852,
+      "best_epoch": 5,
+      "epochs_run": 8,
+      "train_minutes": 33.7,
+      "minutes_per_epoch": 4.22,
+      "settings": {
+        "lr": 0.0001,
+        "weight_decay": 1e-05,
+        "dropout": 0.0,
+        "augmentation": "strong"
+      },
+      "loss_gap_at_best_epoch": 0.0356
+    }
+  },
+  "differences_vs_reference": {
+    "lower_lr": {
+      "value": -0.0044,
+      "ci95": [
+        -0.0085,
+        -0.0006
+      ]
+    },
+    "regularised": {
+      "value": 0.0008,
+      "ci95": [
+        -0.0033,
+        0.0045
+      ]
+    },
+    "strong_aug": {
+      "value": 0.001,
+      "ci95": [
+        -0.0062,
+        0.0088
+      ]
+    }
+  },
+  "runs": [
+    {
+      "name": "rsna_densenet121_imagenet_384_lower_lr",
+      "params": {
+        "architecture": "densenet121",
+        "pretrained": "torchvision IMAGENET1K_V1",
+        "img_size": 384,
+        "effective_batch_size": 64,
+        "micro_batch": 32,
+        "max_epochs": 12,
+        "early_stopping_patience": 3,
+        "optimizer": "AdamW",
+        "lr_schedule": "OneCycle (10% warm-up, cosine decay)",
+        "loss": "BCEWithLogits (unweighted)",
+        "mixed_precision": true,
+        "seed": 42,
+        "selection": "best validation AUROC epoch",
+        "lr": 3e-05,
+        "weight_decay": 1e-05,
+        "dropout": 0.0,
+        "augmentation": "rotation +-10 deg, scale 0.9-1.1, shift +-5%, brightness +-0.05, contrast 0.9-1.1, no flips"
+      },
+      "metrics": {
+        "val_auroc": 0.8834,
+        "val_auroc_ci95": [
+          0.8678,
+          0.8965
+        ],
+        "val_auprc": 0.6918,
+        "val_auroc_AP": 0.8395,
+        "val_auroc_PA": 0.8701,
+        "val_best_epoch": 3,
+        "val_epochs_run": 6,
+        "val_train_minutes": 25.6,
+        "val_minutes_per_epoch": 4.26,
+        "val_loss_gap_at_best_epoch": -0.0002
+      }
+    },
+    {
+      "name": "rsna_densenet121_imagenet_384_regularised",
+      "params": {
+        "architecture": "densenet121",
+        "pretrained": "torchvision IMAGENET1K_V1",
+        "img_size": 384,
+        "effective_batch_size": 64,
+        "micro_batch": 32,
+        "max_epochs": 12,
+        "early_stopping_patience": 3,
+        "optimizer": "AdamW",
+        "lr_schedule": "OneCycle (10% warm-up, cosine decay)",
+        "loss": "BCEWithLogits (unweighted)",
+        "mixed_precision": true,
+        "seed": 42,
+        "selection": "best validation AUROC epoch",
+        "lr": 0.0001,
+        "weight_decay": 0.01,
+        "dropout": 0.5,
+        "augmentation": "rotation +-10 deg, scale 0.9-1.1, shift +-5%, brightness +-0.05, contrast 0.9-1.1, no flips"
+      },
+      "metrics": {
+        "val_auroc": 0.8886,
+        "val_auroc_ci95": [
+          0.8745,
+          0.9012
+        ],
+        "val_auprc": 0.6956,
+        "val_auroc_AP": 0.8419,
+        "val_auroc_PA": 0.8772,
+        "val_best_epoch": 3,
+        "val_epochs_run": 6,
+        "val_train_minutes": 25.3,
+        "val_minutes_per_epoch": 4.22,
+        "val_loss_gap_at_best_epoch": 0.0007
+      }
+    },
+    {
+      "name": "rsna_densenet121_imagenet_384_strong_aug",
+      "params": {
+        "architecture": "densenet121",
+        "pretrained": "torchvision IMAGENET1K_V1",
+        "img_size": 384,
+        "effective_batch_size": 64,
+        "micro_batch": 32,
+        "max_epochs": 12,
+        "early_stopping_patience": 3,
+        "optimizer": "AdamW",
+        "lr_schedule": "OneCycle (10% warm-up, cosine decay)",
+        "loss": "BCEWithLogits (unweighted)",
+        "mixed_precision": true,
+        "seed": 42,
+        "selection": "best validation AUROC epoch",
+        "lr": 0.0001,
+        "weight_decay": 1e-05,
+        "dropout": 0.0,
+        "augmentation": "rotation +-15 deg, scale 0.85-1.15, shift +-10%, brightness +-0.1, contrast 0.8-1.2, no flips"
+      },
+      "metrics": {
+        "val_auroc": 0.8888,
+        "val_auroc_ci95": [
+          0.8751,
+          0.9017
+        ],
+        "val_auprc": 0.71,
+        "val_auroc_AP": 0.835,
+        "val_auroc_PA": 0.8852,
+        "val_best_epoch": 5,
+        "val_epochs_run": 8,
+        "val_train_minutes": 33.7,
+        "val_minutes_per_epoch": 4.22,
+        "val_loss_gap_at_best_epoch": 0.0356
+      }
+    }
+  ],
+  "quick_test": false
+}
