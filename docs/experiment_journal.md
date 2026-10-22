@@ -14,6 +14,12 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ---
 
+### 2026-10-22 · Muhammed · Aşırı öğrenme deneyi: düşük öğrenme hızı, dropout ve güçlü veri artırma
+- Ne denendi: Notebook 06 ile 384 × 384 ImageNet başlangıçlı DenseNet-121 modelinin üç varyantı eğitildi; her biri referans koşunun tek bir yönünü değiştirdi: (a) düşük öğrenme hızı (3×10⁻⁵), (b) dropout 0.5 + weight decay 1×10⁻², (c) daha güçlü veri artırma. Referans koşu notebook 05'ten alındı (yeniden eğitilmedi). Üç varyant aynı doğrulama görüntüleri üzerinde eşleştirilmiş hasta bazlı bootstrap ile karşılaştırıldı.
+- Ayarlar / kod sürümü (git commit): 8bde212 (kod), edeb4fb (sonuçlar). Kaggle Version 1 başarısız oldu (Kaggle girdi verilerini bağlayamadı); Version 2 kullanıldı.
+- Sonuç: results/regularisation/metrics.json ve results/experiments.csv içindeki üç yeni satır (rsna_densenet121_imagenet_384_lower_lr, rsna_densenet121_imagenet_384_regularised, rsna_densenet121_imagenet_384_strong_aug).
+- Ne öğrendik / sonraki adım: Üç yöntemden hiçbiri doğrulama AUROC'unu iyileştirmedi. Düşük öğrenme hızı biraz daha kötü sonuç verdi (0.883 vs 0.888). Güçlü veri artırma aşırı öğrenmeyi geciktirdi (en iyi epoch 3'ten 5'e taşındı) ama engellemedi. Doğrulama AUROC'u bir platoya ulaşmış görünüyor. Sonraki adım: 384 × 384 referans modeli ile Grad-CAM ısı haritaları oluşturmak ve radyolog kutularıyla karşılaştırmak.
+
 ### 2026-10-19 · Muhammed · Görüntü boyutu deneyi: 224, 384 ve 512 karşılaştırıldı
 - Ne denendi: Notebook 05 ile DenseNet-121 (ImageNet başlangıcı) aynı ayarlarla 384 × 384 ve 512 × 512 girdi boyutlarında eğitildi. 224 × 224 sonucu notebook 04'ten alındı (yeniden eğitilmedi). Üç boyut aynı doğrulama görüntüleri üzerinde eşleştirilmiş hasta bazlı bootstrap ile karşılaştırıldı.
 - Ayarlar / kod sürümü (git commit): 80b7437 (kod), 8e0eed3 (sonuçlar)

@@ -80,5 +80,45 @@ At 384 × 384 and 512 × 512, the batch-normalisation statistics during training
 The 384 × 384 input size was selected for subsequent experiments.
 It produced the highest validation AUROC, required a little over half of the training time of 512 × 512 (24.4 versus 42.9 minutes), <!-- source: results/resolution/metrics.json --> and its final DenseNet-121 feature map is 12 × 12 instead of 7 × 7 at 224 × 224 (the network reduces the input size by a factor of 32), which gives finer Grad-CAM heatmaps for the planned localisation evaluation.
 
+## Development Experiment: Reducing Overfitting
+
+All numbers in this subsection are from the validation split (the same 4,164 images from 1,743 patients <!-- source: results/regularisation/metrics.json --> as in the previous subsections); the test split was not used. <!-- source: results/regularisation/metrics.json -->
+The reference is the 384 × 384 ImageNet-initialised model from the previous subsection, not retrained; <!-- source: results/regularisation/metrics.json --> the three new runs each changed one aspect of the reference configuration (see the Methods chapter).
+All confidence intervals for AUROC differences are paired patient-level bootstrap intervals (1,000 resamples). <!-- source: results/regularisation/metrics.json -->
+
+| Run | AUROC (95% CI) | Δ AUROC vs reference (95% CI) | AUPRC | AUROC within AP | AUROC within PA | Best epoch | Epochs run |
+|---|---|---|---|---|---|---|---|
+| Reference (nb 05) | 0.888 (0.873–0.901) | | 0.695 | 0.844 | 0.872 | 3 | 6 |
+| Lower learning rate | 0.883 (0.868–0.897) | −0.004 (−0.009 to −0.001) | 0.692 | 0.840 | 0.870 | 3 | 6 |
+| Dropout + weight decay | 0.889 (0.875–0.901) | +0.001 (−0.003 to +0.005) | 0.696 | 0.842 | 0.877 | 3 | 6 |
+| Stronger augmentation | 0.889 (0.875–0.902) | +0.001 (−0.006 to +0.009) | 0.710 | 0.835 | 0.885 | 5 | 8 |
+
+: Validation-set metrics for the overfitting experiment at 384 × 384. All runs use ImageNet-initialised DenseNet-121. AUROC confidence intervals are 95% bootstrap intervals (1,000 patient-level resamples). The reference is the 384 × 384 model from the previous subsection (not retrained). <!-- source: results/regularisation/metrics.json -->
+
+![Validation AUROC by run for all images, AP images only and PA images only. Each group of four bars shows the four runs (reference in blue, lower learning rate in orange, dropout and weight decay in green, stronger augmentation in purple). Error bars on the "All" group show 95% bootstrap confidence intervals. The overall AUROC values are 0.888, 0.883, 0.889 and 0.889; the differences between runs are small in every subset. Within PA images, stronger augmentation reached the highest value (0.885) and lower learning rate the lowest (0.870). Within AP images, the reference had the highest value (0.844) and stronger augmentation the lowest (0.835).](../../results/regularisation/fig_val_auroc_by_run.png)
+
+![Training loss (left), validation loss (centre) and validation AUROC (right) per epoch for four runs: reference (blue), lower learning rate (orange), dropout and weight decay (green) and stronger augmentation (purple). The training loss decreases in all runs; at epoch 6 it is lowest for the reference run. In the validation-loss panel, all runs reach their lowest validation loss between epochs 3 and 5; the stronger-augmentation run reaches its minimum at epoch 5 (0.338) and then rises sharply to 0.410 at epoch 8. In the validation-AUROC panel, the curves are tightly clustered between 0.855 and 0.890 and all peak between epochs 3 and 5.](../../results/regularisation/fig_learning_curves.png)
+
+Neither dropout with weight decay nor stronger augmentation improved the validation AUROC compared with the reference: both differences were close to zero (+0.001 <!-- source: results/regularisation/metrics.json --> and +0.001, <!-- source: results/regularisation/metrics.json --> respectively) and their confidence intervals included zero (−0.003 to +0.005 <!-- source: results/regularisation/metrics.json --> and −0.006 to +0.009 <!-- source: results/regularisation/metrics.json -->).
+
+The lower learning rate gave a slightly lower validation AUROC (0.883 <!-- source: results/regularisation/metrics.json --> versus 0.888 <!-- source: results/regularisation/metrics.json --> for the reference); the confidence interval of this difference did not include zero (−0.009 to −0.001). <!-- source: results/regularisation/metrics.json -->
+
+Stronger augmentation moved the best epoch from 3 to 5 <!-- source: results/regularisation/metrics.json --> and reached the lowest validation loss of all runs in this experiment (0.338 at epoch 5). <!-- source: results/regularisation/history.csv -->
+After epoch 5, however, its validation loss rose again (0.371 at epoch 6, 0.389 at epoch 7, 0.410 at epoch 8) <!-- source: results/regularisation/history.csv --> while its training loss kept falling (0.279 at epoch 6, 0.249 at epoch 7, 0.202 at epoch 8). <!-- source: results/regularisation/history.csv -->
+Stronger augmentation therefore delayed overfitting but did not prevent it.
+
+Stronger augmentation gave the highest AUROC within PA images (0.885) <!-- source: results/regularisation/metrics.json --> and the lowest within AP images (0.835). <!-- source: results/regularisation/metrics.json -->
+Because each run used one seed, this is not interpreted further.
+
+Across all models trained so far (notebooks 04, 05 and 06), no configuration exceeded the validation AUROC of the stronger-augmentation run (0.889). <!-- source: results/regularisation/metrics.json -->
+The range of the validation AUROC was narrow: from 0.873 <!-- source: results/baseline/metrics.json --> (CheXpert initialisation at 224 × 224, notebook 04) to 0.889 <!-- source: results/regularisation/metrics.json --> (stronger augmentation at 384 × 384, notebook 06).
+
+Several limitations apply to this comparison.
+Each run was trained once with a single random seed (42), so the bootstrap confidence intervals capture uncertainty from the finite validation set but not variation between training runs.
+Only one setting of each remedy was tested; other learning rates, dropout rates or augmentation policies might yield different results.
+
+Because no change gave a measurable improvement over the reference, the simplest configuration — the 384 × 384 reference model with a learning rate of 1 × 10⁻⁴, <!-- source: results/regularisation/metrics.json --> no dropout <!-- source: results/regularisation/metrics.json --> and standard augmentation <!-- source: results/regularisation/metrics.json --> — was selected for the explainability analysis.
+The effect of the random seed on this model will be checked before the final test evaluation.
+
 TODO(result): Final test results with 95% confidence intervals, comparison with the targets in the requirements document, and limitations.
 

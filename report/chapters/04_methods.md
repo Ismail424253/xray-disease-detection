@@ -42,8 +42,12 @@ Library versions: PyTorch 2.11.0+cu128, torchvision 0.26.0+cu128, TorchXRayVisio
 For the input-resolution experiment, the stored 512 × 512 images were also used at 384 × 384 (resized with area interpolation) and at their full 512 × 512 size, with ImageNet initialisation and all other settings unchanged. <!-- source: results/resolution/metrics.json -->
 Because a batch of 64 large images does not fit into GPU memory, the images were processed in micro-batches of 32 (at 384 × 384) <!-- source: results/resolution/metrics.json --> or 16 (at 512 × 512) <!-- source: results/resolution/metrics.json --> and the gradients were accumulated so that each weight update still used 64 images. <!-- source: results/resolution/metrics.json -->
 
+For the overfitting experiment, three variants of the 384 × 384 ImageNet-initialised model were trained, each changing one aspect of the reference run: (a) learning rate 3 × 10⁻⁵ instead of 1 × 10⁻⁴; <!-- source: results/regularisation/metrics.json --> (b) dropout with probability 0.5 <!-- source: results/regularisation/metrics.json --> before the output layer together with weight decay 1 × 10⁻² instead of 1 × 10⁻⁵; <!-- source: results/regularisation/metrics.json --> (c) stronger augmentation with rotation of up to ±15°, scaling between 0.85 and 1.15, translation of up to 10% of the image width, brightness change of up to ±0.1 and contrast factor between 0.8 and 1.2, still without flipping. <!-- source: results/regularisation/metrics.json -->
+All other settings were unchanged. <!-- source: results/regularisation/metrics.json -->
+
 The full procedure for the baseline experiment is implemented in `notebooks/04_rsna_baseline_densenet121.ipynb`.
 The full procedure for the input-resolution experiment is implemented in `notebooks/05_rsna_resolution_imagenet.ipynb`.
+The overfitting experiment is implemented in `notebooks/06_rsna_regularisation_384.ipynb`.
 
 ## Evaluation Metrics
 
