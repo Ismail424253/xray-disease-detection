@@ -153,7 +153,7 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 
 ## 11. Commit geçmişi (önemli olanlar)
 
-dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · (bu commit) Grad-CAM doğrulama sonuçları, rapor bölümleri, günlük.
+dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · (bu commit) c258542 Grad-CAM sonuçları, rapor bölümleri, günlük.
 
 ## 12. Bu dosyada henüz eksik olanlar
 

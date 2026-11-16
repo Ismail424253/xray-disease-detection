@@ -143,7 +143,7 @@ However, a large part of the hit rate is already explained by where bounding box
 
 The mean IoU at the selected threshold (*t* = 0.3) is 0.299 (95% CI 0.280–0.316), <!-- source: results/gradcam/metrics.json --> which is not higher than the training-box prior's IoU of 0.298 (95% CI 0.278–0.316); <!-- source: results/gradcam/metrics.json --> the paired difference is +0.001 (95% CI −0.017 to +0.020). <!-- source: results/gradcam/metrics.json -->
 The threshold *t* = 0.3 was chosen to maximise the model's IoU; at its own best threshold (*t* = 0.4) the prior reached 0.308. <!-- source: results/gradcam/metrics.json -->
-The 12 × 12 feature-map resolution limits the spatial precision of the thresholded mask, which was anticipated when 384 × 384 was chosen for its pointing-game advantage. The pointing game is therefore the main localisation measure.
+The 12 × 12 feature-map resolution limits the spatial precision of the thresholded region. The pointing game, which depends only on the location of the hottest pixel, is less affected by this and is therefore used as the main localisation measure.
 
 The fraction of heatmap energy inside the bounding boxes is 0.390 (95% CI 0.364–0.411), <!-- source: results/gradcam/metrics.json --> which is +0.271 (95% CI 0.253 to 0.286) <!-- source: results/gradcam/metrics.json --> above the bounding-box area fraction.
 
@@ -165,9 +165,8 @@ Three heatmaps were empty (all positive values zero); all three belonged to imag
 
 Several limitations apply.
 This is a single model trained with a single random seed (42); the bootstrap confidence intervals capture uncertainty from the finite validation set but not variation between training runs.
-The IoU threshold (*t* = 0.3) was selected on these same validation images and is therefore slightly optimistic for the model but not for the prior.
+The IoU threshold (*t* = 0.3) was selected to maximise the model's mean IoU on these same validation images, so the IoU comparison at this threshold slightly favours the model over the prior.
 The 12 × 12 feature-map resolution restricts the IoU that any threshold can achieve.
 All numbers are from the validation set; the threshold is now frozen and the test-set evaluation will follow after the final model is fixed.
 
 TODO(result): Final test results with 95% confidence intervals, comparison with the targets in the requirements document, and limitations.
-

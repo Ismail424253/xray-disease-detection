@@ -16,7 +16,7 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ### 2026-11-16 · Muhammed · Grad-CAM ısı haritaları doğrulama kümesinde radyolog kutularıyla karşılaştırıldı
 - Ne denendi: Notebook 07 ile 384 × 384 referans modelin Grad-CAM haritaları, doğrulama kümesindeki 934 zatürre görüntüsünde (365 hasta, 1.509 kutu) pointing game, IoU ve kutu içi enerji ile ölçüldü. Rastgele nokta, görüntü merkezi ve eğitim kutularının ortalaması referans olarak kullanıldı. Test kümesine dokunulmadı.
-- Ayarlar / kod sürümü (git commit): 0fe4fb7 (kod), bu commit (sonuçlar)
+- Ayarlar / kod sürümü (git commit): 0fe4fb7 (kod), c258542 (sonuçlar)
 - Sonuç: results/gradcam/metrics.json ve results/experiments.csv içindeki rsna_gradcam_validation_384 satırı. Pointing game 0,703 (rastgele 0,118, ortalama kutu 0,592). IoU 0,299, ortalama kutuyla aynı düzeyde. IoU eşiği 0,3 seçildi ve test için sabitlendi.
 - Ne öğrendik / sonraki adım: Haritalar rastgele noktadan ve merkezden çok daha sık kutuya düşüyor, ortalama kutuyu da yaklaşık 0,11 geçiyor; ancak 12 × 12 çözünürlük nedeniyle IoU ortalama kutudan iyi değil. Modelin kaçırdığı vakalarda haritalar da kutuları kaçırıyor. Sonraki adım: CLAHE ve tohum kontrolleri, ardından tek seferlik final test.
 
