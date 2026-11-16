@@ -120,5 +120,54 @@ Only one setting of each remedy was tested; other learning rates, dropout rates 
 Because no change gave a measurable improvement over the reference, the simplest configuration — the 384 × 384 reference model with a learning rate of 1 × 10⁻⁴, <!-- source: results/regularisation/metrics.json --> no dropout <!-- source: results/regularisation/metrics.json --> and standard augmentation <!-- source: results/regularisation/metrics.json --> — was selected for the explainability analysis.
 The effect of the random seed on this model will be checked before the final test evaluation.
 
+## Development Experiment: Grad-CAM Localisation on the Validation Set
+
+All numbers in this subsection are from the validation split; the test split was not used. <!-- source: results/gradcam/metrics.json -->
+
+The table below summarises the pointing-game hit rate, IoU at the selected threshold (*t* = 0.3) <!-- source: results/gradcam/metrics.json --> and the fraction of heatmap energy inside the radiologist boxes, together with three references: a random point, the image centre and the training-box prior (see the Explainability chapter for definitions).
+
+| Subset | Images | Pointing game (95% CI) | Random point | Image centre | Training-box prior | IoU at *t* = 0.3 (95% CI) | IoU of prior | Energy in boxes |
+|---|---|---|---|---|---|---|---|---|
+| All | 934 <!-- source: results/gradcam/metrics.json --> | 0.703 (0.658–0.741) <!-- source: results/gradcam/metrics.json --> | 0.118 <!-- source: results/gradcam/metrics.json --> | 0.107 <!-- source: results/gradcam/metrics.json --> | 0.592 (0.549–0.631) <!-- source: results/gradcam/metrics.json --> | 0.299 (0.280–0.316) <!-- source: results/gradcam/metrics.json --> | 0.298 (0.278–0.316) <!-- source: results/gradcam/metrics.json --> | 0.390 (0.364–0.411) <!-- source: results/gradcam/metrics.json --> |
+| AP | 713 <!-- source: results/gradcam/metrics.json --> | 0.746 (0.698–0.787) <!-- source: results/gradcam/metrics.json --> | 0.135 <!-- source: results/gradcam/metrics.json --> | 0.136 <!-- source: results/gradcam/metrics.json --> | 0.617 (0.571–0.659) <!-- source: results/gradcam/metrics.json --> | 0.307 (0.286–0.325) <!-- source: results/gradcam/metrics.json --> | 0.329 (0.307–0.350) <!-- source: results/gradcam/metrics.json --> | 0.412 (0.383–0.437) <!-- source: results/gradcam/metrics.json --> |
+| PA | 221 <!-- source: results/gradcam/metrics.json --> | 0.566 (0.496–0.637) <!-- source: results/gradcam/metrics.json --> | 0.065 <!-- source: results/gradcam/metrics.json --> | 0.014 <!-- source: results/gradcam/metrics.json --> | 0.511 (0.430–0.589) <!-- source: results/gradcam/metrics.json --> | 0.275 (0.242–0.308) <!-- source: results/gradcam/metrics.json --> | 0.197 (0.177–0.219) <!-- source: results/gradcam/metrics.json --> | 0.316 (0.280–0.352) <!-- source: results/gradcam/metrics.json --> |
+| Found by model | 823 <!-- source: results/gradcam/metrics.json --> | 0.775 (0.735–0.811) <!-- source: results/gradcam/metrics.json --> | 0.127 <!-- source: results/gradcam/metrics.json --> | 0.117 <!-- source: results/gradcam/metrics.json --> | 0.628 (0.583–0.668) <!-- source: results/gradcam/metrics.json --> | 0.327 (0.309–0.344) <!-- source: results/gradcam/metrics.json --> | 0.316 (0.296–0.336) <!-- source: results/gradcam/metrics.json --> | 0.425 (0.401–0.446) <!-- source: results/gradcam/metrics.json --> |
+| Missed by model | 111 <!-- source: results/gradcam/metrics.json --> | 0.171 (0.102–0.241) <!-- source: results/gradcam/metrics.json --> | 0.054 <!-- source: results/gradcam/metrics.json --> | 0.036 <!-- source: results/gradcam/metrics.json --> | 0.324 (0.235–0.413) <!-- source: results/gradcam/metrics.json --> | 0.093 (0.064–0.125) <!-- source: results/gradcam/metrics.json --> | 0.159 (0.137–0.183) <!-- source: results/gradcam/metrics.json --> | 0.124 (0.088–0.161) <!-- source: results/gradcam/metrics.json --> |
+
+: Grad-CAM localisation metrics on the 934 validation pneumonia images (365 patients, 1,509 boxes). Confidence intervals are 95% paired patient-level bootstrap intervals (2,000 resamples). "Found by model" and "Missed by model" use the Youden threshold on all validation images (0.234). <!-- source: results/gradcam/metrics.json -->
+
+The pointing-game hit rate for the model (0.703) <!-- source: results/gradcam/metrics.json --> is far above the random point (0.118) <!-- source: results/gradcam/metrics.json --> and the image centre (0.107). <!-- source: results/gradcam/metrics.json -->
+The paired difference between the model and the random point is +0.585 (95% CI 0.546 to 0.618); <!-- source: results/gradcam/metrics.json --> the difference versus the image centre is +0.596 (95% CI 0.549 to 0.639). <!-- source: results/gradcam/metrics.json -->
+The model also exceeds the training-box prior (0.592) <!-- source: results/gradcam/metrics.json --> by +0.111 (95% CI 0.070 to 0.149); <!-- source: results/gradcam/metrics.json --> the 95% CI excludes zero.
+However, a large part of the hit rate is already explained by where bounding boxes tend to appear in the training data: the prior alone achieves a hit rate of 0.592. <!-- source: results/gradcam/metrics.json -->
+
+The mean IoU at the selected threshold (*t* = 0.3) is 0.299 (95% CI 0.280–0.316), <!-- source: results/gradcam/metrics.json --> which is not higher than the training-box prior's IoU of 0.298 (95% CI 0.278–0.316); <!-- source: results/gradcam/metrics.json --> the paired difference is +0.001 (95% CI −0.017 to +0.020). <!-- source: results/gradcam/metrics.json -->
+The threshold *t* = 0.3 was chosen to maximise the model's IoU; at its own best threshold (*t* = 0.4) the prior reached 0.308. <!-- source: results/gradcam/metrics.json -->
+The 12 × 12 feature-map resolution limits the spatial precision of the thresholded mask, which was anticipated when 384 × 384 was chosen for its pointing-game advantage. The pointing game is therefore the main localisation measure.
+
+The fraction of heatmap energy inside the bounding boxes is 0.390 (95% CI 0.364–0.411), <!-- source: results/gradcam/metrics.json --> which is +0.271 (95% CI 0.253 to 0.286) <!-- source: results/gradcam/metrics.json --> above the bounding-box area fraction.
+
+**View position.** AP images (713 images, 254 patients): <!-- source: results/gradcam/metrics.json --> pointing game 0.746 (95% CI 0.698–0.787), <!-- source: results/gradcam/metrics.json --> prior 0.617, <!-- source: results/gradcam/metrics.json --> difference +0.129 (95% CI 0.083 to 0.170); <!-- source: results/gradcam/metrics.json --> the 95% CI excludes zero.
+IoU 0.307 <!-- source: results/gradcam/metrics.json --> versus prior 0.329, <!-- source: results/gradcam/metrics.json --> difference −0.022 (95% CI −0.042 to −0.002). <!-- source: results/gradcam/metrics.json -->
+PA images (221 images, 174 patients): <!-- source: results/gradcam/metrics.json --> pointing game 0.566 (95% CI 0.496–0.637), <!-- source: results/gradcam/metrics.json --> prior 0.511, <!-- source: results/gradcam/metrics.json --> difference +0.054 (95% CI −0.025 to +0.134); <!-- source: results/gradcam/metrics.json --> the 95% CI includes zero.
+IoU 0.275 <!-- source: results/gradcam/metrics.json --> versus prior 0.197, <!-- source: results/gradcam/metrics.json --> difference +0.077 (95% CI 0.048 to 0.105). <!-- source: results/gradcam/metrics.json -->
+Bounding boxes cover a larger share of AP images than PA images (expected random hit rate 0.135 versus 0.065), <!-- source: results/gradcam/metrics.json --> so hit rates are not directly comparable between the two views.
+
+**Correct and missed predictions.** Among the 823 images <!-- source: results/gradcam/metrics.json --> where the model's predicted probability exceeded the Youden threshold, the pointing-game hit rate was 0.775 (95% CI 0.735–0.811). <!-- source: results/gradcam/metrics.json -->
+Among the 111 images <!-- source: results/gradcam/metrics.json --> the model missed, it was 0.171 (95% CI 0.102–0.241), <!-- source: results/gradcam/metrics.json --> which is lower than the training-box prior for that subset (0.324); <!-- source: results/gradcam/metrics.json --> the difference is −0.153 (95% CI −0.263 to −0.040). <!-- source: results/gradcam/metrics.json -->
+Three heatmaps were empty (all positive values zero); all three belonged to images the model did not classify as pneumonia. <!-- source: results/gradcam/per_image.csv -->
+
+![Pointing-game hit rate for Grad-CAM, the image centre, the training-box prior and the random point, for all, AP and PA validation pneumonia images. Error bars show 95% bootstrap confidence intervals.](../../results/gradcam/fig_pointing_game.png)
+
+![Mean IoU with the radiologist boxes against the threshold (fraction of each map's maximum) for Grad-CAM and the training-box prior. The dotted line marks the selected threshold *t* = 0.3.](../../results/gradcam/fig_iou_by_threshold.png)
+
+![Grad-CAM overlays with radiologist boxes (white) and the hottest pixel (×). Top row: the four pointing-game hits with the highest predicted probability. Bottom row: the four pointing-game misses with the highest predicted probability. "Hit" and "Miss" refer to the pointing game, not to the classification. The examples are not randomly selected.](../../results/gradcam/fig_examples.png)
+
+Several limitations apply.
+This is a single model trained with a single random seed (42); the bootstrap confidence intervals capture uncertainty from the finite validation set but not variation between training runs.
+The IoU threshold (*t* = 0.3) was selected on these same validation images and is therefore slightly optimistic for the model but not for the prior.
+The 12 × 12 feature-map resolution restricts the IoU that any threshold can achieve.
+All numbers are from the validation set; the threshold is now frozen and the test-set evaluation will follow after the final model is fixed.
+
 TODO(result): Final test results with 95% confidence intervals, comparison with the targets in the requirements document, and limitations.
 

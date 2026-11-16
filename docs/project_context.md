@@ -3,7 +3,7 @@
 Bu dosya projenin ortak hafızasıdır. Yeni bir yapay zekâ oturumu, yeni bir ekip üyesi ya da danışman, projede neyin neden yapıldığını önce buradan okur.
 Her adımın sonunda güncellenir. Ayrıntılı sayılar `results/` altındaki dosyalardadır; bu dosya kararları, kuralları ve açık işleri özetler.
 
-Son güncelleme: 2026-11-16 (Claude Opus 5.5 ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
+Son güncelleme: 2026-11-16 (Antigravity, Claude Opus 4.6 Thinking ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
 
 ---
 
@@ -79,7 +79,7 @@ Son güncelleme: 2026-11-16 (Claude Opus 5.5 ile hazırlandı, Muhammed İsmail 
 | 04 | `04_rsna_baseline_densenet121.ipynb` | ImageNet ve CheXpert başlangıcı, 224 | 03 çıktısı, `rsna-patient-splits` | `results/baseline/` |
 | 05 | `05_rsna_resolution_imagenet.ipynb` | 384 ve 512 girdi boyutu | 03, splits, 04 çıktısı | `results/resolution/` |
 | 06 | `06_rsna_regularisation_384.ipynb` | Aşırı öğrenmeye karşı üç deneme | 03, splits, 05 çıktısı | `results/regularisation/` |
-| 07 | `07_rsna_gradcam_validation.ipynb` | Grad-CAM, pointing game, IoU (doğrulama) | 03, splits, 05 çıktısı | `results/gradcam/` (bekleniyor) |
+| 07 | `07_rsna_gradcam_validation.ipynb` | Grad-CAM, pointing game, IoU (doğrulama) | 03, splits, 05 çıktısı | `results/gradcam/` |
 
 Model ağırlıkları Kaggle'da kalır; referans model 05'in çıktısındaki `models/densenet121_imagenet_384_best.pt`.
 
@@ -100,6 +100,16 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 - Yalnızca çekim yönüne dayanan referans: 0,695 (0,673–0,714).
 - Yedi model 0,873–0,889 aralığında; doğrulama AUROC'u platoya ulaştı. En basit ayar olan 384 ImageNet modeli seçildi.
 - Katmanlı AUROC (AP ve PA AUROC'unun görüntü sayısına göre ağırlıklı ortalaması), referans model için doğrulamada yaklaşık 0,859 (güven aralığı hesaplanmadı; rapora yazılmadı).
+
+## 6b. Grad-CAM sonuçları (doğrulama)
+
+- Pointing game 0,703 (0,658–0,741), rastgele nokta 0,118, merkez 0,107, ortalama kutu 0,592.
+- IoU (t = 0,3) 0,299, ortalama kutu 0,298.
+- Kutu içi enerji 0,390.
+- AP pointing 0,746, PA 0,566.
+- Model kaçırdığı vakalarda 0,171.
+- IoU eşiği 0,3 test için sabitlendi.
+- Not: 934 haritanın 45'inde en sıcak nokta görüntünün dış kenar şeridinde; bu sadece bir ipucu, akciğer maskesiyle test aşamasında ölçülecek, raporda kullanılmayacak.
 
 ## 7. TÜBİTAK 2209-A (2026, 1. dönem)
 
@@ -126,7 +136,7 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 ## 9. Sıradaki adımlar
 
 1. 0fe4fb7 commit'inin push edildiğinin doğrulanması.
-2. Not defteri 07'nin Kaggle'da çalıştırılması ve çıktılarının kontrolü; seçilen IoU eşiğinin (T_STAR) test için sabitlenmesi.
+2. ~~Not defteri 07'nin Kaggle'da çalıştırılması ve çıktılarının kontrolü; seçilen IoU eşiğinin (T_STAR) test için sabitlenmesi.~~ Tamamlandı (results/gradcam/).
 3. CLAHE ve ağırlıklı kayıp kararı (bkz. açık işler), tohum kontrolleri (en az 3 tohum).
 4. Tek seferlik final test: AUROC, duyarlılık, özgüllük, F1, karmaşıklık matrisi, AP/PA, katmanlı AUROC, güven aralıkları.
 5. Test kümesinde Grad-CAM (sabit eşikle), akciğer dışı odak ölçümü için akciğer maskesi.
@@ -143,7 +153,7 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 
 ## 11. Commit geçmişi (önemli olanlar)
 
-dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması.
+dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · (bu commit) Grad-CAM doğrulama sonuçları, rapor bölümleri, günlük.
 
 ## 12. Bu dosyada henüz eksik olanlar
 

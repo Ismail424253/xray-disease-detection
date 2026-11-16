@@ -14,6 +14,12 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ---
 
+### 2026-11-16 · Muhammed · Grad-CAM ısı haritaları doğrulama kümesinde radyolog kutularıyla karşılaştırıldı
+- Ne denendi: Notebook 07 ile 384 × 384 referans modelin Grad-CAM haritaları, doğrulama kümesindeki 934 zatürre görüntüsünde (365 hasta, 1.509 kutu) pointing game, IoU ve kutu içi enerji ile ölçüldü. Rastgele nokta, görüntü merkezi ve eğitim kutularının ortalaması referans olarak kullanıldı. Test kümesine dokunulmadı.
+- Ayarlar / kod sürümü (git commit): 0fe4fb7 (kod), bu commit (sonuçlar)
+- Sonuç: results/gradcam/metrics.json ve results/experiments.csv içindeki rsna_gradcam_validation_384 satırı. Pointing game 0,703 (rastgele 0,118, ortalama kutu 0,592). IoU 0,299, ortalama kutuyla aynı düzeyde. IoU eşiği 0,3 seçildi ve test için sabitlendi.
+- Ne öğrendik / sonraki adım: Haritalar rastgele noktadan ve merkezden çok daha sık kutuya düşüyor, ortalama kutuyu da yaklaşık 0,11 geçiyor; ancak 12 × 12 çözünürlük nedeniyle IoU ortalama kutudan iyi değil. Modelin kaçırdığı vakalarda haritalar da kutuları kaçırıyor. Sonraki adım: CLAHE ve tohum kontrolleri, ardından tek seferlik final test.
+
 ### 2026-10-22 · Muhammed · Aşırı öğrenme deneyi: düşük öğrenme hızı, dropout ve güçlü veri artırma
 - Ne denendi: Notebook 06 ile 384 × 384 ImageNet başlangıçlı DenseNet-121 modelinin üç varyantı eğitildi; her biri referans koşunun tek bir yönünü değiştirdi: (a) düşük öğrenme hızı (3×10⁻⁵), (b) dropout 0.5 + weight decay 1×10⁻², (c) daha güçlü veri artırma. Referans koşu notebook 05'ten alındı (yeniden eğitilmedi). Üç varyant aynı doğrulama görüntüleri üzerinde eşleştirilmiş hasta bazlı bootstrap ile karşılaştırıldı.
 - Ayarlar / kod sürümü (git commit): 8bde212 (kod), edeb4fb (sonuçlar). Kaggle Version 1 başarısız oldu (Kaggle girdi verilerini bağlayamadı); Version 2 kullanıldı.

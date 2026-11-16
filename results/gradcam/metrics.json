@@ -1,0 +1,522 @@
+{
+  "split_used": "validation (test split not loaded)",
+  "model": "densenet121_imagenet_384_best.pt from notebook 05",
+  "prediction_check": {
+    "max_abs_prob_difference_vs_nb05": 0.00036,
+    "val_auroc_recomputed": 0.8878,
+    "val_auroc_nb05": 0.8878
+  },
+  "decision_threshold": {
+    "rule": "Youden on all validation images",
+    "value": 0.2344
+  },
+  "cam": {
+    "method": "Grad-CAM",
+    "target_layer": "ReLU(features) of DenseNet-121, the layer averaged by the classifier",
+    "feature_map": "12 x 12",
+    "upsampling": "bilinear to 384 x 384",
+    "max_relative_difference_vs_classic_cam": 1.67e-07
+  },
+  "images": {
+    "validation": 4164,
+    "pneumonia": 934,
+    "boxes": 1509,
+    "patients_with_pneumonia": 365,
+    "empty_heatmaps": 3
+  },
+  "iou_threshold": {
+    "selected": 0.3,
+    "rule": "highest mean model IoU on validation; frozen for the test set",
+    "mean_iou_by_threshold_model": {
+      "0.1": 0.2563,
+      "0.2": 0.2889,
+      "0.3": 0.299,
+      "0.4": 0.2965,
+      "0.5": 0.282,
+      "0.6": 0.2536,
+      "0.7": 0.2102,
+      "0.8": 0.1506,
+      "0.9": 0.0726
+    },
+    "mean_iou_by_threshold_prior": {
+      "0.1": 0.2285,
+      "0.2": 0.2717,
+      "0.3": 0.2977,
+      "0.4": 0.3083,
+      "0.5": 0.3032,
+      "0.6": 0.2797,
+      "0.7": 0.2369,
+      "0.8": 0.1667,
+      "0.9": 0.061
+    }
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "unit": "patient",
+    "paired": true
+  },
+  "results": {
+    "all": {
+      "images": 934,
+      "patients": 365,
+      "model": {
+        "value": 0.7034,
+        "ci95": [
+          0.6578,
+          0.7406
+        ]
+      },
+      "random_expected": {
+        "value": 0.1182,
+        "ci95": [
+          0.1081,
+          0.1277
+        ]
+      },
+      "center": {
+        "value": 0.1071,
+        "ci95": [
+          0.0812,
+          0.1337
+        ]
+      },
+      "prior": {
+        "value": 0.5921,
+        "ci95": [
+          0.5492,
+          0.631
+        ]
+      },
+      "iou": {
+        "value": 0.299,
+        "ci95": [
+          0.2801,
+          0.3156
+        ]
+      },
+      "iou_prior": {
+        "value": 0.2977,
+        "ci95": [
+          0.2776,
+          0.3164
+        ]
+      },
+      "energy_in_box": {
+        "value": 0.3895,
+        "ci95": [
+          0.3637,
+          0.4106
+        ]
+      },
+      "hit_minus_random": {
+        "value": 0.5852,
+        "ci95": [
+          0.5459,
+          0.6181
+        ]
+      },
+      "hit_minus_center": {
+        "value": 0.5964,
+        "ci95": [
+          0.5493,
+          0.6389
+        ]
+      },
+      "hit_minus_prior": {
+        "value": 0.1113,
+        "ci95": [
+          0.0702,
+          0.1494
+        ]
+      },
+      "iou_minus_prior": {
+        "value": 0.0013,
+        "ci95": [
+          -0.0172,
+          0.0202
+        ]
+      },
+      "energy_minus_random": {
+        "value": 0.2712,
+        "ci95": [
+          0.2532,
+          0.2864
+        ]
+      }
+    },
+    "AP": {
+      "images": 713,
+      "patients": 254,
+      "model": {
+        "value": 0.7461,
+        "ci95": [
+          0.698,
+          0.7866
+        ]
+      },
+      "random_expected": {
+        "value": 0.1346,
+        "ci95": [
+          0.1233,
+          0.145
+        ]
+      },
+      "center": {
+        "value": 0.136,
+        "ci95": [
+          0.1048,
+          0.1662
+        ]
+      },
+      "prior": {
+        "value": 0.6171,
+        "ci95": [
+          0.5706,
+          0.6592
+        ]
+      },
+      "iou": {
+        "value": 0.3066,
+        "ci95": [
+          0.2855,
+          0.3254
+        ]
+      },
+      "iou_prior": {
+        "value": 0.3288,
+        "ci95": [
+          0.3069,
+          0.3496
+        ]
+      },
+      "energy_in_box": {
+        "value": 0.4123,
+        "ci95": [
+          0.3829,
+          0.4365
+        ]
+      },
+      "hit_minus_random": {
+        "value": 0.6116,
+        "ci95": [
+          0.5697,
+          0.6473
+        ]
+      },
+      "hit_minus_center": {
+        "value": 0.6101,
+        "ci95": [
+          0.5542,
+          0.6589
+        ]
+      },
+      "hit_minus_prior": {
+        "value": 0.129,
+        "ci95": [
+          0.0829,
+          0.1696
+        ]
+      },
+      "iou_minus_prior": {
+        "value": -0.0222,
+        "ci95": [
+          -0.0421,
+          -0.0021
+        ]
+      },
+      "energy_minus_random": {
+        "value": 0.2777,
+        "ci95": [
+          0.2573,
+          0.2947
+        ]
+      }
+    },
+    "PA": {
+      "images": 221,
+      "patients": 174,
+      "model": {
+        "value": 0.5656,
+        "ci95": [
+          0.4956,
+          0.6371
+        ]
+      },
+      "random_expected": {
+        "value": 0.0654,
+        "ci95": [
+          0.0578,
+          0.0738
+        ]
+      },
+      "center": {
+        "value": 0.0136,
+        "ci95": [
+          0.0,
+          0.0299
+        ]
+      },
+      "prior": {
+        "value": 0.5113,
+        "ci95": [
+          0.43,
+          0.5887
+        ]
+      },
+      "iou": {
+        "value": 0.2746,
+        "ci95": [
+          0.2422,
+          0.3083
+        ]
+      },
+      "iou_prior": {
+        "value": 0.1973,
+        "ci95": [
+          0.1769,
+          0.2185
+        ]
+      },
+      "energy_in_box": {
+        "value": 0.3157,
+        "ci95": [
+          0.2798,
+          0.3518
+        ]
+      },
+      "hit_minus_random": {
+        "value": 0.5002,
+        "ci95": [
+          0.4331,
+          0.5683
+        ]
+      },
+      "hit_minus_center": {
+        "value": 0.552,
+        "ci95": [
+          0.4788,
+          0.6255
+        ]
+      },
+      "hit_minus_prior": {
+        "value": 0.0543,
+        "ci95": [
+          -0.0248,
+          0.1341
+        ]
+      },
+      "iou_minus_prior": {
+        "value": 0.0773,
+        "ci95": [
+          0.0482,
+          0.1051
+        ]
+      },
+      "energy_minus_random": {
+        "value": 0.2503,
+        "ci95": [
+          0.2192,
+          0.2812
+        ]
+      }
+    },
+    "found_by_model": {
+      "images": 823,
+      "patients": 300,
+      "model": {
+        "value": 0.7752,
+        "ci95": [
+          0.7349,
+          0.8108
+        ]
+      },
+      "random_expected": {
+        "value": 0.1269,
+        "ci95": [
+          0.1165,
+          0.1369
+        ]
+      },
+      "center": {
+        "value": 0.1166,
+        "ci95": [
+          0.0877,
+          0.1454
+        ]
+      },
+      "prior": {
+        "value": 0.6282,
+        "ci95": [
+          0.5833,
+          0.6678
+        ]
+      },
+      "iou": {
+        "value": 0.3268,
+        "ci95": [
+          0.3089,
+          0.3437
+        ]
+      },
+      "iou_prior": {
+        "value": 0.3164,
+        "ci95": [
+          0.2959,
+          0.3357
+        ]
+      },
+      "energy_in_box": {
+        "value": 0.4252,
+        "ci95": [
+          0.4012,
+          0.4456
+        ]
+      },
+      "hit_minus_random": {
+        "value": 0.6483,
+        "ci95": [
+          0.6131,
+          0.6789
+        ]
+      },
+      "hit_minus_center": {
+        "value": 0.6586,
+        "ci95": [
+          0.6119,
+          0.7024
+        ]
+      },
+      "hit_minus_prior": {
+        "value": 0.147,
+        "ci95": [
+          0.1057,
+          0.1856
+        ]
+      },
+      "iou_minus_prior": {
+        "value": 0.0103,
+        "ci95": [
+          -0.0091,
+          0.031
+        ]
+      },
+      "energy_minus_random": {
+        "value": 0.2984,
+        "ci95": [
+          0.2823,
+          0.3127
+        ]
+      }
+    },
+    "missed_by_model": {
+      "images": 111,
+      "patients": 103,
+      "model": {
+        "value": 0.1712,
+        "ci95": [
+          0.1018,
+          0.2414
+        ]
+      },
+      "random_expected": {
+        "value": 0.054,
+        "ci95": [
+          0.0457,
+          0.0638
+        ]
+      },
+      "center": {
+        "value": 0.036,
+        "ci95": [
+          0.0083,
+          0.0726
+        ]
+      },
+      "prior": {
+        "value": 0.3243,
+        "ci95": [
+          0.2353,
+          0.4132
+        ]
+      },
+      "iou": {
+        "value": 0.0933,
+        "ci95": [
+          0.064,
+          0.1245
+        ]
+      },
+      "iou_prior": {
+        "value": 0.1589,
+        "ci95": [
+          0.1367,
+          0.1834
+        ]
+      },
+      "energy_in_box": {
+        "value": 0.1242,
+        "ci95": [
+          0.0879,
+          0.1614
+        ]
+      },
+      "hit_minus_random": {
+        "value": 0.1171,
+        "ci95": [
+          0.047,
+          0.1867
+        ]
+      },
+      "hit_minus_center": {
+        "value": 0.1351,
+        "ci95": [
+          0.055,
+          0.2167
+        ]
+      },
+      "hit_minus_prior": {
+        "value": -0.1532,
+        "ci95": [
+          -0.2632,
+          -0.0404
+        ]
+      },
+      "iou_minus_prior": {
+        "value": -0.0656,
+        "ci95": [
+          -0.1035,
+          -0.0279
+        ]
+      },
+      "energy_minus_random": {
+        "value": 0.0702,
+        "ci95": [
+          0.0324,
+          0.1083
+        ]
+      }
+    }
+  },
+  "runs": [
+    {
+      "name": "rsna_gradcam_validation_384",
+      "params": {
+        "model": "densenet121_imagenet_384",
+        "cam": "Grad-CAM",
+        "iou_threshold": 0.3,
+        "split": "validation"
+      },
+      "metrics": {
+        "val_pointing_game": 0.7034,
+        "val_pointing_game_random": 0.1182,
+        "val_mean_iou": 0.299,
+        "val_energy_in_box": 0.3895
+      }
+    }
+  ],
+  "quick_test": false,
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130"
+  }
+}
