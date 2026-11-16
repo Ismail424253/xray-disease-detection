@@ -1,0 +1,150 @@
+# Proje Bağlamı (project_context.md)
+
+Bu dosya projenin ortak hafızasıdır. Yeni bir yapay zekâ oturumu, yeni bir ekip üyesi ya da danışman, projede neyin neden yapıldığını önce buradan okur.
+Her adımın sonunda güncellenir. Ayrıntılı sayılar `results/` altındaki dosyalardadır; bu dosya kararları, kuralları ve açık işleri özetler.
+
+Son güncelleme: 2026-11-16 (Claude Opus 5.5 ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
+
+---
+
+## 1. Proje
+
+- **Konu:** Göğüs röntgenlerinde derin öğrenme ile zatürre (birincil) ve tüberküloz (ikincil) bulgusu tespiti. Kararlar Grad-CAM ısı haritalarıyla açıklanır ve haritalar radyolog kutularıyla sayısal olarak karşılaştırılır.
+- **Ekip:** Muhammed İsmail Ketenci, Eray Kırcal, Furkan Özyücel, Kayra Meral. Danışman: Prof. Dr. Şenol Zafer Erdoğan. Konya Gıda ve Tarım Üniversitesi, Bilgisayar Mühendisliği.
+- **Takvim:** Aralık 2026 sonu MVP (zatürre modeli, test sonuçları, basit arayüz). Mayıs 2027 sonu final teslim.
+- **Kaynak belge:** Danışmanın "Proje 4 – Röntgen Görüntülerinden Görüntü İşleme ile Hastalık Tespiti" önerisi. Bu belgede ayrıca sınıf dengesizliği (ağırlıklı kayıp / focal loss), kontrast normalizasyonu ve accuracy, recall, specificity, F1 raporlaması geçer.
+- **Depo:** GitHub, özel depo `Ismail424253/xray-disease-detection`. Kaggle kullanıcı adı: `muhammedsmailketenci`.
+
+## 2. Çalışma düzeni
+
+1. Not defterlerini Claude (claude.ai) yazar ve göndermeden önce küçük ya da sahte veriyle baştan sona çalıştırır.
+2. Ekip not defterini Kaggle'da çalıştırır ve çıktıları Claude'a gönderir.
+3. Claude çıktıları kontrol eder, sonra Antigravity'ye yapıştırılacak bir yönerge verir. Yönerge şunları yaptırır: sonuçları `results/` altına koymak, `results/experiments.csv`'ye satır eklemek (`log_experiment()`), `docs/experiment_journal.md` ve `report/ai_usage_log.md`'yi güncellemek, raporun ilgili bölümünü İngilizce yazmak ve bu dosyayı güncellemek.
+4. Claude, Antigravity'nin yazdığı metni kontrol eder. Geçmişte yakalanan abartılar: "consistently", "unlikely due to chance", %57 için "about half", dalgalanan kayıp için "validation loss rose", "did not depend on input size".
+5. Antigravity'den özet değil, ham terminal çıktısı istenir ("Do not summarise. Paste the raw output").
+6. Antigravity commit ederken asla force push yapmaz. Çakışma olursa durur ve sorar.
+7. Kullanıcıya açıklamalar Türkçe, tam cümlelerle ve adım adım yapılır.
+
+## 3. Değişmez kurallar
+
+**Veri**
+- RSNA ve NIH ChestX-ray14 aynı deneyde kullanılmaz (RSNA, NIH'nin alt kümesidir).
+- Bölme hasta bazlıdır. Test kümesi bir kez oluşturuldu (`data/splits/rsna_splits.csv`) ve yalnızca nihai değerlendirmede bir kez kullanılır. Model, eşik ve ayar seçimi yalnızca doğrulama kümesinde yapılır.
+- Yasak hazır ağırlıklar: TorchXRayVision `densenet121-res224-all`, `-nih`, `-rsna`. İzinli: torchvision ImageNet, TorchXRayVision `chex`, `mimic_ch`, `mimic_nb`, `pc`.
+- Shenzhen ve Montgomery yalnızca tüberküloz dış testi içindir.
+- Veri artırmada çevirme (yatay ya da dikey) yoktur.
+- Veri dosyaları ve model ağırlıkları Git'e eklenmez.
+
+**Deney**
+- Tohum 42. Her çalışma `results/experiments.csv`'ye kaydedilir.
+- Ana ölçü AUROC. Ayrıca AUPRC, AP içi ve PA içi AUROC, yalnızca çekim yönüne dayanan referans AUROC.
+- Güven aralıkları hasta bazlı bootstrap ile hesaplanır; karşılaştırmalar eşleştirilmiştir. Not defteri 04–06: 1.000 yeniden örnekleme. Not defteri 07 ve sonrası: 2.000 (TÜBİTAK metniyle uyumlu).
+
+**Rapor** (`report/`, İngilizce)
+- Her sayının yanında `<!-- source: dosya -->` notu bulunur. Henüz olmayan sonuçlar için `TODO(result)` yazılır.
+- Şekil ve tablo numaraları sabit yazılmaz. Başlık, tablo ve şekillerin önünde ve arkasında boş satır olur.
+- Şekil açıklamalarında anatomi, sağ/sol ve klinik yorum olmaz. (Röntgende hastanın sağı görüntünün solundadır; ajan bunu 12 Ekim'de karıştırmıştı.)
+- Yapılmamış iş geçmiş zamanla yazılmaz.
+- Yapay zekâ kullanımı `report/ai_usage_log.md`'ye araç adıyla dürüstçe yazılır.
+
+**Kaggle**
+- GPU gerektiren işlerde hızlandırıcı GPU T4 x2.
+- Girdiler not defterinde yol sabit kodlanmadan, `/kaggle/input` altında sınırlı derinlikte aranarak bulunur (`find()`; tam `rglob` 13 dakika sürmüştü).
+- Çalıştırma, hücreler elle çalıştırılmadan Save Version → Save & Run All (Commit) ile yapılır. (Not defteri 06 Sürüm 1, ERRORED_MOUNTING_DATASET ile düşmüştü.) Ardından etkileşimli oturum güç düğmesiyle kapatılır.
+- Çıktılar Output sekmesinden tek tek indirilir; "Download All" kullanılmaz (7 GB'lık dosyayı da indirir). Chrome JSON'u .txt olarak kaydedebilir, uzantı kontrol edilir.
+
+## 4. Veri
+
+- **RSNA Pneumonia Detection Challenge:** 26.684 görüntü; 6.012 "Lung Opacity" (pozitif), 8.851 "Normal", 11.821 "No Lung Opacity / Not Normal". Negatif sınıf zatürre dışı anormallikleri de içerir.
+- Pozitif oranı %22,5; AP'de %38,3, PA'da %9,3 (kısayol riski).
+- `patientId` aslında görüntü kimliğidir. RSNA eşleme dosyası (30.000 kayıt) ile her görüntü NIH hasta numarasına bağlandı (%100 eşleşme): 11.452 hasta; 4.355 hastanın birden fazla görüntüsü var (19.587 görüntü, %73,4); bir hastada en çok 65 görüntü.
+- **Bölme (not defteri 02):** StratifiedGroupKFold, 20 kat, grup = NIH hastası, katman = etiket × çekim yönü. Katlar 0–2 test, 3–5 doğrulama, 6–19 eğitim.
+
+| Küme | Görüntü | Hasta | Pozitif | AP payı | AP pozitif | PA pozitif |
+|---|---|---|---|---|---|---|
+| Eğitim | 18.322 | 7.979 | %22,5 | %44,9 | %38,7 | %9,3 |
+| Doğrulama | 4.164 | 1.743 | %22,4 | %46,1 | %37,2 | %9,8 |
+| Test | 4.198 | 1.730 | %22,7 | %48,4 | %37,8 | %8,5 |
+
+- **Ön işleme (not defteri 03):** Bütün görüntüler 1024 × 1024, MONOCHROME2, uint8. Kırpma ve dolgu olmadan INTER_AREA ile 512 × 512'ye küçültüldü; tek dosya `images_512.npy` (7,0 GB), satırlar `index.csv` sırasında (patientId'ye göre sıralı). 9.555 kutu her görüntünün kendi boyutuna göre ölçeklenip `boxes_512.csv`'ye yazıldı. Kontroller: 0 siyah görüntü, 20 rastgele görüntüde 0 uyuşmazlık.
+- AP görüntülerde "PORTABLE" yazısı ve yön işaretleri görülüyor; ısı haritalarında kısayol olarak kontrol edilecek.
+
+## 5. Not defterleri
+
+| No | Dosya | Ne yapar | Kaggle girdileri | Çıktı → depo |
+|---|---|---|---|---|
+| 01 | `01_rsna_eda.ipynb` | Keşif analizi | RSNA yarışma verisi | `results/eda/` |
+| 02 | `02_rsna_patient_split.ipynb` | Hasta bazlı bölme (internet açık) | RSNA verisi + eşleme dosyası | `data/splits/rsna_splits.csv`, `results/splits/` |
+| 03 | `03_rsna_preprocess_512.ipynb` | 512 × 512'ye dönüştürme | RSNA verisi | `results/preprocessing/` (npy Kaggle'da kalır) |
+| 04 | `04_rsna_baseline_densenet121.ipynb` | ImageNet ve CheXpert başlangıcı, 224 | 03 çıktısı, `rsna-patient-splits` | `results/baseline/` |
+| 05 | `05_rsna_resolution_imagenet.ipynb` | 384 ve 512 girdi boyutu | 03, splits, 04 çıktısı | `results/resolution/` |
+| 06 | `06_rsna_regularisation_384.ipynb` | Aşırı öğrenmeye karşı üç deneme | 03, splits, 05 çıktısı | `results/regularisation/` |
+| 07 | `07_rsna_gradcam_validation.ipynb` | Grad-CAM, pointing game, IoU (doğrulama) | 03, splits, 05 çıktısı | `results/gradcam/` (bekleniyor) |
+
+Model ağırlıkları Kaggle'da kalır; referans model 05'in çıktısındaki `models/densenet121_imagenet_384_best.pt`.
+
+## 6. Model geliştirme sonuçları (tümü doğrulama kümesi)
+
+Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğrusal katman; ağırlıksız BCE; AdamW, öğrenme oranı 1e-4, weight decay 1e-5; etkin yığın 64; en çok 12 epoch, sabır 3; OneCycle (%10 ısınma, kosinüs); karışık hassasiyet; veri artırma ±10° döndürme, 0,9–1,1 ölçek, %5 kaydırma, ±0,05 parlaklık, 0,9–1,1 kontrast, çevirme yok.
+
+| Deney | AUROC (%95 GA) | AP / PA | Not |
+|---|---|---|---|
+| 04 ImageNet 224 | 0,882 (0,867–0,896) | 0,833 / 0,871 | En iyi epoch 3, 8,3 dk |
+| 04 CheXpert 224 | 0,873 (0,857–0,886) | 0,833 / 0,844 | Fark −0,009 (−0,018 ile −0,001) |
+| 05 ImageNet 384 | **0,888 (0,873–0,901)** | 0,844 / 0,872 | Mikro-yığın 32 × 2; 24,4 dk; **referans model** |
+| 05 ImageNet 512 | 0,885 (0,872–0,898) | 0,839 / 0,877 | Mikro-yığın 16 × 4; 42,9 dk |
+| 06 Düşük öğrenme oranı (3e-5) | 0,883 | 0,840 / 0,870 | Referansa göre −0,004 (−0,009 ile −0,001) |
+| 06 Dropout 0,5 + wd 1e-2 | 0,889 | 0,842 / 0,877 | +0,001 (−0,003 ile +0,005) |
+| 06 Güçlü veri artırma | 0,889 (0,875–0,902) | 0,835 / 0,885 | +0,001 (−0,006 ile +0,009); aşırı öğrenmeyi geciktirdi |
+
+- Yalnızca çekim yönüne dayanan referans: 0,695 (0,673–0,714).
+- Yedi model 0,873–0,889 aralığında; doğrulama AUROC'u platoya ulaştı. En basit ayar olan 384 ImageNet modeli seçildi.
+- Katmanlı AUROC (AP ve PA AUROC'unun görüntü sayısına göre ağırlıklı ortalaması), referans model için doğrulamada yaklaşık 0,859 (güven aralığı hesaplanmadı; rapora yazılmadı).
+
+## 7. TÜBİTAK 2209-A (2026, 1. dönem)
+
+- Başvuru 6 Kasım'da gönderildi, danışman onayladı. Kurum e-imzası 16–23 Kasım (takip edilecek). Sonuçlar e-BİDEB'de, tahminen Nisan–Mayıs 2027. Proje süresi sonuçların ilanından itibaren 12 ay.
+- Başlık: "Göğüs Röntgenlerinde Derin Öğrenme ile Zatürre Bulgusu Tespiti ve Model Kararlarının Açıklanabilirliğinin Nicel Değerlendirilmesi". Bütçe 12.000 TL hizmet alımı (6.000 dil modeli API kredisi + 6.000 bulut GPU; TCMB 5 Kasım kuru 50,0489).
+- **Metinde verilen ve projeyi bağlayan sözler:**
+  - İP1 (1–2. ay): referans model en az 3 tohumla yeniden eğitilir; eşik doğrulamada seçilir; test bir kez; hedef test AUROC ≥ 0,85; AP ve PA AUROC'unun güven aralığı alt sınırı > 0,5; katmanlı AUROC ve çekim yönü referansı raporlanır. B planı: tohumlar arası fark > 0,02 ise üç tohum ortalaması; yalnızca doğrulamada akciğere kırpma ve daha büyük mimari denenir.
+  - İP2 (3–5. ay): bütün kutulu test görüntülerinde pointing game (birden çok kutuda herhangi birine düşmesi isabet) ve IoU (eşik doğrulamada seçilip sabitlenir); rastgele referans (kutu alanı oranı) ve merkez referansı; AP/PA ve doğru/yanlış tahmin ayrımı; haritaların akciğer dışına (cihaz yazıları) düşme sıklığı.
+  - İP3 (6–7. ay): TBX11K; eğitim+doğrulama birleştirilip görüntü düzeyinde yeniden bölünür; yakın kopyalar algısal özetle aynı kümeye; Montgomery (138, 58 TB) ve Shenzhen (662, 336 TB) dış test; dış setlerle çakışanlar eğitimden çıkarılır.
+  - İP4 (8–9. ay): test kümesinden 150 pozitif + 150 negatif (çekim yönü oranı korunur); en az 3 genel amaçlı model, her görüntü 3 kez; olasılık 0–100, varlık, konum; Fleiss kappa; Bonferroni (%98,3 GA); ret ve biçim dışı yanıt oranı raporlanır.
+  - İP5 (10–12. ay): web tabanlı uygulama.
+  - Bootstrap 2.000 yeniden örnekleme.
+- Danışmana sorulacak: proje sürerken mezun olmanın desteğe etkisi; etik kurul muafiyet belgesi.
+
+## 8. Uygulama planı (İP5 ve MVP)
+
+- Streamlit, tarayıcıda açılan tek sayfa. DICOM, PNG ve JPG kabul eder.
+- Bizim modelin olasılığı ve ısı haritası 10 saniyenin altında gösterilir.
+- Kullanıcı isterse listeden bir dil modeli seçer; görüntü gönderilmeden önce onay penceresi çıkar.
+- Görüntüler ve sonuçlar kaydedilmez; veritabanı yoktur.
+- Uyarı: araştırma amaçlıdır, teşhis yerine geçmez; yalnızca önden çekilmiş yetişkin göğüs röntgenleri desteklenir.
+- Sunumda raporlu gerçek bir hasta görüntüsü kullanılacak: yazılı izin, görüntü üzerindeki ve DICOM içindeki kimlik bilgilerinin silinmesi (bunun için küçük bir anonimleştirme betiği yazılacak); izin kapsamında değilse dil modellerine gönderilmez.
+
+## 9. Sıradaki adımlar
+
+1. 0fe4fb7 commit'inin push edildiğinin doğrulanması.
+2. Not defteri 07'nin Kaggle'da çalıştırılması ve çıktılarının kontrolü; seçilen IoU eşiğinin (T_STAR) test için sabitlenmesi.
+3. CLAHE ve ağırlıklı kayıp kararı (bkz. açık işler), tohum kontrolleri (en az 3 tohum).
+4. Tek seferlik final test: AUROC, duyarlılık, özgüllük, F1, karmaşıklık matrisi, AP/PA, katmanlı AUROC, güven aralıkları.
+5. Test kümesinde Grad-CAM (sabit eşikle), akciğer dışı odak ölçümü için akciğer maskesi.
+6. Streamlit MVP (Aralık sonu).
+7. Tüberküloz (TBX11K, dış test), dil modeli karşılaştırması.
+
+## 10. Açık işler ve bekleyen kararlar
+
+- **CLAHE deneyi:** Raporda `TODO(result): CLAHE experiment` duruyor, deney yapılmadı. Final testten önce ya yapılacak ya da TODO kaldırılıp gerekçe yazılacak.
+- **Sınıf dengesizliği:** Ağırlıksız BCE kullanıldı. AUROC sınıf oranından etkilenmediği için savunulabilir; raporda bir cümleyle gerekçelendirilecek ya da ağırlıklı kayıp doğrulamada denenecek.
+- **ai_usage_log:** 2026-09-30 ve 2026-10-08 satırlarında gözden geçiren alanı "TODO".
+- **Akciğer dışı odak ölçümü:** Not defteri 07'de yok; test aşamasında eklenecek.
+- **TÜBİTAK:** e-imza takibi; etik kurul muafiyetine önceden danışılması; fatura için TTO ile görüşme.
+
+## 11. Commit geçmişi (önemli olanlar)
+
+dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması.
+
+## 12. Bu dosyada henüz eksik olanlar
+
+İlk proje analizi, 30 Eylül gereksinim belgesi, not defteri 01 ve 02'nin ayrıntıları, 13–29 Ekim arasındaki konuşmalar ve 3–6 Kasım arasındaki danışman görüşmesi henüz bu dosyaya işlenmedi. Bu dönemlerin yazışmaları gelince güncellenecek.

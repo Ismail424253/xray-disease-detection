@@ -45,6 +45,8 @@ Bu dosya, bu klasörde çalışan yapay zekâ ajanının her oturumda uyması ge
 - Rastgelelik tohumları sabitlenir (`seed=42` varsayılan).
 - Her epoch sonunda checkpoint kaydedilir, çünkü Kaggle oturumları 12 saatte kapanır.
 - Metrikler: AUROC (ana metrik), duyarlılık, özgüllük, F1, karmaşıklık matrisi. Nihai sonuçlar %95 bootstrap güven aralığıyla verilir.
+- Her oturumun başında önce docs/project_context.md okunur. Bu dosyadaki kurallar ve kararlar geçerlidir.
+- Her deney, karar ya da önemli değişiklikten sonra docs/project_context.md güncellenir. Eski bilgi silinmez, değişen yer düzeltilir ve en üstteki "Son güncelleme" tarihi yenilenir.
 
 ## Klasör yapısı
 
