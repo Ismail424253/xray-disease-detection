@@ -98,5 +98,4 @@ The full procedure is implemented in `notebooks/03_rsna_preprocess_512.ipynb`.
 
 ![Three randomly selected training images that each carry at least one bounding box, shown before resizing (left, 1024 × 1024) and after resizing (right, 512 × 512) with the boxes drawn at each resolution. The purpose of this figure is to confirm that the bounding boxes remain correctly aligned after the coordinate rescaling step.](../../results/preprocessing/fig_box_check.png)
 
-Intensity normalisation, contrast enhancement and data augmentation will be applied at training time and will be described in the Methods chapter.
-TODO(result): CLAHE experiment — compare training with and without CLAHE pre-processing on the validation AUROC.
+Intensity normalisation and data augmentation are applied at training time and are described in the Methods chapter. Contrast enhancement with CLAHE was evaluated on the validation split and was not adopted (see the Results and Discussion chapter).

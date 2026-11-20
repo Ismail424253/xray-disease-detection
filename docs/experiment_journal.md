@@ -14,6 +14,12 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ---
 
+### 2026-11-20 · Muhammed · Test öncesi son kontroller: CLAHE, ağırlıklı kayıp, tohumlar
+- Ne denendi: Not defteri 08 ile 384 × 384 referans modele göre üç tek değişiklik doğrulama kümesinde denendi: CLAHE, ağırlıklı kayıp (pozitif ağırlık 3,44) ve tohum 43 ile 44. Karar kuralları çalıştırmadan önce commit edildi (61951a7). Test kümesine dokunulmadı.
+- Ayarlar / kod sürümü (git commit): 61951a7 (kod), bu commit (sonuçlar)
+- Sonuç: results/pretest/metrics.json. CLAHE 0,885 (fark −0,003; −0,008 ile +0,001), ağırlıklı kayıp 0,887 (fark −0,000; −0,007 ile +0,006): ikisi de benimsenmedi. Tohumlar 0,888 / 0,883 / 0,884, fark 0,005 < 0,02: B planı gerekmedi. Üç tohum ortalaması 0,893, kural gereği kullanılmadı.
+- Ne öğrendik / sonraki adım: Doğrulama başarısı platoda ve şansa çok az bağlı. Final model not defteri 05'in 384 × 384 modeli (tohum 42). Referansın doğrulama sonucu seçim nedeniyle biraz iyimser olabilir; testte 0,88 civarı beklenebilir. Sonraki adım: tek seferlik final test (not defteri 09).
+
 ### 2026-11-16 · Muhammed · Grad-CAM ısı haritaları doğrulama kümesinde radyolog kutularıyla karşılaştırıldı
 - Ne denendi: Notebook 07 ile 384 × 384 referans modelin Grad-CAM haritaları, doğrulama kümesindeki 934 zatürre görüntüsünde (365 hasta, 1.509 kutu) pointing game, IoU ve kutu içi enerji ile ölçüldü. Rastgele nokta, görüntü merkezi ve eğitim kutularının ortalaması referans olarak kullanıldı. Test kümesine dokunulmadı.
 - Ayarlar / kod sürümü (git commit): 0fe4fb7 (kod), c258542 (sonuçlar)

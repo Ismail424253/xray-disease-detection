@@ -169,4 +169,40 @@ The IoU threshold (*t* = 0.3) was selected to maximise the model's mean IoU on t
 The 12 × 12 feature-map resolution restricts the IoU that any threshold can achieve.
 All numbers are from the validation set; the threshold is now frozen and the test-set evaluation will follow after the final model is fixed.
 
+## Development Experiment: Last Checks Before the Test Set
+
+All numbers in this subsection are from the validation split (4,164 images from 1,743 patients <!-- source: results/pretest/metrics.json -->); the test split was not used. <!-- source: results/pretest/metrics.json -->
+Confidence intervals are 95% paired patient-level bootstrap intervals (2,000 resamples). <!-- source: results/pretest/metrics.json -->
+
+| Run | AUROC (95% CI) | View-stratified AUROC (95% CI) | AUROC within AP | AUROC within PA | Δ AUROC vs reference (95% CI) | Best epoch |
+|---|---|---|---|---|---|---|
+| Reference (seed 42) | 0.888 (0.873–0.901) <!-- source: results/pretest/metrics.json --> | 0.859 (0.842–0.876) <!-- source: results/pretest/metrics.json --> | 0.844 <!-- source: results/pretest/metrics.json --> | 0.872 <!-- source: results/pretest/metrics.json --> | | 3 <!-- source: results/pretest/metrics.json --> |
+| CLAHE | 0.885 (0.870–0.898) <!-- source: results/pretest/metrics.json --> | 0.857 (0.840–0.874) <!-- source: results/pretest/metrics.json --> | 0.834 <!-- source: results/pretest/metrics.json --> | 0.876 <!-- source: results/pretest/metrics.json --> | −0.003 (−0.008 to +0.001) <!-- source: results/pretest/metrics.json --> | 3 <!-- source: results/pretest/metrics.json --> |
+| Weighted loss | 0.887 (0.873–0.901) <!-- source: results/pretest/metrics.json --> | 0.861 (0.845–0.878) <!-- source: results/pretest/metrics.json --> | 0.837 <!-- source: results/pretest/metrics.json --> | 0.882 <!-- source: results/pretest/metrics.json --> | −0.000 (−0.007 to +0.006) <!-- source: results/pretest/metrics.json --> | 5 <!-- source: results/pretest/metrics.json --> |
+| Seed 43 | 0.883 (0.867–0.896) <!-- source: results/pretest/metrics.json --> | 0.856 (0.839–0.872) <!-- source: results/pretest/metrics.json --> | 0.834 <!-- source: results/pretest/metrics.json --> | 0.875 <!-- source: results/pretest/metrics.json --> | −0.005 (−0.013 to +0.002) <!-- source: results/pretest/metrics.json --> | 4 <!-- source: results/pretest/metrics.json --> |
+| Seed 44 | 0.884 (0.869–0.897) <!-- source: results/pretest/metrics.json --> | 0.852 (0.833–0.869) <!-- source: results/pretest/metrics.json --> | 0.840 <!-- source: results/pretest/metrics.json --> | 0.862 <!-- source: results/pretest/metrics.json --> | −0.004 (−0.011 to +0.002) <!-- source: results/pretest/metrics.json --> | 4 <!-- source: results/pretest/metrics.json --> |
+| Mean of three seeds | 0.893 (0.878–0.905) <!-- source: results/pretest/metrics.json --> | 0.868 (0.852–0.884) <!-- source: results/pretest/metrics.json --> | 0.849 <!-- source: results/pretest/metrics.json --> | 0.885 <!-- source: results/pretest/metrics.json --> | +0.005 (+0.001 to +0.009) <!-- source: results/pretest/metrics.json --> | |
+
+: Validation-set metrics for the pre-test checks at 384 × 384. The reference is the notebook 05 model (not retrained). AUROC confidence intervals are 95% paired patient-level bootstrap intervals (2,000 resamples). <!-- source: results/pretest/metrics.json -->
+
+**CLAHE.** CLAHE (clip limit 2.0, 8 × 8 tiles) <!-- source: results/pretest/metrics.json --> was applied to training and validation images before augmentation. The validation AUROC was 0.885 <!-- source: results/pretest/metrics.json --> (difference −0.003, 95% CI −0.008 to +0.001 <!-- source: results/pretest/metrics.json -->). The 95% CI includes zero, so CLAHE was not adopted.
+
+**Weighted loss.** The class-weighted loss with positive weight 3.44 <!-- source: results/pretest/metrics.json --> achieved a validation AUROC of 0.887 <!-- source: results/pretest/metrics.json --> (difference −0.000, 95% CI −0.007 to +0.006 <!-- source: results/pretest/metrics.json -->). The 95% CI includes zero, so the weighted loss was not adopted. The weighted loss raised the mean predicted probability on the validation images from 0.25 to 0.33 <!-- source: results/pretest/val_predictions.csv -->, which changes the scale of the probabilities but not their ranking; its unweighted validation loss is therefore not comparable with the other runs.
+
+**Seed variation.** The validation AUROC of the three seeds was 0.888 <!-- source: results/pretest/metrics.json --> (seed 42), 0.883 <!-- source: results/pretest/metrics.json --> (seed 43) and 0.884 <!-- source: results/pretest/metrics.json --> (seed 44). The spread was 0.005 <!-- source: results/pretest/metrics.json --> (standard deviation 0.003 <!-- source: results/pretest/metrics.json -->), below the 0.02 limit <!-- source: results/pretest/metrics.json --> defined in the decision rules, so the single-model reference was kept. Seed 42 had the highest validation AUROC of the three seeds. Because the reference configuration was selected as the best of several runs on the same validation split, its validation AUROC is likely slightly optimistic; the mean AUROC over the three seeds is 0.885 <!-- source: results/pretest/metrics.json -->.
+
+**Mean probability of the three seed models.** The AUROC of the mean probability was 0.893 <!-- source: results/pretest/metrics.json --> (difference +0.005, 95% CI +0.001 to +0.009 <!-- source: results/pretest/metrics.json -->). The 95% CI of this difference excludes zero. By the rule fixed before the run, the mean probability is not used because the seed spread is below 0.02; this result is reported for information only.
+
+All runs reached their best validation AUROC between epochs 3 and 5, <!-- source: results/pretest/metrics.json --> after which the validation loss increased. <!-- source: results/pretest/history.csv -->
+
+The view-stratified AUROC of the reference model was 0.859 (95% CI 0.842–0.876). <!-- source: results/pretest/metrics.json -->
+
+![Validation AUROC (all images, view-stratified, AP only, PA only) for the reference, the CLAHE and weighted-loss runs, seeds 43 and 44, and the mean of the three seeds. Error bars show 95% bootstrap confidence intervals for all images and view-stratified AUROC.](../../results/pretest/fig_val_auroc_by_run.png)
+
+![Training loss, unweighted validation loss and validation AUROC per epoch for each run. All runs reached their best validation AUROC between epochs 3 and 5; after the best epoch, the validation loss increased while the training loss continued to decrease.](../../results/pretest/fig_learning_curves.png)
+
+![One validation image as stored (384 × 384, left) and after CLAHE processing (right).](../../results/pretest/fig_clahe_example.png)
+
+**Final model for the test set:** the notebook 05 model (384 × 384, ImageNet initialisation, seed 42).
+
 TODO(result): Final test results with 95% confidence intervals, comparison with the targets in the requirements document, and limitations.

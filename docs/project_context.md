@@ -3,7 +3,7 @@
 Bu dosya projenin ortak hafızasıdır. Yeni bir yapay zekâ oturumu, yeni bir ekip üyesi ya da danışman, projede neyin neden yapıldığını önce buradan okur.
 Her adımın sonunda güncellenir. Ayrıntılı sayılar `results/` altındaki dosyalardadır; bu dosya kararları, kuralları ve açık işleri özetler.
 
-Son güncelleme: 2026-11-16 (Antigravity, Claude Opus 4.6 Thinking ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
+Son güncelleme: 2026-11-20 (Antigravity, Claude Opus 4.6 Thinking ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
 
 ---
 
@@ -80,7 +80,7 @@ Son güncelleme: 2026-11-16 (Antigravity, Claude Opus 4.6 Thinking ile hazırlan
 | 05 | `05_rsna_resolution_imagenet.ipynb` | 384 ve 512 girdi boyutu | 03, splits, 04 çıktısı | `results/resolution/` |
 | 06 | `06_rsna_regularisation_384.ipynb` | Aşırı öğrenmeye karşı üç deneme | 03, splits, 05 çıktısı | `results/regularisation/` |
 | 07 | `07_rsna_gradcam_validation.ipynb` | Grad-CAM, pointing game, IoU (doğrulama) | 03, splits, 05 çıktısı | `results/gradcam/` |
-| 08 | `08_rsna_pretest_checks_384.ipynb` | CLAHE, ağırlıklı kayıp, tohum 43 ve 44 (doğrulama) | 03, splits, 05 çıktısı | `results/pretest/` (bekleniyor) |
+| 08 | `08_rsna_pretest_checks_384.ipynb` | CLAHE, ağırlıklı kayıp, tohum 43 ve 44 (doğrulama) | 03, splits, 05 çıktısı | `results/pretest/` |
 
 Model ağırlıkları Kaggle'da kalır; referans model 05'in çıktısındaki `models/densenet121_imagenet_384_best.pt`.
 
@@ -111,6 +111,15 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 - Model kaçırdığı vakalarda 0,171.
 - IoU eşiği 0,3 test için sabitlendi.
 - Not: 934 haritanın 45'inde en sıcak nokta görüntünün dış kenar şeridinde; bu sadece bir ipucu, akciğer maskesiyle test aşamasında ölçülecek, raporda kullanılmayacak.
+
+## 6c. Not defteri 08 sonuçları (doğrulama)
+
+- CLAHE 0,885 (fark −0,003; −0,008 ile +0,001) benimsenmedi.
+- Ağırlıklı kayıp 0,887 (fark −0,000; −0,007 ile +0,006) benimsenmedi.
+- Tohumlar 0,888 / 0,883 / 0,884, fark 0,005, B planı yok.
+- Üç tohum ortalaması 0,893 (+0,005; +0,001 ile +0,009) kural gereği kullanılmadı, bilgi amaçlı.
+- Katmanlı AUROC referans 0,859 (0,842–0,876).
+- FİNAL MODEL: not defteri 05, 384 × 384, ImageNet, tohum 42.
 
 ## 7. TÜBİTAK 2209-A (2026, 1. dönem)
 
@@ -146,7 +155,7 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 
 1. 0fe4fb7 commit'inin push edildiğinin doğrulanması.
 2. ~~Not defteri 07'nin Kaggle'da çalıştırılması ve çıktılarının kontrolü; seçilen IoU eşiğinin (T_STAR) test için sabitlenmesi.~~ Tamamlandı (results/gradcam/).
-3. CLAHE ve ağırlıklı kayıp kararı (bkz. açık işler), tohum kontrolleri (en az 3 tohum). → not defteri 08
+3. ~~CLAHE ve ağırlıklı kayıp kararı (bkz. açık işler), tohum kontrolleri (en az 3 tohum). → not defteri 08~~ Tamamlandı: CLAHE ve ağırlıklı kayıp benimsenmedi, tohum farkı 0,005.
 4. Tek seferlik final test: AUROC, duyarlılık, özgüllük, F1, karmaşıklık matrisi, AP/PA, katmanlı AUROC, güven aralıkları.
 5. Test kümesinde Grad-CAM (sabit eşikle), akciğer dışı odak ölçümü için akciğer maskesi.
 6. Streamlit MVP (Aralık sonu).
@@ -154,15 +163,15 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 
 ## 10. Açık işler ve bekleyen kararlar
 
-- **CLAHE deneyi:** Raporda `TODO(result): CLAHE experiment` duruyor, deney yapılmadı. Final testten önce ya yapılacak ya da TODO kaldırılıp gerekçe yazılacak.
-- **Sınıf dengesizliği:** Ağırlıksız BCE kullanıldı. AUROC sınıf oranından etkilenmediği için savunulabilir; raporda bir cümleyle gerekçelendirilecek ya da ağırlıklı kayıp doğrulamada denenecek.
+- ~~**CLAHE deneyi:** Raporda `TODO(result): CLAHE experiment` duruyor, deney yapılmadı. Final testten önce ya yapılacak ya da TODO kaldırılıp gerekçe yazılacak.~~ Kapatıldı: not defteri 08 ile doğrulamada denendi, AUROC farkı −0,003 (−0,008 ile +0,001), benimsenmedi; rapordaki TODO kaldırıldı.
+- ~~**Sınıf dengesizliği:** Ağırlıksız BCE kullanıldı. AUROC sınıf oranından etkilenmediği için savunulabilir; raporda bir cümleyle gerekçelendirilecek ya da ağırlıklı kayıp doğrulamada denenecek.~~ Kapatıldı: not defteri 08 ile ağırlıklı kayıp (pozitif ağırlık 3,44) doğrulamada denendi, AUROC farkı −0,000 (−0,007 ile +0,006), benimsenmedi.
 - **ai_usage_log:** 2026-09-30 ve 2026-10-08 satırlarında gözden geçiren alanı "TODO".
 - **Akciğer dışı odak ölçümü:** Not defteri 07'de yok; test aşamasında eklenecek.
 - **TÜBİTAK:** e-imza takibi; etik kurul muafiyetine önceden danışılması; fatura için TTO ile görüşme.
 
 ## 11. Commit geçmişi (önemli olanlar)
 
-dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · c258542 Grad-CAM sonuçları, rapor bölümleri, günlük · 2c8361c Grad-CAM metin düzeltmeleri.
+dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · c258542 Grad-CAM sonuçları, rapor bölümleri, günlük · 2c8361c Grad-CAM metin düzeltmeleri · 61951a7 not defteri 08 ve karar kuralları · COMMIT_PLACEHOLDER not defteri 08 sonuçları, rapor bölümleri, günlük.
 
 ## 12. Bu dosyada henüz eksik olanlar
 
