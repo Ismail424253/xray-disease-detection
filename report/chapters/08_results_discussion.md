@@ -193,13 +193,13 @@ Confidence intervals are 95% paired patient-level bootstrap intervals (2,000 res
 
 **Mean probability of the three seed models.** The AUROC of the mean probability was 0.893 <!-- source: results/pretest/metrics.json --> (difference +0.005, 95% CI +0.001 to +0.009 <!-- source: results/pretest/metrics.json -->). The 95% CI of this difference excludes zero. By the rule fixed before the run, the mean probability is not used because the seed spread is below 0.02; this result is reported for information only.
 
-All runs reached their best validation AUROC between epochs 3 and 5, <!-- source: results/pretest/metrics.json --> after which the validation loss increased. <!-- source: results/pretest/history.csv -->
+All runs reached their best validation AUROC between epochs 3 and 5, <!-- source: results/pretest/metrics.json --> and in every run the validation loss in the last epochs was higher than at the best epoch. <!-- source: results/pretest/history.csv -->
 
 The view-stratified AUROC of the reference model was 0.859 (95% CI 0.842–0.876). <!-- source: results/pretest/metrics.json -->
 
 ![Validation AUROC (all images, view-stratified, AP only, PA only) for the reference, the CLAHE and weighted-loss runs, seeds 43 and 44, and the mean of the three seeds. Error bars show 95% bootstrap confidence intervals for all images and view-stratified AUROC.](../../results/pretest/fig_val_auroc_by_run.png)
 
-![Training loss, unweighted validation loss and validation AUROC per epoch for each run. All runs reached their best validation AUROC between epochs 3 and 5; after the best epoch, the validation loss increased while the training loss continued to decrease.](../../results/pretest/fig_learning_curves.png)
+![Training loss, unweighted validation loss and validation AUROC per epoch for each run. All runs reached their best validation AUROC between epochs 3 and 5; in every run the validation loss in the last epochs was higher than at the best epoch, while the training loss kept decreasing.](../../results/pretest/fig_learning_curves.png)
 
 ![One validation image as stored (384 × 384, left) and after CLAHE processing (right).](../../results/pretest/fig_clahe_example.png)
 
