@@ -3,7 +3,7 @@
 Bu dosya projenin ortak hafızasıdır. Yeni bir yapay zekâ oturumu, yeni bir ekip üyesi ya da danışman, projede neyin neden yapıldığını önce buradan okur.
 Her adımın sonunda güncellenir. Ayrıntılı sayılar `results/` altındaki dosyalardadır; bu dosya kararları, kuralları ve açık işleri özetler.
 
-Son güncelleme: 2026-11-20 (Antigravity, Claude Opus 4.6 Thinking ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
+Son güncelleme: 2026-11-21 (Antigravity, Claude Opus 4.6 Thinking ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
 
 ---
 
@@ -57,6 +57,7 @@ Son güncelleme: 2026-11-20 (Antigravity, Claude Opus 4.6 Thinking ile hazırlan
 
 - **RSNA Pneumonia Detection Challenge:** 26.684 görüntü; 6.012 "Lung Opacity" (pozitif), 8.851 "Normal", 11.821 "No Lung Opacity / Not Normal". Negatif sınıf zatürre dışı anormallikleri de içerir.
 - Pozitif oranı %22,5; AP'de %38,3, PA'da %9,3 (kısayol riski).
+- Gereksinim belgesi (Requirements_Report_EN.pdf): zatürre için NFR-01 ve NFR-02 hedefleri, tüberküloz için iç testte AUROC ≥ 0,90 (NFR-03), analiz süresi ≤ 10 sn (NFR-05).
 - `patientId` aslında görüntü kimliğidir. RSNA eşleme dosyası (30.000 kayıt) ile her görüntü NIH hasta numarasına bağlandı (%100 eşleşme): 11.452 hasta; 4.355 hastanın birden fazla görüntüsü var (19.587 görüntü, %73,4); bir hastada en çok 65 görüntü.
 - **Bölme (not defteri 02):** StratifiedGroupKFold, 20 kat, grup = NIH hastası, katman = etiket × çekim yönü. Katlar 0–2 test, 3–5 doğrulama, 6–19 eğitim.
 
@@ -81,6 +82,7 @@ Son güncelleme: 2026-11-20 (Antigravity, Claude Opus 4.6 Thinking ile hazırlan
 | 06 | `06_rsna_regularisation_384.ipynb` | Aşırı öğrenmeye karşı üç deneme | 03, splits, 05 çıktısı | `results/regularisation/` |
 | 07 | `07_rsna_gradcam_validation.ipynb` | Grad-CAM, pointing game, IoU (doğrulama) | 03, splits, 05 çıktısı | `results/gradcam/` |
 | 08 | `08_rsna_pretest_checks_384.ipynb` | CLAHE, ağırlıklı kayıp, tohum 43 ve 44 (doğrulama) | 03, splits, 05 çıktısı | `results/pretest/` |
+| 09 | `09_rsna_final_test.ipynb` | Final test (test kümesinin tek kullanımı) ve test kümesinde Grad-CAM | 03, splits, 05 çıktısı | `results/test/` (bekleniyor) |
 
 Model ağırlıkları Kaggle'da kalır; referans model 05'in çıktısındaki `models/densenet121_imagenet_384_best.pt`.
 
@@ -151,12 +153,23 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 - Bir değişiklik benimsenirse, o ayarla tohum kontrolü yeni bir not defteriyle tekrarlanır.
 - Bu kurallar sonuçlar görüldükten sonra değiştirilmez.
 
+## 8c. Final test için sabitlenenler (test açılmadan önce yazıldı, 2026-11-21)
+
+- Model: not defteri 05, densenet121_imagenet_384_best.pt (384 × 384, ImageNet, tohum 42). SHA-256 değeri not defteri 09'un metrics.json dosyasına yazılır; uygulama aynı dosyayı kullanır.
+- Karar eşiği: doğrulama kümesinde Youden eşiği, 0,2344 (doğrulamada duyarlılık 0,881, özgüllük 0,741).
+- Grad-CAM IoU eşiği: 0,3 (not defteri 07).
+- Gereksinim belgesi hedefleri: NFR-01 test AUROC ≥ 0,85; NFR-02 seçilen eşikte duyarlılık ≥ 0,85, özgüllük de raporlanır; NFR-04 her ölçü %95 güven aralığıyla (2.000 bootstrap); NFR-12 tekrar çalıştırmada ±0,02 AUROC (not defteri 08'de tohum farkı 0,005 ile karşılandı).
+- TÜBİTAK İP1 ölçütleri: test AUROC ≥ 0,85; AP ve PA içinde AUROC güven aralığının alt sınırı > 0,5; yalnızca çekim yönüne dayanan referansla fark, güven aralığının alt sınırı > 0.
+- Hedef, nokta tahmini hedefi karşılıyorsa "karşılandı" sayılır; güven aralığının alt sınırının da karşılayıp karşılamadığı ayrıca raporlanır.
+- Test sonucuna göre model, eşikler ve ön işleme değiştirilmez. Teknik bir hata nedeniyle yeniden çalıştırma gerekirse her şey aynı kalır ve neden günlüğe yazılır.
+
 ## 9. Sıradaki adımlar
 
 1. 0fe4fb7 commit'inin push edildiğinin doğrulanması.
 2. ~~Not defteri 07'nin Kaggle'da çalıştırılması ve çıktılarının kontrolü; seçilen IoU eşiğinin (T_STAR) test için sabitlenmesi.~~ Tamamlandı (results/gradcam/).
 3. ~~CLAHE ve ağırlıklı kayıp kararı (bkz. açık işler), tohum kontrolleri (en az 3 tohum). → not defteri 08~~ Tamamlandı: CLAHE ve ağırlıklı kayıp benimsenmedi, tohum farkı 0,005.
 4. Tek seferlik final test: AUROC, duyarlılık, özgüllük, F1, karmaşıklık matrisi, AP/PA, katmanlı AUROC, güven aralıkları.
+4a. Not defteri 09 (final test) → sonra Streamlit MVP (Aralık).
 5. Test kümesinde Grad-CAM (sabit eşikle), akciğer dışı odak ölçümü için akciğer maskesi.
 6. Streamlit MVP (Aralık sonu).
 7. Tüberküloz (TBX11K, dış test), dil modeli karşılaştırması.
@@ -171,7 +184,7 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 
 ## 11. Commit geçmişi (önemli olanlar)
 
-dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · c258542 Grad-CAM sonuçları, rapor bölümleri, günlük · 2c8361c Grad-CAM metin düzeltmeleri · 61951a7 not defteri 08 ve karar kuralları · 60649c0 not defteri 08 sonuçları, rapor bölümleri, günlük.
+dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · c258542 Grad-CAM sonuçları, rapor bölümleri, günlük · 2c8361c Grad-CAM metin düzeltmeleri · 61951a7 not defteri 08 ve karar kuralları · 60649c0 not defteri 08 sonuçları, rapor bölümleri, günlük · c0b543d ön-test metin düzeltmesi.
 
 ## 12. Bu dosyada henüz eksik olanlar
 
