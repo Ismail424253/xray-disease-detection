@@ -62,4 +62,6 @@ As a reference for shortcut learning, we also report the AUROC obtained by using
 Patients, not individual images, are the resampling unit, because images from the same patient are not independent.
 The same set of bootstrap resamples is applied to both models, which yields a paired confidence interval for the difference between their AUROCs.
 
-TODO(result): sensitivity, specificity, F1 and the decision threshold (chosen on the validation set only) for the final model.
+The decision threshold was chosen on the validation split only, as the threshold that maximises Youden's J (sensitivity + specificity − 1) on the stored validation predictions of the selected model. <!-- source: notebooks/09_rsna_final_test.ipynb -->
+The threshold is 0.2344, which gives a validation sensitivity of 0.881 and a validation specificity of 0.741. <!-- source: results/test/metrics.json -->
+It was committed before the test split was opened and was not changed afterwards. Sensitivity, specificity, F1 and the other measures that depend on the threshold are reported for the test split in the Results and Discussion chapter.
