@@ -198,10 +198,11 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 - **ai_usage_log:** 2026-09-30 ve 2026-10-08 satırlarında gözden geçiren alanı "TODO".
 - **Akciğer dışı odak ölçümü:** Not defteri 07'de yok; test aşamasında eklenecek.
 - **TÜBİTAK:** e-imza takibi; etik kurul muafiyetine önceden danışılması; fatura için TTO ile görüşme.
+- **Hata analizi:** 05_explainability TODO (typical false positives/negatives) left for the error-analysis step; descriptive only, no new choices from the test split.
 
 ## 11. Commit geçmişi (önemli olanlar)
 
-dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · c258542 Grad-CAM sonuçları, rapor bölümleri, günlük · 2c8361c Grad-CAM metin düzeltmeleri · 61951a7 not defteri 08 ve karar kuralları · 60649c0 not defteri 08 sonuçları, rapor bölümleri, günlük · c0b543d ön-test metin düzeltmesi · c063a1b not defteri 09 (final test ve test Grad-CAM) · 4e27ecb final test sonuçları, rapor bölümleri, günlük.
+dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · c258542 Grad-CAM sonuçları, rapor bölümleri, günlük · 2c8361c Grad-CAM metin düzeltmeleri · 61951a7 not defteri 08 ve karar kuralları · 60649c0 not defteri 08 sonuçları, rapor bölümleri, günlük · c0b543d ön-test metin düzeltmesi · c063a1b not defteri 09 (final test ve test Grad-CAM) · 4e27ecb final test sonuçları, rapor bölümleri, günlük · c5fb9cb yöntemler bölümünde eşik paragrafı.
 
 ## 12. Bu dosyada henüz eksik olanlar
 
