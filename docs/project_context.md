@@ -80,6 +80,7 @@ Son güncelleme: 2026-11-16 (Antigravity, Claude Opus 4.6 Thinking ile hazırlan
 | 05 | `05_rsna_resolution_imagenet.ipynb` | 384 ve 512 girdi boyutu | 03, splits, 04 çıktısı | `results/resolution/` |
 | 06 | `06_rsna_regularisation_384.ipynb` | Aşırı öğrenmeye karşı üç deneme | 03, splits, 05 çıktısı | `results/regularisation/` |
 | 07 | `07_rsna_gradcam_validation.ipynb` | Grad-CAM, pointing game, IoU (doğrulama) | 03, splits, 05 çıktısı | `results/gradcam/` |
+| 08 | `08_rsna_pretest_checks_384.ipynb` | CLAHE, ağırlıklı kayıp, tohum 43 ve 44 (doğrulama) | 03, splits, 05 çıktısı | `results/pretest/` (bekleniyor) |
 
 Model ağırlıkları Kaggle'da kalır; referans model 05'in çıktısındaki `models/densenet121_imagenet_384_best.pt`.
 
@@ -133,11 +134,19 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 - Uyarı: araştırma amaçlıdır, teşhis yerine geçmez; yalnızca önden çekilmiş yetişkin göğüs röntgenleri desteklenir.
 - Sunumda raporlu gerçek bir hasta görüntüsü kullanılacak: yazılı izin, görüntü üzerindeki ve DICOM içindeki kimlik bilgilerinin silinmesi (bunun için küçük bir anonimleştirme betiği yazılacak); izin kapsamında değilse dil modellerine gönderilmez.
 
+## 8b. Not defteri 08 karar kuralları (sonuçlar görülmeden önce yazıldı, 2026-11-16)
+
+- CLAHE ya da ağırlıklı kayıp, ancak referansa göre eşleştirilmiş AUROC farkının %95 güven aralığının alt sınırı 0'ın üzerindeyse benimsenir. Değilse referans model kalır.
+- Üç tohumun (42, 43, 44) doğrulama AUROC'ları arasındaki fark 0,02'den büyükse TÜBİTAK B planı uygulanır: test kümesinde üç tohumun ortalama olasılığı kullanılır.
+- Hiçbir değişiklik benimsenmez ve tohum farkı 0,02 ya da daha küçükse, final testteki model not defteri 05'in 384 × 384 modelidir (tohum 42).
+- Bir değişiklik benimsenirse, o ayarla tohum kontrolü yeni bir not defteriyle tekrarlanır.
+- Bu kurallar sonuçlar görüldükten sonra değiştirilmez.
+
 ## 9. Sıradaki adımlar
 
 1. 0fe4fb7 commit'inin push edildiğinin doğrulanması.
 2. ~~Not defteri 07'nin Kaggle'da çalıştırılması ve çıktılarının kontrolü; seçilen IoU eşiğinin (T_STAR) test için sabitlenmesi.~~ Tamamlandı (results/gradcam/).
-3. CLAHE ve ağırlıklı kayıp kararı (bkz. açık işler), tohum kontrolleri (en az 3 tohum).
+3. CLAHE ve ağırlıklı kayıp kararı (bkz. açık işler), tohum kontrolleri (en az 3 tohum). → not defteri 08
 4. Tek seferlik final test: AUROC, duyarlılık, özgüllük, F1, karmaşıklık matrisi, AP/PA, katmanlı AUROC, güven aralıkları.
 5. Test kümesinde Grad-CAM (sabit eşikle), akciğer dışı odak ölçümü için akciğer maskesi.
 6. Streamlit MVP (Aralık sonu).
@@ -153,7 +162,7 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 
 ## 11. Commit geçmişi (önemli olanlar)
 
-dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · (bu commit) c258542 Grad-CAM sonuçları, rapor bölümleri, günlük.
+dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · c258542 Grad-CAM sonuçları, rapor bölümleri, günlük · 2c8361c Grad-CAM metin düzeltmeleri.
 
 ## 12. Bu dosyada henüz eksik olanlar
 
