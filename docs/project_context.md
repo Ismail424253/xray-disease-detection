@@ -3,7 +3,7 @@
 Bu dosya projenin ortak hafızasıdır. Yeni bir yapay zekâ oturumu, yeni bir ekip üyesi ya da danışman, projede neyin neden yapıldığını önce buradan okur.
 Her adımın sonunda güncellenir. Ayrıntılı sayılar `results/` altındaki dosyalardadır; bu dosya kararları, kuralları ve açık işleri özetler.
 
-Son güncelleme: 2026-11-21 (Antigravity, Claude Opus 4.6 Thinking ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
+Son güncelleme: 2026-11-21 sonuçlar sonrası (Antigravity, Claude Opus 4.6 Thinking ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
 
 ---
 
@@ -123,6 +123,20 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 - Katmanlı AUROC referans 0,859 (0,842–0,876).
 - FİNAL MODEL: not defteri 05, 384 × 384, ImageNet, tohum 42.
 
+## 6d. Final test (nb09)
+
+- Model SHA-256: a0b30db880e711b962cd076c5637742ca7c9c977ee98f6f9b391b69ca6950753.
+- Doğrulama yeniden üretim farkı: 0,00036.
+- Test AUROC 0,869 (0,855–0,883); AUPRC 0,665.
+- Duyarlılık 0,837 (0,803–0,867); özgüllük 0,731.
+- AP AUROC 0,810; AP duyarlılık 0,900; AP özgüllük 0,482.
+- PA AUROC 0,848; PA duyarlılık 0,578; PA özgüllük 0,890.
+- Katmanlı AUROC 0,829; yalnızca çekim yönü referansından fark +0,161.
+- Karmaşıklık matrisi: TP 798, FN 155, TN 2373, FP 872.
+- **NFR-01 karşılandı.** NFR-02 karşılanmadı (duyarlılık 0,837 < 0,85). **TÜBİTAK İP1 karşılandı.**
+- Grad-CAM pointing game 0,686; öncül 0,556; fark +0,130 (0,085–0,174).
+- IoU 0,292 vs öncül 0,284; PA fark +0,043 (−0,057 ile +0,136); kaçırılan vakalarda fark −0,129.
+
 ## 7. TÜBİTAK 2209-A (2026, 1. dönem)
 
 - Başvuru 6 Kasım'da gönderildi, danışman onayladı. Kurum e-imzası 16–23 Kasım (takip edilecek). Sonuçlar e-BİDEB'de, tahminen Nisan–Mayıs 2027. Proje süresi sonuçların ilanından itibaren 12 ay.
@@ -153,7 +167,7 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 - Bir değişiklik benimsenirse, o ayarla tohum kontrolü yeni bir not defteriyle tekrarlanır.
 - Bu kurallar sonuçlar görüldükten sonra değiştirilmez.
 
-## 8c. Final test için sabitlenenler (test açılmadan önce yazıldı, 2026-11-21)
+## 8c. Final test için sabitlenenler (test açılmadan önce yazıldı, 2026-11-21) — TEST KÜMESİ 2026-11-21'DE BİR KEZ KULLANILDI; BU KÜME ARTIK HİÇBİR SEÇİM İÇİN KULLANILMAMALIDIR
 
 - Model: not defteri 05, densenet121_imagenet_384_best.pt (384 × 384, ImageNet, tohum 42). SHA-256 değeri not defteri 09'un metrics.json dosyasına yazılır; uygulama aynı dosyayı kullanır.
 - Karar eşiği: doğrulama kümesinde Youden eşiği, 0,2344 (doğrulamada duyarlılık 0,881, özgüllük 0,741).
@@ -165,14 +179,17 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 
 ## 9. Sıradaki adımlar
 
-1. 0fe4fb7 commit'inin push edildiğinin doğrulanması.
+1. ~~0fe4fb7 commit'inin push edildiğinin doğrulanması.~~ Tamamlandı.
 2. ~~Not defteri 07'nin Kaggle'da çalıştırılması ve çıktılarının kontrolü; seçilen IoU eşiğinin (T_STAR) test için sabitlenmesi.~~ Tamamlandı (results/gradcam/).
 3. ~~CLAHE ve ağırlıklı kayıp kararı (bkz. açık işler), tohum kontrolleri (en az 3 tohum). → not defteri 08~~ Tamamlandı: CLAHE ve ağırlıklı kayıp benimsenmedi, tohum farkı 0,005.
-4. Tek seferlik final test: AUROC, duyarlılık, özgüllük, F1, karmaşıklık matrisi, AP/PA, katmanlı AUROC, güven aralıkları.
-4a. Not defteri 09 (final test) → sonra Streamlit MVP (Aralık).
-5. Test kümesinde Grad-CAM (sabit eşikle), akciğer dışı odak ölçümü için akciğer maskesi.
-6. Streamlit MVP (Aralık sonu).
-7. Tüberküloz (TBX11K, dış test), dil modeli karşılaştırması.
+4. ~~Tek seferlik final test: AUROC, duyarlılık, özgüllük, F1, karmaşıklık matrisi, AP/PA, katmanlı AUROC, güven aralıkları.~~ Tamamlandı (results/test/).
+4a. ~~Not defteri 09 (final test).~~ Tamamlandı.
+5. ~~Test kümesinde Grad-CAM (sabit eşikle).~~ Tamamlandı (results/test/).
+6. Model dosyasını yedekle: Google Drive ve özel Kaggle veri kümesi olarak (SHA-256 a0b30db880e711b962cd076c5637742ca7c9c977ee98f6f9b391b69ca6950753).
+7. NFR-02'yi danışmanla görüşmek: duyarlılık 0,837, hedef 0,85; eşik test sonrası değiştirilmedi.
+8. Streamlit MVP (Aralık sonu). PA görüntülerde negatif sonucun daha az güvenilir olduğu uyarısı eklenecek.
+9. Çekim yönüne göre ayrı eşikler ancak başka bir değerlendirme veri kümesiyle denenebilir; mevcut test kümesi artık kullanılamaz.
+10. Tüberküloz (TBX11K, dış test), dil modeli karşılaştırması.
 
 ## 10. Açık işler ve bekleyen kararlar
 
@@ -184,7 +201,7 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 
 ## 11. Commit geçmişi (önemli olanlar)
 
-dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · c258542 Grad-CAM sonuçları, rapor bölümleri, günlük · 2c8361c Grad-CAM metin düzeltmeleri · 61951a7 not defteri 08 ve karar kuralları · 60649c0 not defteri 08 sonuçları, rapor bölümleri, günlük · c0b543d ön-test metin düzeltmesi.
+dcd93bb başlangıç yapısı (8 Ekim) · 1e260a9 not defteri 03 ve ağırlık kuralı · b663400 ön işleme sonuçları · 1a3eaab Preprocessing bölümü · 4edb108 not defteri 04 · 067218f 04 sonuçları · 80b7437 / 8e0eed3 not defteri 05 ve sonuçları · 8bde212 / edeb4fb not defteri 06 ve sonuçları · 0fe4fb7 not defteri 07, yapay zekâ kaydı, 06 şekil açıklaması · 16f856b not defteri 06 rapor ve günlük · c258542 Grad-CAM sonuçları, rapor bölümleri, günlük · 2c8361c Grad-CAM metin düzeltmeleri · 61951a7 not defteri 08 ve karar kuralları · 60649c0 not defteri 08 sonuçları, rapor bölümleri, günlük · c0b543d ön-test metin düzeltmesi · c063a1b not defteri 09 (final test ve test Grad-CAM).
 
 ## 12. Bu dosyada henüz eksik olanlar
 

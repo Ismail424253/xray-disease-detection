@@ -205,4 +205,87 @@ The view-stratified AUROC of the reference model was 0.859 (95% CI 0.842–0.876
 
 **Final model for the test set:** the notebook 05 model (384 × 384, ImageNet initialisation, seed 42).
 
-TODO(result): Final test results with 95% confidence intervals, comparison with the targets in the requirements document, and limitations.
+### Final test results
+
+The model, the decision threshold, the IoU threshold for Grad-CAM and the pass rules were fixed and committed before the test split was opened, and the test split was used once. <!-- source: notebooks/09_rsna_final_test.ipynb, commit c063a1b -->
+The weights file had SHA-256 a0b30db880e711b962cd076c5637742ca7c9c977ee98f6f9b391b69ca6950753; re-predicting the validation split with it reproduced the stored predictions of the selected model to within 0.00036 in probability. <!-- source: results/test/metrics.json -->
+
+The test split contains 4,198 images from 1,730 patients; 953 images (22.7%) are labelled pneumonia, 2,031 are AP and 2,167 are PA. <!-- source: results/test/metrics.json; percentage computed from these counts -->
+All intervals below are 95% confidence intervals from a paired bootstrap over patients with 2,000 resamples. <!-- source: results/test/metrics.json -->
+
+| Metric | Value | 95% CI |
+|---|---|---|
+| AUROC | 0.869 | 0.855–0.883 |
+| AUPRC | 0.665 | 0.620–0.707 |
+| Sensitivity | 0.837 | 0.803–0.867 |
+| Specificity | 0.731 | 0.705–0.758 |
+| Positive predictive value | 0.478 | 0.443–0.511 |
+| Negative predictive value | 0.939 | 0.928–0.949 |
+| F1 | 0.609 | 0.575–0.639 |
+| Accuracy | 0.755 | 0.738–0.773 |
+| AUROC within AP | 0.810 | 0.785–0.833 |
+| AUROC within PA | 0.848 | 0.821–0.874 |
+| View-stratified AUROC | 0.829 | 0.811–0.847 |
+| View-only reference AUROC | 0.708 | 0.691–0.727 |
+| AUROC minus view-only reference | +0.161 | +0.143 to +0.179 |
+
+: Classification results on the test split at the decision threshold 0.234 fixed on validation. <!-- source: results/test/metrics.json -->
+
+At the threshold the model found 798 of the 953 pneumonia images and labelled 872 of the 3,245 images without pneumonia as positive. <!-- source: results/test/metrics.json -->
+
+![ROC curves on the test split for all images, AP images only and PA images only; the dot marks the decision threshold 0.234 fixed on validation.](../../results/test/fig_test_roc.png)
+
+![Confusion matrix on the test split at the decision threshold 0.234.](../../results/test/fig_test_confusion.png)
+
+The test AUROC is 0.019 lower than the validation AUROC of 0.888, and the view-stratified AUROC is 0.030 lower than its validation value of 0.859. <!-- source: results/pretest/metrics.json -->
+The validation split was used to choose the input size, the epoch and the threshold, so its results are expected to be optimistic; the test split is the estimate we report for the model.
+
+The same threshold gives very different operating points in the two views. Within AP images sensitivity is 0.900 (0.870–0.924) and specificity 0.482 (0.440–0.529); within PA images sensitivity is 0.578 (0.497–0.656) and specificity 0.890 (0.872–0.907). <!-- source: results/test/metrics.json -->
+Of the 155 pneumonia images the model missed, 78 are PA, although PA images are 185 of the 953 pneumonia images. <!-- source: results/test/test_predictions.csv, computed -->
+Pneumonia is far more common among AP than PA images in this dataset (37.8% against 8.5% on the test split), <!-- source: results/test/test_predictions.csv, computed --> and the view alone separates the classes with an AUROC of 0.708. <!-- source: results/test/metrics.json -->
+The model's scores carry part of this difference, so one threshold trades high sensitivity on AP images for low sensitivity on PA images. A negative result on a PA image is therefore less reliable than one on an AP image, and the application has to say so.
+
+### Comparison with the targets in the requirements document
+
+| Requirement | Target | Result (95% CI) | Status |
+|---|---|---|---|
+| NFR-01 pneumonia AUROC | ≥ 0.85 | 0.869 (0.855–0.883) | Met; lower bound also above target |
+| NFR-02 sensitivity at the selected threshold, specificity reported | ≥ 0.85 | 0.837 (0.803–0.867); specificity 0.731 | Not met |
+| NFR-04 95% CI with at least 1,000 bootstrap resamples | ≥ 1,000 | 2,000 patient-level resamples | Met |
+| TÜBİTAK work package 1 test AUROC | ≥ 0.85 | 0.869 (0.855–0.883) | Met |
+| AUROC within AP, lower bound above 0.5 | > 0.5 | 0.810 (0.785–0.833) | Met |
+| AUROC within PA, lower bound above 0.5 | > 0.5 | 0.848 (0.821–0.874) | Met |
+| AUROC minus view-only reference, lower bound above 0 | > 0 | +0.161 (+0.143 to +0.179) | Met |
+
+: Test results against the targets fixed before the test split was opened. <!-- source: results/test/metrics.json -->
+
+The pre-registered threshold missed NFR-02 on the test split: sensitivity fell from 0.881 on validation to 0.837 on test. <!-- source: results/test/metrics.json -->
+The threshold was not changed after the test results were seen, because a threshold tuned on the test split would make the reported test result optimistic. The confidence interval includes 0.85, so the test split does not show that the true sensitivity is below the target; it only fails to show that the target is reached.
+A lower threshold, or separate thresholds for AP and PA, chosen on validation would raise sensitivity at the cost of specificity, but the performance of such a threshold can no longer be measured without bias on this test split and would need another dataset.
+
+### Deviations from the requirements document
+
+- Preprocessed images are stored as one NumPy array rather than as PNG files, so that a whole split loads in one read on Kaggle. The preprocessing steps are unchanged.
+- Grad-CAM is implemented in the notebooks rather than with the pytorch-grad-cam library. For this architecture it equals class activation mapping, and the implementation matched classic CAM to a maximum relative difference of 1.93e-07. <!-- source: results/test/metrics.json -->
+- The final model uses ImageNet initialisation rather than CheXpert-pretrained weights, because ImageNet initialisation gave the higher validation AUROC (see the Choice of Initial Weights subsection in this chapter).
+- NFR-02 was not met (see the table above).
+
+### Grad-CAM on the test split
+
+Grad-CAM was computed for the 953 test pneumonia images (1,468 boxes, 352 patients) with the IoU threshold 0.3 frozen from validation. <!-- source: results/test/metrics.json -->
+The hottest pixel fell inside a radiologist box in 0.686 (0.644–0.725) of images, against an expected 0.116 for a random point, 0.103 for the image centre and 0.556 (0.510–0.600) for the training-box prior; the difference from the prior is +0.130 (+0.085 to +0.174). <!-- source: results/test/metrics.json -->
+On validation the hit rate was 0.703 and the difference from the prior +0.111, so the test split gives the same direction and a similar size. <!-- source: results/gradcam/metrics.json -->
+
+Mean IoU at the frozen threshold is 0.292 (0.274–0.309) for the model and 0.284 (0.269–0.301) for the prior, a difference of +0.008 (−0.011 to +0.028); as on validation, overlap does not separate the model from the prior. The mean share of map energy inside the boxes is 0.377 (0.356–0.397). <!-- source: results/test/metrics.json -->
+
+Within AP images the hit rate is 0.715 against 0.564 for the prior, a difference of +0.151 (+0.103 to +0.200). Within PA images it is 0.568 against 0.524, a difference of +0.043 (−0.057 to +0.136), so on PA images the test split does not separate the model from the prior, as on validation. <!-- source: results/test/metrics.json -->
+On the 798 pneumonia images the model found, the hit rate is 0.782 against 0.602 for the prior; on the 155 it missed, it is 0.194 against 0.323, a difference of −0.129 (−0.229 to −0.032). On images the model missed, the map pointed into a box less often than the prior did. <!-- source: results/test/metrics.json -->
+
+Five maps were empty, and 67 of the 953 peaks lay in the outer 10% band of the image; these counts are reported for information only. <!-- source: results/test/metrics.json -->
+The pointing game counts a map as a miss whenever its single hottest pixel is outside every box; 11 of the 299 misses still had an IoU of at least 0.3 with the boxes. <!-- source: results/test/gradcam_per_image.csv, computed -->
+
+![Pointing-game hit rate on test pneumonia images for Grad-CAM, the image centre, the training-box prior and a random point, for all images and by view; error bars are 95% patient-level bootstrap confidence intervals.](../../results/test/fig_test_pointing_game.png)
+
+![Grad-CAM maps (colour), radiologist boxes (white) and hottest pixel (×) on test images: the four most confident pointing-game hits, the four most confident pointing-game misses and the four most confident false positives.](../../results/test/fig_test_examples.png)
+
+These results describe where the map peaks relative to the boxes; they do not show that the model relies on clinically meaningful features.

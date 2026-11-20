@@ -14,6 +14,12 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ---
 
+### 2026-11-21 · Muhammed · Tek seferlik final test ve test kümesinde Grad-CAM (not defteri 09)
+- Ne denendi: Not defteri 09 Kaggle'da bir kez çalıştırıldı; test kümesi tek kullanımla açıldı. Model SHA-256 kaydedildi, doğrulama yeniden üretim farkı 0,00036. Test AUROC 0,869 (0,855–0,883): NFR-01 ve TÜBİTAK İP1 hedefleri tuttu. Eşik 0,2344'te duyarlılık 0,837 (0,803–0,867): NFR-02 tutmadı; eşik test sonrası değiştirilmedi. Aynı eşik AP'de duyarlılık 0,90 / özgüllük 0,48, PA'da 0,58 / 0,89 veriyor. Grad-CAM pointing game 0,686, öncülden fark +0,130 (0,085–0,174); IoU öncülden ayrışmıyor. Sonuçlar ve gereksinim belgesinden sapmalar rapora yazıldı.
+- Ayarlar / kod sürümü (git commit): c063a1b (kod ve sonuçlar)
+- Sonuç: results/test/metrics.json ve results/experiments.csv içindeki rsna_final_test_384 ve rsna_gradcam_test_384 satırları.
+- Ne öğrendik / sonraki adım: NFR-01 ve TÜBİTAK İP1 tuttu, NFR-02 tutmadı. PA'da düşük duyarlılık beklenen bir sonuç: eğitim verisinde PA pozitif oranı düşük ve tek eşik iki farklı çalışma noktası veriyor. Sonraki adım: model dosyasını yedeklemek, NFR-02'yi danışmanla görüşmek, Aralık'ta Streamlit MVP.
+
 ### 2026-11-20 · Muhammed · Test öncesi son kontroller: CLAHE, ağırlıklı kayıp, tohumlar
 - Ne denendi: Not defteri 08 ile 384 × 384 referans modele göre üç tek değişiklik doğrulama kümesinde denendi: CLAHE, ağırlıklı kayıp (pozitif ağırlık 3,44) ve tohum 43 ile 44. Karar kuralları çalıştırmadan önce commit edildi (61951a7). Test kümesine dokunulmadı.
 - Ayarlar / kod sürümü (git commit): 61951a7 (kod), 60649c0 (sonuçlar)

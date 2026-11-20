@@ -1,0 +1,750 @@
+{
+  "split_used": "test (single use; model, thresholds and rules fixed before the run)",
+  "model": {
+    "file": "densenet121_imagenet_384_best.pt (notebook 05)",
+    "sha256": "a0b30db880e711b962cd076c5637742ca7c9c977ee98f6f9b391b69ca6950753",
+    "input_size": 384,
+    "initialisation": "ImageNet",
+    "seed": 42
+  },
+  "validation_check": {
+    "max_abs_prob_difference_vs_nb05": 0.00036
+  },
+  "decision_threshold": {
+    "rule": "Youden on the stored validation predictions of this model",
+    "value": 0.2344,
+    "validation_sensitivity": 0.8812,
+    "validation_specificity": 0.7412
+  },
+  "test_set": {
+    "images": 4198,
+    "patients": 1730,
+    "pneumonia_images": 953,
+    "AP_images": 2031,
+    "PA_images": 2167
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "unit": "patient",
+    "paired": true
+  },
+  "classification": {
+    "auroc": {
+      "value": 0.8691,
+      "ci95": [
+        0.8545,
+        0.8829
+      ]
+    },
+    "auprc": {
+      "value": 0.6649,
+      "ci95": [
+        0.62,
+        0.707
+      ]
+    },
+    "auroc_view_only": {
+      "value": 0.7083,
+      "ci95": [
+        0.6906,
+        0.7271
+      ]
+    },
+    "auroc_minus_view_only": {
+      "value": 0.1608,
+      "ci95": [
+        0.1433,
+        0.1786
+      ]
+    },
+    "auroc_AP": {
+      "value": 0.8095,
+      "ci95": [
+        0.7847,
+        0.8329
+      ]
+    },
+    "sensitivity_AP": {
+      "value": 0.8997,
+      "ci95": [
+        0.8697,
+        0.924
+      ]
+    },
+    "specificity_AP": {
+      "value": 0.4822,
+      "ci95": [
+        0.4395,
+        0.5288
+      ]
+    },
+    "auroc_PA": {
+      "value": 0.848,
+      "ci95": [
+        0.8207,
+        0.8742
+      ]
+    },
+    "sensitivity_PA": {
+      "value": 0.5784,
+      "ci95": [
+        0.4972,
+        0.6556
+      ]
+    },
+    "specificity_PA": {
+      "value": 0.89,
+      "ci95": [
+        0.8723,
+        0.9068
+      ]
+    },
+    "auroc_view_stratified": {
+      "value": 0.8294,
+      "ci95": [
+        0.8113,
+        0.8473
+      ]
+    },
+    "sensitivity": {
+      "value": 0.8374,
+      "ci95": [
+        0.8031,
+        0.8674
+      ]
+    },
+    "specificity": {
+      "value": 0.7313,
+      "ci95": [
+        0.7053,
+        0.7582
+      ]
+    },
+    "ppv": {
+      "value": 0.4778,
+      "ci95": [
+        0.4433,
+        0.511
+      ]
+    },
+    "npv": {
+      "value": 0.9387,
+      "ci95": [
+        0.9281,
+        0.9489
+      ]
+    },
+    "f1": {
+      "value": 0.6085,
+      "ci95": [
+        0.5752,
+        0.6391
+      ]
+    },
+    "accuracy": {
+      "value": 0.7554,
+      "ci95": [
+        0.7378,
+        0.7734
+      ]
+    }
+  },
+  "confusion_matrix": {
+    "true_positive": 798,
+    "false_negative": 155,
+    "true_negative": 2373,
+    "false_positive": 872
+  },
+  "targets": {
+    "NFR-01": {
+      "requirement": "Pneumonia AUROC on the held-out RSNA test set",
+      "metric": "auroc",
+      "target": 0.85,
+      "value": 0.8691,
+      "ci95": [
+        0.8545,
+        0.8829
+      ],
+      "met": true,
+      "lower_ci_also_meets": true
+    },
+    "NFR-02": {
+      "requirement": "Sensitivity at the selected threshold",
+      "metric": "sensitivity",
+      "target": 0.85,
+      "value": 0.8374,
+      "ci95": [
+        0.8031,
+        0.8674
+      ],
+      "met": false,
+      "lower_ci_also_meets": false
+    },
+    "TUBITAK_WP1_auroc": {
+      "requirement": "Test AUROC >= 0.85",
+      "metric": "auroc",
+      "target": 0.85,
+      "value": 0.8691,
+      "ci95": [
+        0.8545,
+        0.8829
+      ],
+      "met": true,
+      "lower_ci_also_meets": true
+    },
+    "TUBITAK_WP1_AP_above_chance": {
+      "requirement": "Lower 95% CI bound of AUROC within AP above 0.5",
+      "metric": "auroc_AP",
+      "value": 0.8095,
+      "ci95": [
+        0.7847,
+        0.8329
+      ],
+      "met": true
+    },
+    "TUBITAK_WP1_PA_above_chance": {
+      "requirement": "Lower 95% CI bound of AUROC within PA above 0.5",
+      "metric": "auroc_PA",
+      "value": 0.848,
+      "ci95": [
+        0.8207,
+        0.8742
+      ],
+      "met": true
+    },
+    "TUBITAK_WP1_beats_view_only": {
+      "requirement": "AUROC minus view-only reference, lower 95% CI bound above 0",
+      "metric": "auroc_minus_view_only",
+      "value": 0.1608,
+      "ci95": [
+        0.1433,
+        0.1786
+      ],
+      "met": true
+    }
+  },
+  "gradcam": {
+    "iou_threshold": {
+      "value": 0.3,
+      "source": "selected on validation in notebook 07, frozen"
+    },
+    "feature_map": "12 x 12",
+    "max_relative_difference_vs_classic_cam": 1.93e-07,
+    "images": {
+      "pneumonia": 953,
+      "boxes": 1468,
+      "patients": 352,
+      "empty_heatmaps": 5,
+      "peaks_in_outer_10pct_band": 67
+    },
+    "results": {
+      "all": {
+        "images": 953,
+        "patients": 352,
+        "model": {
+          "value": 0.6863,
+          "ci95": [
+            0.6442,
+            0.7251
+          ]
+        },
+        "random_expected": {
+          "value": 0.1158,
+          "ci95": [
+            0.1071,
+            0.1249
+          ]
+        },
+        "center": {
+          "value": 0.1028,
+          "ci95": [
+            0.0811,
+            0.1239
+          ]
+        },
+        "prior": {
+          "value": 0.5561,
+          "ci95": [
+            0.5103,
+            0.5998
+          ]
+        },
+        "iou": {
+          "value": 0.2924,
+          "ci95": [
+            0.2744,
+            0.3089
+          ]
+        },
+        "iou_prior": {
+          "value": 0.2842,
+          "ci95": [
+            0.2685,
+            0.3007
+          ]
+        },
+        "energy_in_box": {
+          "value": 0.3768,
+          "ci95": [
+            0.3559,
+            0.3969
+          ]
+        },
+        "hit_minus_random": {
+          "value": 0.5705,
+          "ci95": [
+            0.5326,
+            0.6055
+          ]
+        },
+        "hit_minus_center": {
+          "value": 0.5834,
+          "ci95": [
+            0.5421,
+            0.623
+          ]
+        },
+        "hit_minus_prior": {
+          "value": 0.1301,
+          "ci95": [
+            0.0848,
+            0.1744
+          ]
+        },
+        "iou_minus_prior": {
+          "value": 0.0082,
+          "ci95": [
+            -0.0106,
+            0.0276
+          ]
+        },
+        "energy_minus_random": {
+          "value": 0.261,
+          "ci95": [
+            0.2441,
+            0.2766
+          ]
+        }
+      },
+      "AP": {
+        "images": 768,
+        "patients": 254,
+        "model": {
+          "value": 0.7148,
+          "ci95": [
+            0.6704,
+            0.7561
+          ]
+        },
+        "random_expected": {
+          "value": 0.1255,
+          "ci95": [
+            0.1161,
+            0.1358
+          ]
+        },
+        "center": {
+          "value": 0.1198,
+          "ci95": [
+            0.0941,
+            0.1461
+          ]
+        },
+        "prior": {
+          "value": 0.5638,
+          "ci95": [
+            0.5115,
+            0.613
+          ]
+        },
+        "iou": {
+          "value": 0.2995,
+          "ci95": [
+            0.2816,
+            0.3166
+          ]
+        },
+        "iou_prior": {
+          "value": 0.3011,
+          "ci95": [
+            0.2838,
+            0.3196
+          ]
+        },
+        "energy_in_box": {
+          "value": 0.3899,
+          "ci95": [
+            0.3672,
+            0.413
+          ]
+        },
+        "hit_minus_random": {
+          "value": 0.5893,
+          "ci95": [
+            0.5489,
+            0.626
+          ]
+        },
+        "hit_minus_center": {
+          "value": 0.5951,
+          "ci95": [
+            0.5476,
+            0.6408
+          ]
+        },
+        "hit_minus_prior": {
+          "value": 0.151,
+          "ci95": [
+            0.103,
+            0.1995
+          ]
+        },
+        "iou_minus_prior": {
+          "value": -0.0016,
+          "ci95": [
+            -0.0217,
+            0.0179
+          ]
+        },
+        "energy_minus_random": {
+          "value": 0.2644,
+          "ci95": [
+            0.2466,
+            0.2811
+          ]
+        }
+      },
+      "PA": {
+        "images": 185,
+        "patients": 145,
+        "model": {
+          "value": 0.5676,
+          "ci95": [
+            0.4808,
+            0.6433
+          ]
+        },
+        "random_expected": {
+          "value": 0.0754,
+          "ci95": [
+            0.066,
+            0.0855
+          ]
+        },
+        "center": {
+          "value": 0.0324,
+          "ci95": [
+            0.0104,
+            0.0595
+          ]
+        },
+        "prior": {
+          "value": 0.5243,
+          "ci95": [
+            0.4477,
+            0.6054
+          ]
+        },
+        "iou": {
+          "value": 0.2628,
+          "ci95": [
+            0.2227,
+            0.2996
+          ]
+        },
+        "iou_prior": {
+          "value": 0.214,
+          "ci95": [
+            0.1915,
+            0.2384
+          ]
+        },
+        "energy_in_box": {
+          "value": 0.3222,
+          "ci95": [
+            0.2781,
+            0.3623
+          ]
+        },
+        "hit_minus_random": {
+          "value": 0.4922,
+          "ci95": [
+            0.4066,
+            0.5676
+          ]
+        },
+        "hit_minus_center": {
+          "value": 0.5351,
+          "ci95": [
+            0.4472,
+            0.6158
+          ]
+        },
+        "hit_minus_prior": {
+          "value": 0.0432,
+          "ci95": [
+            -0.0573,
+            0.1362
+          ]
+        },
+        "iou_minus_prior": {
+          "value": 0.0488,
+          "ci95": [
+            0.0053,
+            0.091
+          ]
+        },
+        "energy_minus_random": {
+          "value": 0.2468,
+          "ci95": [
+            0.2051,
+            0.2824
+          ]
+        }
+      },
+      "found_by_model": {
+        "images": 798,
+        "patients": 265,
+        "model": {
+          "value": 0.782,
+          "ci95": [
+            0.7483,
+            0.8153
+          ]
+        },
+        "random_expected": {
+          "value": 0.1265,
+          "ci95": [
+            0.1175,
+            0.1366
+          ]
+        },
+        "center": {
+          "value": 0.1165,
+          "ci95": [
+            0.0916,
+            0.141
+          ]
+        },
+        "prior": {
+          "value": 0.6015,
+          "ci95": [
+            0.5549,
+            0.6472
+          ]
+        },
+        "iou": {
+          "value": 0.3332,
+          "ci95": [
+            0.3168,
+            0.3487
+          ]
+        },
+        "iou_prior": {
+          "value": 0.3061,
+          "ci95": [
+            0.289,
+            0.3248
+          ]
+        },
+        "energy_in_box": {
+          "value": 0.4256,
+          "ci95": [
+            0.4059,
+            0.4449
+          ]
+        },
+        "hit_minus_random": {
+          "value": 0.6554,
+          "ci95": [
+            0.6224,
+            0.6872
+          ]
+        },
+        "hit_minus_center": {
+          "value": 0.6654,
+          "ci95": [
+            0.6262,
+            0.7048
+          ]
+        },
+        "hit_minus_prior": {
+          "value": 0.1805,
+          "ci95": [
+            0.1366,
+            0.2263
+          ]
+        },
+        "iou_minus_prior": {
+          "value": 0.027,
+          "ci95": [
+            0.0065,
+            0.0479
+          ]
+        },
+        "energy_minus_random": {
+          "value": 0.2991,
+          "ci95": [
+            0.2836,
+            0.3142
+          ]
+        }
+      },
+      "missed_by_model": {
+        "images": 155,
+        "patients": 127,
+        "model": {
+          "value": 0.1935,
+          "ci95": [
+            0.1304,
+            0.2612
+          ]
+        },
+        "random_expected": {
+          "value": 0.0604,
+          "ci95": [
+            0.0524,
+            0.0687
+          ]
+        },
+        "center": {
+          "value": 0.0323,
+          "ci95": [
+            0.0067,
+            0.0592
+          ]
+        },
+        "prior": {
+          "value": 0.3226,
+          "ci95": [
+            0.239,
+            0.4118
+          ]
+        },
+        "iou": {
+          "value": 0.0823,
+          "ci95": [
+            0.0596,
+            0.1066
+          ]
+        },
+        "iou_prior": {
+          "value": 0.171,
+          "ci95": [
+            0.15,
+            0.193
+          ]
+        },
+        "energy_in_box": {
+          "value": 0.1255,
+          "ci95": [
+            0.0942,
+            0.1567
+          ]
+        },
+        "hit_minus_random": {
+          "value": 0.1332,
+          "ci95": [
+            0.0701,
+            0.2007
+          ]
+        },
+        "hit_minus_center": {
+          "value": 0.1613,
+          "ci95": [
+            0.0927,
+            0.2342
+          ]
+        },
+        "hit_minus_prior": {
+          "value": -0.129,
+          "ci95": [
+            -0.229,
+            -0.0316
+          ]
+        },
+        "iou_minus_prior": {
+          "value": -0.0888,
+          "ci95": [
+            -0.1187,
+            -0.056
+          ]
+        },
+        "energy_minus_random": {
+          "value": 0.0651,
+          "ci95": [
+            0.0353,
+            0.095
+          ]
+        }
+      }
+    },
+    "mean_iou_by_threshold_information_only": {
+      "model": {
+        "0.1": 0.246,
+        "0.2": 0.2801,
+        "0.3": 0.2924,
+        "0.4": 0.2905,
+        "0.5": 0.2762,
+        "0.6": 0.2482,
+        "0.7": 0.2052,
+        "0.8": 0.1456,
+        "0.9": 0.0702
+      },
+      "prior": {
+        "0.1": 0.2223,
+        "0.2": 0.2617,
+        "0.3": 0.2842,
+        "0.4": 0.2912,
+        "0.5": 0.284,
+        "0.6": 0.26,
+        "0.7": 0.2183,
+        "0.8": 0.1531,
+        "0.9": 0.0573
+      }
+    }
+  },
+  "runs": [
+    {
+      "name": "rsna_final_test_384",
+      "params": {
+        "model": "densenet121_imagenet_384",
+        "seed": 42,
+        "decision_threshold": 0.2344,
+        "split": "test"
+      },
+      "metrics": {
+        "test_auroc": 0.8691,
+        "test_auprc": 0.6649,
+        "test_sensitivity": 0.8374,
+        "test_specificity": 0.7313,
+        "test_f1": 0.6085,
+        "test_auroc_AP": 0.8095,
+        "test_auroc_PA": 0.848,
+        "test_auroc_view_stratified": 0.8294,
+        "test_auroc_view_only": 0.7083
+      }
+    },
+    {
+      "name": "rsna_gradcam_test_384",
+      "params": {
+        "model": "densenet121_imagenet_384",
+        "cam": "Grad-CAM",
+        "iou_threshold": 0.3,
+        "split": "test"
+      },
+      "metrics": {
+        "test_pointing_game": 0.6863,
+        "test_pointing_game_random": 0.1158,
+        "test_pointing_game_prior": 0.5561,
+        "test_mean_iou": 0.2924,
+        "test_energy_in_box": 0.3768
+      }
+    }
+  ],
+  "quick_test": false,
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130"
+  }
+}
