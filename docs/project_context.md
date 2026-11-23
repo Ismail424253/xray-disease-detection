@@ -3,7 +3,7 @@
 Bu dosya projenin ortak hafızasıdır. Yeni bir yapay zekâ oturumu, yeni bir ekip üyesi ya da danışman, projede neyin neden yapıldığını önce buradan okur.
 Her adımın sonunda güncellenir. Ayrıntılı sayılar `results/` altındaki dosyalardadır; bu dosya kararları, kuralları ve açık işleri özetler.
 
-Son güncelleme: 2026-11-21 sonuçlar sonrası (Antigravity, Claude Opus 4.6 Thinking ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
+Son güncelleme: 2026-11-23 model yedeği ve açık kararlar sonrası (Antigravity, Claude Opus 4.6 Thinking ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
 
 ---
 
@@ -136,6 +136,7 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 - **NFR-01 karşılandı.** NFR-02 karşılanmadı (duyarlılık 0,837 < 0,85). **TÜBİTAK İP1 karşılandı.**
 - Grad-CAM pointing game 0,686; öncül 0,556; fark +0,130 (0,085–0,174).
 - IoU 0,292 vs öncül 0,284; PA fark +0,043 (−0,057 ile +0,136); kaçırılan vakalarda fark −0,129.
+- Model yedeği (2026-11-23): `densenet121_imagenet_384_best.pt` yerelde `models/` klasöründe (git tarafından yok sayılıyor, `.gitignore` 6. satır `*.pt`), Google Drive'da `xray-project/models/` ve Kaggle'da özel veri seti `pneumonia-densenet121-384-final`. Yerel dosyanın SHA-256 değeri not defteri 09'un kaydettiği değerle aynı. Not: Kaggle çıktıdan indirirken dosya `.zip` uzantısıyla iniyor; açılmamalı, uzantısı `.pt` yapılmalı.
 
 ## 7. TÜBİTAK 2209-A (2026, 1. dönem)
 
@@ -185,9 +186,9 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 4. ~~Tek seferlik final test: AUROC, duyarlılık, özgüllük, F1, karmaşıklık matrisi, AP/PA, katmanlı AUROC, güven aralıkları.~~ Tamamlandı (results/test/).
 4a. ~~Not defteri 09 (final test).~~ Tamamlandı.
 5. ~~Test kümesinde Grad-CAM (sabit eşikle).~~ Tamamlandı (results/test/).
-6. Model dosyasını yedekle: Google Drive ve özel Kaggle veri kümesi olarak (SHA-256 a0b30db880e711b962cd076c5637742ca7c9c977ee98f6f9b391b69ca6950753).
-7. NFR-02'yi danışmanla görüşmek: duyarlılık 0,837, hedef 0,85; eşik test sonrası değiştirilmedi.
-8. Streamlit MVP (Aralık sonu). PA görüntülerde negatif sonucun daha az güvenilir olduğu uyarısı eklenecek.
+6. ~~Model dosyasını yedekle: Google Drive ve özel Kaggle veri kümesi olarak (SHA-256 a0b30db880e711b962cd076c5637742ca7c9c977ee98f6f9b391b69ca6950753).~~ Tamamlandı.
+7. Streamlit MVP (Aralık). PA görüntülerde negatif sonucun daha az güvenilir olduğu uyarısı eklenecek.
+8. NFR-02'yi danışmanla görüşmek: duyarlılık 0,837, hedef 0,85; eşik test sonrası değiştirilmedi.
 9. Çekim yönüne göre ayrı eşikler ancak başka bir değerlendirme veri kümesiyle denenebilir; mevcut test kümesi artık kullanılamaz.
 10. Tüberküloz (TBX11K, dış test), dil modeli karşılaştırması.
 
@@ -199,6 +200,10 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 - **Akciğer dışı odak ölçümü:** Not defteri 07'de yok; test aşamasında eklenecek.
 - **TÜBİTAK:** e-imza takibi; etik kurul muafiyetine önceden danışılması; fatura için TTO ile görüşme.
 - **Hata analizi:** 05_explainability TODO (typical false positives/negatives) left for the error-analysis step; descriptive only, no new choices from the test split.
+- **NFR-02:** Önceden kaydedilen eşikte tutmadı (0,837; GA 0,803–0,867). Danışmana sorulacak: AP ve PA için doğrulamada ayrı eşik seçilip dış bir veri setinde mi ölçülsün, yoksa RSNA testinde açıkça etiketlenmiş ek analiz olarak mı raporlansın. Test kümesi bu amaçla yeniden kullanılmayacak.
+- **TÜBİTAK İP2 akciğer dışı odak sözü:** Not defteri 09 yalnızca dış %10 kenar bandını ölçtü (953 görüntüde 67). Akciğer maskesiyle ölçüm Ocak–Şubat'ta hata analiziyle birlikte yapılacak; yalnızca betimleme.
+- **Girdi uygunluk kontrolü:** 1. katman (DICOM etiketleri ve basit kontroller) Aralık MVP'de. 2. katman (modelin özelliklerine dayalı uzaklık kontrolü) Ocak'ta. 3. katman (ayrı eğitilmiş uygunluk modeli; isteğe bağlı olarak AP/PA tahmini) için karar Ocak sonunda danışmanla; yapılırsa Mart başında eğitilir ve eğitimde görmediği uygunsuz türlerde sınanır.
+- **Dil modeli özelliği ve İP4:** Uygulamadaki dil modeli seçeneği Ocak'ta, MVP çekirdeğinden sonra; soru kalıbı İP4 ile aynı (var/yok, 0–100 olasılık, konum). Danışmana sorulacak: İP4 karşılaştırması bitirme projesinde mi (2.700 istek) yoksa TÜBİTAK sürecinde mi yapılsın; RSNA kullanım koşulları görüntülerin üçüncü taraf API'lere gönderilmesine izin veriyor mu.
 
 ## 11. Commit geçmişi (önemli olanlar)
 
