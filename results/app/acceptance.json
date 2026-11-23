@@ -23,9 +23,9 @@
   "empty_heatmaps": 1,
   "max_peak_distance_px": 0.0,
   "seconds": {
-    "median": 0.06336934999990262,
-    "max": 0.10229399999934685,
-    "model_load_once": 0.1644538000000466
+    "median": 0.058736200000566896,
+    "max": 0.10299160000067786,
+    "model_load_once": 0.13576780000039435
   },
   "model": {
     "file": "densenet121_imagenet_384_best.pt",
@@ -57,7 +57,7 @@
       "heatmap_empty_nb09": false,
       "peak_distance_px": 0.0,
       "peak_ok": true,
-      "seconds": 0.10229399999934685,
+      "seconds": 0.10299160000067786,
       "dicom_view": "AP"
     },
     {
@@ -76,7 +76,7 @@
       "heatmap_empty_nb09": false,
       "peak_distance_px": 0.0,
       "peak_ok": true,
-      "seconds": 0.06969759999992675,
+      "seconds": 0.05994529999952647,
       "dicom_view": "AP"
     },
     {
@@ -95,7 +95,7 @@
       "heatmap_empty_nb09": false,
       "peak_distance_px": 0.0,
       "peak_ok": true,
-      "seconds": 0.06578829999943991,
+      "seconds": 0.05304000000069209,
       "dicom_view": "AP"
     },
     {
@@ -114,7 +114,7 @@
       "heatmap_empty_nb09": false,
       "peak_distance_px": 0.0,
       "peak_ok": true,
-      "seconds": 0.058101600000554754,
+      "seconds": 0.05407700000068871,
       "dicom_view": "AP"
     },
     {
@@ -133,7 +133,7 @@
       "heatmap_empty_nb09": false,
       "peak_distance_px": 0.0,
       "peak_ok": true,
-      "seconds": 0.06040410000059637,
+      "seconds": 0.05521709999993618,
       "dicom_view": "AP"
     },
     {
@@ -152,7 +152,7 @@
       "heatmap_empty_nb09": null,
       "peak_distance_px": NaN,
       "peak_ok": null,
-      "seconds": 0.06587320000016916,
+      "seconds": 0.059423400000014226,
       "dicom_view": "AP"
     },
     {
@@ -171,7 +171,7 @@
       "heatmap_empty_nb09": null,
       "peak_distance_px": NaN,
       "peak_ok": null,
-      "seconds": 0.05801569999948697,
+      "seconds": 0.05390339999939897,
       "dicom_view": "AP"
     },
     {
@@ -190,7 +190,7 @@
       "heatmap_empty_nb09": null,
       "peak_distance_px": NaN,
       "peak_ok": null,
-      "seconds": 0.06420819999948435,
+      "seconds": 0.060805399998571374,
       "dicom_view": "AP"
     },
     {
@@ -209,7 +209,7 @@
       "heatmap_empty_nb09": null,
       "peak_distance_px": NaN,
       "peak_ok": null,
-      "seconds": 0.06327280000004976,
+      "seconds": 0.06478359999891836,
       "dicom_view": "AP"
     },
     {
@@ -228,7 +228,7 @@
       "heatmap_empty_nb09": null,
       "peak_distance_px": NaN,
       "peak_ok": null,
-      "seconds": 0.05906929999946442,
+      "seconds": 0.06084820000069158,
       "dicom_view": "AP"
     },
     {
@@ -247,7 +247,7 @@
       "heatmap_empty_nb09": false,
       "peak_distance_px": 0.0,
       "peak_ok": true,
-      "seconds": 0.05882799999926647,
+      "seconds": 0.057418000000325264,
       "dicom_view": "PA"
     },
     {
@@ -266,7 +266,7 @@
       "heatmap_empty_nb09": false,
       "peak_distance_px": 0.0,
       "peak_ok": true,
-      "seconds": 0.07092449999981909,
+      "seconds": 0.058049000001119566,
       "dicom_view": "PA"
     },
     {
@@ -285,7 +285,7 @@
       "heatmap_empty_nb09": false,
       "peak_distance_px": 0.0,
       "peak_ok": true,
-      "seconds": 0.05617069999971136,
+      "seconds": 0.06137789999957022,
       "dicom_view": "PA"
     },
     {
@@ -304,7 +304,7 @@
       "heatmap_empty_nb09": false,
       "peak_distance_px": 0.0,
       "peak_ok": true,
-      "seconds": 0.06562420000045677,
+      "seconds": 0.06268030000137514,
       "dicom_view": "PA"
     },
     {
@@ -323,7 +323,7 @@
       "heatmap_empty_nb09": false,
       "peak_distance_px": 0.0,
       "peak_ok": true,
-      "seconds": 0.06870559999970283,
+      "seconds": 0.056522800001403084,
       "dicom_view": "PA"
     },
     {
@@ -342,7 +342,7 @@
       "heatmap_empty_nb09": null,
       "peak_distance_px": NaN,
       "peak_ok": null,
-      "seconds": 0.06955670000024838,
+      "seconds": 0.05961860000024899,
       "dicom_view": "PA"
     },
     {
@@ -361,7 +361,7 @@
       "heatmap_empty_nb09": null,
       "peak_distance_px": NaN,
       "peak_ok": null,
-      "seconds": 0.0571341000004395,
+      "seconds": 0.06065159999889147,
       "dicom_view": "PA"
     },
     {
@@ -380,7 +380,7 @@
       "heatmap_empty_nb09": null,
       "peak_distance_px": NaN,
       "peak_ok": null,
-      "seconds": 0.06346589999975549,
+      "seconds": 0.05704209999930754,
       "dicom_view": "PA"
     },
     {
@@ -399,7 +399,7 @@
       "heatmap_empty_nb09": null,
       "peak_distance_px": NaN,
       "peak_ok": null,
-      "seconds": 0.06308540000009089,
+      "seconds": 0.05608649999885529,
       "dicom_view": "PA"
     },
     {
@@ -418,7 +418,7 @@
       "heatmap_empty_nb09": null,
       "peak_distance_px": NaN,
       "peak_ok": null,
-      "seconds": 0.05640069999935804,
+      "seconds": 0.05394019999948796,
       "dicom_view": "PA"
     }
   ]

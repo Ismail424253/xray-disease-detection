@@ -14,6 +14,9 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ---
 
+### 2026-11-23 · Muhammed · Streamlit arayüzü ve 1. katman girdi kontrolleri
+- Ne denendi: Streamlit arayüzünün ilk sürümü (app/streamlit_app.py) ve 1. katman girdi kontrolleri (app/checks.py) eklendi. Kurallar: yan çekim, röntgen dışı modalite, göğüs dışı bölge, renkli, çok küçük, boş, okunamayan ve desteklenmeyen dosyalar reddedilir; 18 yaş altı, PA/AP bilgisi olmayan dosyalar ve PNG/JPEG dosyaları uyarıyla analiz edilir. Kabul testi örneğindeki gerçek test görüntüleriyle elle denendi: d57802e4 (AP, %91,6, şüpheli; dosyadaki yaş 14 olduğu için çocuk uyarısı çıktı), 0cbf3284 (PA, %12,6, zatürreli ama şüpheli değil; PA notu çıktı), 9a88ccc2 (PA, %0,4; ısı haritası boş ve açıklaması çıktı), .txt dosyası (hata mesajı, uygulama çalışmaya devam etti). Kabul testi yeniden çalıştırıldı, yedi kontrolün hepsi PASS.
+
 ### 2026-11-23 · Muhammed · Uygulama kabul testi
 - Ne denendi: Model dosyası yedeklendi (yerel models/, Google Drive, özel Kaggle veri seti); SHA-256 not defteri 09 ile aynı. Uygulamanın çekirdeği (app/inference.py) ve kabul testi (scripts/acceptance_test.py) eklendi. Not defteri 10 test kümesinden 20 görüntüyü (AP/PA × zatürreli/zatürresiz, beşer, seed 42) paketledi; hiçbir seçim yapılmadı. Kabul testi Windows 11 dizüstünde CPU ile çalıştırıldı ve yedi kontrolün hepsi geçti: 512 × 512 görüntüler eğitimdekiyle piksel piksel aynı, olasılık farkı en çok 0,0018 (sınır 0,005), 20 kararın hepsi aynı, 10 zatürreli görüntüde Grad-CAM tepe noktası not defteri 09 ile aynı piksel, analiz süresi en çok 0,10 s (sınır 10 s), aynı görüntü beş kez aynı sonucu verdi. Bir zatürresiz PA görüntüsünde (olasılık 0,0043) ısı haritası boş; arayüzde açıklama gösterilecek.
 

@@ -3,7 +3,7 @@
 Bu dosya projenin ortak hafızasıdır. Yeni bir yapay zekâ oturumu, yeni bir ekip üyesi ya da danışman, projede neyin neden yapıldığını önce buradan okur.
 Her adımın sonunda güncellenir. Ayrıntılı sayılar `results/` altındaki dosyalardadır; bu dosya kararları, kuralları ve açık işleri özetler.
 
-Son güncelleme: 2026-11-23 uygulama kabul testi sonrası (Antigravity, Claude Sonnet ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
+Son güncelleme: 2026-11-23 Streamlit arayüzü sonrası (Antigravity, Claude Sonnet ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
 
 ---
 
@@ -86,7 +86,7 @@ Son güncelleme: 2026-11-23 uygulama kabul testi sonrası (Antigravity, Claude S
 | 10 | `10_app_acceptance_sample.ipynb` | Test kümesinden 20 örnek paketleme (CPU) | RSNA yarışma verisi, 03 çıktısı, 09 çıktısı | `acceptance_sample.zip` (`data/acceptance/` altına açılır, Git'e eklenmez) |
 
 Model ağırlıkları Kaggle'da kalır; referans model 05'in çıktısındaki `models/densenet121_imagenet_384_best.pt`.
-- Uygulama ve test dosyaları: `app/inference.py`, `scripts/acceptance_test.py`, `requirements-app.txt`.
+- Uygulama ve test dosyaları: `app/inference.py`, `app/checks.py`, `app/streamlit_app.py`, `.streamlit/config.toml`, `scripts/acceptance_test.py`, `requirements-app.txt`.
 
 ## 6. Model geliştirme sonuçları (tümü doğrulama kümesi)
 
@@ -149,6 +149,18 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 - Makine: Windows 11, Python 3.12.0, torch 2.15.0+cpu, 16 iş parçacığı.
 - Bir boş ısı haritası (PA, zatürresiz, olasılık 0,0043); arayüzde açıklama gösterilecek.
 
+## 6f. Streamlit arayüzü (MVP, 2026-11-23)
+
+- Çalıştırma komutu: `.venv\Scripts\python -m streamlit run app\streamlit_app.py`
+- Kapsanan gereksinimler: FR-01, FR-02, FR-03, FR-04, FR-06, FR-07, FR-08, FR-09, NFR-05, NFR-08, NFR-09 (bellekte, dosya yazılmaz).
+- 1. katman kuralları: yan çekim, röntgen dışı modalite, göğüs dışı bölge, renkli, çok küçük, boş, okunamayan ve desteklenmeyen dosyalar reddedilir; 18 yaş altı, PA/AP bilgisi olmayan dosyalar ve PNG/JPEG dosyaları uyarıyla analiz edilir.
+- Elle deneme (kabul testi örneğindeki gerçek test görüntüleri):
+  - d57802e4 (AP, %91,6, şüpheli; dosyadaki yaş 14 olduğu için çocuk uyarısı çıktı).
+  - 0cbf3284 (PA, %12,6, zatürreli ama şüpheli değil; PA notu çıktı).
+  - 9a88ccc2 (PA, %0,4; ısı haritası boş ve açıklaması çıktı).
+  - .txt dosyası (hata mesajı, uygulama çalışmaya devam etti).
+- RSNA'da 18 yaşın altında bazı hastalar bulunuyor.
+
 ## 7. TÜBİTAK 2209-A (2026, 1. dönem)
 
 - Başvuru 6 Kasım'da gönderildi, danışman onayladı. Kurum e-imzası 16–23 Kasım (takip edilecek). Sonuçlar e-BİDEB'de, tahminen Nisan–Mayıs 2027. Proje süresi sonuçların ilanından itibaren 12 ay.
@@ -198,7 +210,7 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 4a. ~~Not defteri 09 (final test).~~ Tamamlandı.
 5. ~~Test kümesinde Grad-CAM (sabit eşikle).~~ Tamamlandı (results/test/).
 6. ~~Model dosyasını yedekle: Google Drive ve özel Kaggle veri kümesi olarak (SHA-256 a0b30db880e711b962cd076c5637742ca7c9c977ee98f6f9b391b69ca6950753).~~ Tamamlandı.
-7. Streamlit arayüzü (app/streamlit_app.py): yükleme, sonuç, eşik, ısı haritası, kalıcı uyarı metni (FR-08), DICOM etiket kontrolleri (1. katman), boş harita açıklaması. PA görüntülerde negatif sonucun daha az güvenilir olduğu uyarısı eklenecek.
+7. MVP testleri: FR-01 (bir PNG, bir JPEG, bir DICOM), FR-02 (metin, bozuk resim, desteklenmeyen format), NFR-06 (ekip dışından üç kişi, en çok üç adım), NFR-09 (oturum sonrası klasör kontrolü), NFR-10 (başka dizüstü, macOS/Linux). Sonra rapora uygulama bölümü.
 8. NFR-10: kabul testini ekipteki başka bir dizüstünde ve macOS/Linux'ta çalıştır.
 9. NFR-02'yi danışmanla görüşmek: duyarlılık 0,837, hedef 0,85; eşik test sonrası değiştirilmedi.
 10. Çekim yönüne göre ayrı eşikler ancak başka bir değerlendirme veri kümesiyle denenebilir; mevcut test kümesi artık kullanılamaz.

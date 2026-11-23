@@ -1,0 +1,9 @@
+# Used when the app is started from the repository root: streamlit run app/streamlit_app.py
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[server]
+maxUploadSize = 50
