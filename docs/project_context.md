@@ -3,7 +3,7 @@
 Bu dosya projenin ortak hafızasıdır. Yeni bir yapay zekâ oturumu, yeni bir ekip üyesi ya da danışman, projede neyin neden yapıldığını önce buradan okur.
 Her adımın sonunda güncellenir. Ayrıntılı sayılar `results/` altındaki dosyalardadır; bu dosya kararları, kuralları ve açık işleri özetler.
 
-Son güncelleme: 2026-11-23 model yedeği ve açık kararlar sonrası (Antigravity, Claude Opus 4.6 Thinking ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
+Son güncelleme: 2026-11-23 uygulama kabul testi sonrası (Antigravity, Claude Sonnet ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
 
 ---
 
@@ -83,8 +83,10 @@ Son güncelleme: 2026-11-23 model yedeği ve açık kararlar sonrası (Antigravi
 | 07 | `07_rsna_gradcam_validation.ipynb` | Grad-CAM, pointing game, IoU (doğrulama) | 03, splits, 05 çıktısı | `results/gradcam/` |
 | 08 | `08_rsna_pretest_checks_384.ipynb` | CLAHE, ağırlıklı kayıp, tohum 43 ve 44 (doğrulama) | 03, splits, 05 çıktısı | `results/pretest/` |
 | 09 | `09_rsna_final_test.ipynb` | Final test (test kümesinin tek kullanımı) ve test kümesinde Grad-CAM | 03, splits, 05 çıktısı | `results/test/` (bekleniyor) |
+| 10 | `10_app_acceptance_sample.ipynb` | Test kümesinden 20 örnek paketleme (CPU) | RSNA yarışma verisi, 03 çıktısı, 09 çıktısı | `acceptance_sample.zip` (`data/acceptance/` altına açılır, Git'e eklenmez) |
 
 Model ağırlıkları Kaggle'da kalır; referans model 05'in çıktısındaki `models/densenet121_imagenet_384_best.pt`.
+- Uygulama ve test dosyaları: `app/inference.py`, `scripts/acceptance_test.py`, `requirements-app.txt`.
 
 ## 6. Model geliştirme sonuçları (tümü doğrulama kümesi)
 
@@ -138,6 +140,15 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 - IoU 0,292 vs öncül 0,284; PA fark +0,043 (−0,057 ile +0,136); kaçırılan vakalarda fark −0,129.
 - Model yedeği (2026-11-23): `densenet121_imagenet_384_best.pt` yerelde `models/` klasöründe (git tarafından yok sayılıyor, `.gitignore` 6. satır `*.pt`), Google Drive'da `xray-project/models/` ve Kaggle'da özel veri seti `pneumonia-densenet121-384-final`. Yerel dosyanın SHA-256 değeri not defteri 09'un kaydettiği değerle aynı. Not: Kaggle çıktıdan indirirken dosya `.zip` uzantısıyla iniyor; açılmamalı, uzantısı `.pt` yapılmalı.
 
+## 6e. Uygulama kabul testi (2026-11-23)
+
+- Yedi kontrolün hepsi geçti (PASS: FR-03, FR-04, FR-06, FR-07 iki kontrol, NFR-05, NFR-08).
+- En büyük olasılık farkı 0,0018; piksel farkı 0; kararlar 20/20 aynı.
+- 10 zatürreli görüntüde Grad-CAM tepe noktası mesafesi 0 px.
+- Süreler: medyan 0,06 sn, en çok 0,10 sn; model yükleme 0,16 sn.
+- Makine: Windows 11, Python 3.12.0, torch 2.15.0+cpu, 16 iş parçacığı.
+- Bir boş ısı haritası (PA, zatürresiz, olasılık 0,0043); arayüzde açıklama gösterilecek.
+
 ## 7. TÜBİTAK 2209-A (2026, 1. dönem)
 
 - Başvuru 6 Kasım'da gönderildi, danışman onayladı. Kurum e-imzası 16–23 Kasım (takip edilecek). Sonuçlar e-BİDEB'de, tahminen Nisan–Mayıs 2027. Proje süresi sonuçların ilanından itibaren 12 ay.
@@ -187,10 +198,11 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
 4a. ~~Not defteri 09 (final test).~~ Tamamlandı.
 5. ~~Test kümesinde Grad-CAM (sabit eşikle).~~ Tamamlandı (results/test/).
 6. ~~Model dosyasını yedekle: Google Drive ve özel Kaggle veri kümesi olarak (SHA-256 a0b30db880e711b962cd076c5637742ca7c9c977ee98f6f9b391b69ca6950753).~~ Tamamlandı.
-7. Streamlit MVP (Aralık). PA görüntülerde negatif sonucun daha az güvenilir olduğu uyarısı eklenecek.
-8. NFR-02'yi danışmanla görüşmek: duyarlılık 0,837, hedef 0,85; eşik test sonrası değiştirilmedi.
-9. Çekim yönüne göre ayrı eşikler ancak başka bir değerlendirme veri kümesiyle denenebilir; mevcut test kümesi artık kullanılamaz.
-10. Tüberküloz (TBX11K, dış test), dil modeli karşılaştırması.
+7. Streamlit arayüzü (app/streamlit_app.py): yükleme, sonuç, eşik, ısı haritası, kalıcı uyarı metni (FR-08), DICOM etiket kontrolleri (1. katman), boş harita açıklaması. PA görüntülerde negatif sonucun daha az güvenilir olduğu uyarısı eklenecek.
+8. NFR-10: kabul testini ekipteki başka bir dizüstünde ve macOS/Linux'ta çalıştır.
+9. NFR-02'yi danışmanla görüşmek: duyarlılık 0,837, hedef 0,85; eşik test sonrası değiştirilmedi.
+10. Çekim yönüne göre ayrı eşikler ancak başka bir değerlendirme veri kümesiyle denenebilir; mevcut test kümesi artık kullanılamaz.
+11. Tüberküloz (TBX11K, dış test), dil modeli karşılaştırması.
 
 ## 10. Açık işler ve bekleyen kararlar
 

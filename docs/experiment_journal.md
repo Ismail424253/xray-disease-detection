@@ -14,6 +14,9 @@ Her deneyden veya önemli bir karardan sonra en üste yeni bir kayıt ekleyin. �
 
 ---
 
+### 2026-11-23 · Muhammed · Uygulama kabul testi
+- Ne denendi: Model dosyası yedeklendi (yerel models/, Google Drive, özel Kaggle veri seti); SHA-256 not defteri 09 ile aynı. Uygulamanın çekirdeği (app/inference.py) ve kabul testi (scripts/acceptance_test.py) eklendi. Not defteri 10 test kümesinden 20 görüntüyü (AP/PA × zatürreli/zatürresiz, beşer, seed 42) paketledi; hiçbir seçim yapılmadı. Kabul testi Windows 11 dizüstünde CPU ile çalıştırıldı ve yedi kontrolün hepsi geçti: 512 × 512 görüntüler eğitimdekiyle piksel piksel aynı, olasılık farkı en çok 0,0018 (sınır 0,005), 20 kararın hepsi aynı, 10 zatürreli görüntüde Grad-CAM tepe noktası not defteri 09 ile aynı piksel, analiz süresi en çok 0,10 s (sınır 10 s), aynı görüntü beş kez aynı sonucu verdi. Bir zatürresiz PA görüntüsünde (olasılık 0,0043) ısı haritası boş; arayüzde açıklama gösterilecek.
+
 ### 2026-11-21 · Muhammed · Tek seferlik final test ve test kümesinde Grad-CAM (not defteri 09)
 - Ne denendi: Not defteri 09 Kaggle'da bir kez çalıştırıldı; test kümesi tek kullanımla açıldı. Model SHA-256 kaydedildi, doğrulama yeniden üretim farkı 0,00036. Test AUROC 0,869 (0,855–0,883): NFR-01 ve TÜBİTAK İP1 hedefleri tuttu. Eşik 0,2344'te duyarlılık 0,837 (0,803–0,867): NFR-02 tutmadı; eşik test sonrası değiştirilmedi. Aynı eşik AP'de duyarlılık 0,90 / özgüllük 0,48, PA'da 0,58 / 0,89 veriyor. Grad-CAM pointing game 0,686, öncülden fark +0,130 (0,085–0,174); IoU öncülden ayrışmıyor. Sonuçlar ve gereksinim belgesinden sapmalar rapora yazıldı.
 - Ayarlar / kod sürümü (git commit): c063a1b (kod ve sonuçlar)
