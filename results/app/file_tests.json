@@ -1,0 +1,680 @@
+{
+  "start_file": "0cbf3284-5b78-4e23-bffd-e546f7e76da9.dcm",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.0",
+  "pydicom": "3.0.2",
+  "checks": {
+    "FR-01 accepted formats analysed (incl. warnings)": {
+      "pass": true,
+      "passed": 20,
+      "total": 20
+    },
+    "FR-02 bad files rejected with a message": {
+      "pass": true,
+      "passed": 18,
+      "total": 18
+    },
+    "no crash on any file": {
+      "pass": true,
+      "crashes": []
+    },
+    "NFR-09 no file written": {
+      "pass": true,
+      "new_or_changed_in_repo": [],
+      "new_or_changed_in_temp": [],
+      "write_calls_in_app_source": []
+    }
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray.dcm",
+      "bytes": 152022,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [],
+      "probability": 0.1261402815580368,
+      "seconds": 0.112,
+      "pass": true,
+      "note": "the original DICOM file (reference probability)",
+      "same_as_dicom": "exact",
+      "prob_diff_vs_dicom": 0.0
+    },
+    {
+      "id": "A02",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "XRAY.DCM",
+      "bytes": 152022,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [],
+      "probability": 0.1261402815580368,
+      "seconds": 0.079,
+      "pass": true,
+      "note": "upper-case extension",
+      "same_as_dicom": "exact",
+      "prob_diff_vs_dicom": 0.0
+    },
+    {
+      "id": "A03",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray.dicom",
+      "bytes": 152022,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [],
+      "probability": 0.1261402815580368,
+      "seconds": 0.074,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": "exact",
+      "prob_diff_vs_dicom": 0.0
+    },
+    {
+      "id": "A04",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray",
+      "bytes": 152022,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [],
+      "probability": 0.1261402815580368,
+      "seconds": 0.076,
+      "pass": true,
+      "note": "DICOM without extension (recognised by its header)",
+      "same_as_dicom": "exact",
+      "prob_diff_vs_dicom": 0.0
+    },
+    {
+      "id": "A05",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray_rle.dcm",
+      "bytes": 1094390,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [],
+      "probability": 0.1261402815580368,
+      "seconds": 0.117,
+      "pass": true,
+      "note": "RLE lossless compressed DICOM",
+      "same_as_dicom": "exact",
+      "prob_diff_vs_dicom": 0.0
+    },
+    {
+      "id": "A06",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray_jpeg.dcm",
+      "bytes": 201994,
+      "expect": "no_crash",
+      "outcome": "analysed",
+      "messages": [],
+      "probability": 0.11761723458766937,
+      "seconds": 0.068,
+      "pass": true,
+      "note": "JPEG-compressed DICOM: analysed or rejected with a message, never a crash",
+      "same_as_dicom": null
+    },
+    {
+      "id": "A07",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray.png",
+      "bytes": 420409,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": 0.1261402815580368,
+      "seconds": 0.081,
+      "pass": true,
+      "note": "8-bit grayscale PNG with the same pixels",
+      "same_as_dicom": "exact",
+      "prob_diff_vs_dicom": 0.0
+    },
+    {
+      "id": "A08",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "XRAY.PNG",
+      "bytes": 420409,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": 0.1261402815580368,
+      "seconds": 0.073,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": "exact",
+      "prob_diff_vs_dicom": 0.0
+    },
+    {
+      "id": "A09",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray.jpg",
+      "bytes": 200948,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": 0.11761723458766937,
+      "seconds": 0.065,
+      "pass": true,
+      "note": "JPEG quality 95",
+      "same_as_dicom": "lossy",
+      "prob_diff_vs_dicom": 0.008523046970367432
+    },
+    {
+      "id": "A10",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray.jpeg",
+      "bytes": 200948,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": 0.11761723458766937,
+      "seconds": 0.071,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": "lossy",
+      "prob_diff_vs_dicom": 0.008523046970367432
+    },
+    {
+      "id": "A11",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray_rgb.png",
+      "bytes": 536548,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": 0.1261402815580368,
+      "seconds": 0.111,
+      "pass": true,
+      "note": "grey picture saved as RGB (common screenshot or export)",
+      "same_as_dicom": "exact",
+      "prob_diff_vs_dicom": 0.0
+    },
+    {
+      "id": "A12",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray_alpha.png",
+      "bytes": 487390,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": 0.1261402815580368,
+      "seconds": 0.088,
+      "pass": true,
+      "note": "grayscale PNG with an alpha channel",
+      "same_as_dicom": "exact",
+      "prob_diff_vs_dicom": 0.0
+    },
+    {
+      "id": "A13",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray_16bit.png",
+      "bytes": 491199,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": 0.15220460295677185,
+      "seconds": 0.091,
+      "pass": true,
+      "note": "16-bit PNG (rescaled to 8 bits like DICOM)",
+      "same_as_dicom": null
+    },
+    {
+      "id": "A14",
+      "group": "valid",
+      "requirement": "FR-01",
+      "file": "xray_large.png",
+      "bytes": 1644098,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": 0.12270137667655945,
+      "seconds": 0.153,
+      "pass": true,
+      "note": "3000 x 3000 pixels",
+      "same_as_dicom": null
+    },
+    {
+      "id": "W01",
+      "group": "warning",
+      "requirement": "FR-01",
+      "file": "noview.dcm",
+      "bytes": 1049582,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "The DICOM file does not say whether the image is PA or AP. Make sure it is a frontal chest radiograph."
+      ],
+      "probability": 0.1261402815580368,
+      "seconds": 0.069,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "W02",
+      "group": "warning",
+      "requirement": "FR-01",
+      "file": "child.dcm",
+      "bytes": 1049594,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "The patient age in the file is 10. The application is intended for adults; the model was not evaluated separately on children."
+      ],
+      "probability": 0.1261402815580368,
+      "seconds": 0.071,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "W03",
+      "group": "warning",
+      "requirement": "FR-01",
+      "file": "nomodality.dcm",
+      "bytes": 1049582,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "The DICOM file has no modality tag; it could not be confirmed to be a radiograph."
+      ],
+      "probability": 0.1261402815580368,
+      "seconds": 0.067,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "W04",
+      "group": "warning",
+      "requirement": "FR-01",
+      "file": "nobodypart.dcm",
+      "bytes": 1049578,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "The DICOM file has no body part tag; it could not be confirmed to be a chest image."
+      ],
+      "probability": 0.1261402815580368,
+      "seconds": 0.069,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "W05",
+      "group": "warning",
+      "requirement": "FR-01",
+      "file": "wide.png",
+      "bytes": 453362,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "The image is far from square (2048 x 1024). It is stretched to a square before analysis, which the model did not see in training.",
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": 0.06519422680139542,
+      "seconds": 0.081,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "W06",
+      "group": "warning",
+      "requirement": "FR-01",
+      "file": "plain.png",
+      "bytes": 420409,
+      "expect": "analysed",
+      "outcome": "analysed",
+      "messages": [
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": 0.1261402815580368,
+      "seconds": 0.073,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R01",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "empty.png",
+      "bytes": 0,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The file is empty."
+      ],
+      "probability": null,
+      "seconds": 0.0,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R02",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "text.png",
+      "bytes": 420,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The image file could not be read. It may be damaged or not a PNG or JPEG image."
+      ],
+      "probability": null,
+      "seconds": 0.121,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R03",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "half.png",
+      "bytes": 210204,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The image file could not be read. It may be damaged or not a PNG or JPEG image."
+      ],
+      "probability": null,
+      "seconds": 0.005,
+      "pass": true,
+      "note": "PNG cut in half (interrupted download)",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R04",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "half.jpg",
+      "bytes": 66982,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The image file could not be read. It may be damaged or not a PNG or JPEG image."
+      ],
+      "probability": null,
+      "seconds": 0.001,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R05",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "cut.dcm",
+      "bytes": 300,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The DICOM file could not be read. It may be damaged or use an unsupported compression."
+      ],
+      "probability": null,
+      "seconds": 0.001,
+      "pass": true,
+      "note": "only the DICOM header",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R06",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "nopixels.dcm",
+      "bytes": 1004,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The DICOM file could not be read. It may be damaged or use an unsupported compression."
+      ],
+      "probability": null,
+      "seconds": 0.001,
+      "pass": true,
+      "note": "DICOM without pixel data (e.g. a report)",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R07",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "text.dcm",
+      "bytes": 800,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The DICOM file could not be read. It may be damaged or use an unsupported compression."
+      ],
+      "probability": null,
+      "seconds": 0.0,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R08",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "report.pdf",
+      "bytes": 15,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "Unsupported file type '.pdf'. Please upload a PNG, JPEG or DICOM (.dcm) file."
+      ],
+      "probability": null,
+      "seconds": 0.0,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R09",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "xray.gif",
+      "bytes": 726058,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "Unsupported file type '.gif'. Please upload a PNG, JPEG or DICOM (.dcm) file."
+      ],
+      "probability": null,
+      "seconds": 0.0,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R10",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "xray.bmp",
+      "bytes": 1049654,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "Unsupported file type '.bmp'. Please upload a PNG, JPEG or DICOM (.dcm) file."
+      ],
+      "probability": null,
+      "seconds": 0.0,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R11",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "notes.txt",
+      "bytes": 5,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "Unsupported file type '.txt'. Please upload a PNG, JPEG or DICOM (.dcm) file."
+      ],
+      "probability": null,
+      "seconds": 0.0,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R12",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "random",
+      "bytes": 5000,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "Unsupported file type 'none'. Please upload a PNG, JPEG or DICOM (.dcm) file."
+      ],
+      "probability": null,
+      "seconds": 0.0,
+      "pass": true,
+      "note": "no extension, not DICOM",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R13",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "photo.png",
+      "bytes": 788095,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "This is a colour image. Chest radiographs are grayscale; please upload the original radiograph.",
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": null,
+      "seconds": 0.013,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R14",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "tiny.png",
+      "bytes": 5702,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The image is too small (100 x 100 pixels). At least 256 pixels on each side are needed.",
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": null,
+      "seconds": 0.0,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R15",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "blank.png",
+      "bytes": 1301,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The image is almost uniform (blank or nearly one grey level).",
+        "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
+      ],
+      "probability": null,
+      "seconds": 0.001,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R16",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "ct.dcm",
+      "bytes": 1049592,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The DICOM modality is 'CT'. Only radiographs (CR, DX) are supported."
+      ],
+      "probability": null,
+      "seconds": 0.009,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R17",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "knee.dcm",
+      "bytes": 1049590,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The DICOM body part is 'KNEE'. Only chest radiographs are supported."
+      ],
+      "probability": null,
+      "seconds": 0.009,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    },
+    {
+      "id": "R18",
+      "group": "rejected",
+      "requirement": "FR-02",
+      "file": "lateral.dcm",
+      "bytes": 1049592,
+      "expect": "rejected",
+      "outcome": "rejected",
+      "messages": [
+        "The view is lateral ('LL'). Only frontal (PA or AP) images are supported."
+      ],
+      "probability": null,
+      "seconds": 0.009,
+      "pass": true,
+      "note": "",
+      "same_as_dicom": null
+    }
+  ],
+  "all_pass": true
+}

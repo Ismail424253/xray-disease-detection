@@ -161,6 +161,15 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
   - .txt dosyası (hata mesajı, uygulama çalışmaya devam etti).
 - RSNA'da 18 yaşın altında bazı hastalar bulunuyor.
 
+## 6g. MVP file tests (FR-01, FR-02, NFR-09)
+
+- `scripts/file_tests.py` builds 38 test files in memory from one acceptance DICOM, runs them through the app steps and writes `results/app/file_tests.json`.
+- Check results exactly as printed:
+  - PASS  FR-01 accepted formats analysed (incl. warnings)
+  - PASS  FR-02 bad files rejected with a message
+  - PASS  no crash on any file
+  - PASS  NFR-09 no file written
+
 ## 7. TÜBİTAK 2209-A (2026, 1. dönem)
 
 - Başvuru 6 Kasım'da gönderildi, danışman onayladı. Kurum e-imzası 16–23 Kasım (takip edilecek). Sonuçlar e-BİDEB'de, tahminen Nisan–Mayıs 2027. Proje süresi sonuçların ilanından itibaren 12 ay.
