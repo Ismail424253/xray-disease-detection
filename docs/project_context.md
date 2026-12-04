@@ -235,8 +235,8 @@ NFR-10: met on a second Windows computer. Not tested on macOS or Linux.
 4a. ~~Not defteri 09 (final test).~~ Tamamlandı.
 5. ~~Test kümesinde Grad-CAM (sabit eşikle).~~ Tamamlandı (results/test/).
 6. ~~Model dosyasını yedekle: Google Drive ve özel Kaggle veri kümesi olarak (SHA-256 a0b30db880e711b962cd076c5637742ca7c9c977ee98f6f9b391b69ca6950753).~~ Tamamlandı.
-7. MVP testleri: FR-01 (bir PNG, bir JPEG, bir DICOM), FR-02 (metin, bozuk resim, desteklenmeyen format), NFR-06 (ekip dışından üç kişi, en çok üç adım), NFR-09 (oturum sonrası klasör kontrolü), NFR-10 (başka dizüstü, macOS/Linux). Sonra rapora uygulama bölümü.
-8. NFR-10: kabul testini ekipteki başka bir dizüstünde ve macOS/Linux'ta çalıştır.
+7. MVP testleri: FR-01 (bir PNG, bir JPEG, bir DICOM), FR-02 (metin, bozuk resim, desteklenmeyen format), NFR-06 (ekip dışından üç kişi, en çok üç adım), NFR-09 (oturum sonrası klasör kontrolü), NFR-10 (başka dizüstü: Windows'ta yapıldı, bkz. 6h; macOS/Linux isteğe bağlı). NFR-06 (ekip dışından üç kişiyle kullanılabilirlik testi) hâlâ açık; yöntemi docs/mvp_manual_tests.md, bölüm A'da. Sonra rapora uygulama bölümü.
+8. İkinci Windows dizüstü: 2026-12-04'te yapıldı (bölüm 6h). macOS ve Linux: test edilmedi; isteğe bağlı.
 9. NFR-02'yi danışmanla görüşmek: duyarlılık 0,837, hedef 0,85; eşik test sonrası değiştirilmedi.
 10. Çekim yönüne göre ayrı eşikler ancak başka bir değerlendirme veri kümesiyle denenebilir; mevcut test kümesi artık kullanılamaz.
 11. Tüberküloz (TBX11K, dış test), dil modeli karşılaştırması.
