@@ -169,6 +169,7 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
   - PASS  FR-02 bad files rejected with a message
   - PASS  no crash on any file
   - PASS  NFR-09 no file written
+- results/app/file_tests.json was regenerated on 2026-12-04 after the modality message in app/checks.py was changed to list DR (commit 8e75fb1); results/app/file_tests_pc2.json keeps the message of the day it was run.
 
 ## 6h. NFR-10 second computer test
 

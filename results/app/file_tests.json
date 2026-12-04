@@ -36,7 +36,7 @@
       "outcome": "analysed",
       "messages": [],
       "probability": 0.1261402815580368,
-      "seconds": 0.112,
+      "seconds": 0.09,
       "pass": true,
       "note": "the original DICOM file (reference probability)",
       "same_as_dicom": "exact",
@@ -52,7 +52,7 @@
       "outcome": "analysed",
       "messages": [],
       "probability": 0.1261402815580368,
-      "seconds": 0.079,
+      "seconds": 0.057,
       "pass": true,
       "note": "upper-case extension",
       "same_as_dicom": "exact",
@@ -68,7 +68,7 @@
       "outcome": "analysed",
       "messages": [],
       "probability": 0.1261402815580368,
-      "seconds": 0.074,
+      "seconds": 0.062,
       "pass": true,
       "note": "",
       "same_as_dicom": "exact",
@@ -84,7 +84,7 @@
       "outcome": "analysed",
       "messages": [],
       "probability": 0.1261402815580368,
-      "seconds": 0.076,
+      "seconds": 0.065,
       "pass": true,
       "note": "DICOM without extension (recognised by its header)",
       "same_as_dicom": "exact",
@@ -100,7 +100,7 @@
       "outcome": "analysed",
       "messages": [],
       "probability": 0.1261402815580368,
-      "seconds": 0.117,
+      "seconds": 0.107,
       "pass": true,
       "note": "RLE lossless compressed DICOM",
       "same_as_dicom": "exact",
@@ -116,7 +116,7 @@
       "outcome": "analysed",
       "messages": [],
       "probability": 0.11761723458766937,
-      "seconds": 0.068,
+      "seconds": 0.061,
       "pass": true,
       "note": "JPEG-compressed DICOM: analysed or rejected with a message, never a crash",
       "same_as_dicom": null
@@ -133,7 +133,7 @@
         "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
       ],
       "probability": 0.1261402815580368,
-      "seconds": 0.081,
+      "seconds": 0.089,
       "pass": true,
       "note": "8-bit grayscale PNG with the same pixels",
       "same_as_dicom": "exact",
@@ -151,7 +151,7 @@
         "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
       ],
       "probability": 0.1261402815580368,
-      "seconds": 0.073,
+      "seconds": 0.066,
       "pass": true,
       "note": "",
       "same_as_dicom": "exact",
@@ -169,7 +169,7 @@
         "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
       ],
       "probability": 0.11761723458766937,
-      "seconds": 0.065,
+      "seconds": 0.052,
       "pass": true,
       "note": "JPEG quality 95",
       "same_as_dicom": "lossy",
@@ -187,7 +187,7 @@
         "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
       ],
       "probability": 0.11761723458766937,
-      "seconds": 0.071,
+      "seconds": 0.06,
       "pass": true,
       "note": "",
       "same_as_dicom": "lossy",
@@ -205,7 +205,7 @@
         "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
       ],
       "probability": 0.1261402815580368,
-      "seconds": 0.111,
+      "seconds": 0.093,
       "pass": true,
       "note": "grey picture saved as RGB (common screenshot or export)",
       "same_as_dicom": "exact",
@@ -223,7 +223,7 @@
         "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
       ],
       "probability": 0.1261402815580368,
-      "seconds": 0.088,
+      "seconds": 0.067,
       "pass": true,
       "note": "grayscale PNG with an alpha channel",
       "same_as_dicom": "exact",
@@ -241,7 +241,7 @@
         "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
       ],
       "probability": 0.15220460295677185,
-      "seconds": 0.091,
+      "seconds": 0.078,
       "pass": true,
       "note": "16-bit PNG (rescaled to 8 bits like DICOM)",
       "same_as_dicom": null
@@ -258,7 +258,7 @@
         "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
       ],
       "probability": 0.12270137667655945,
-      "seconds": 0.153,
+      "seconds": 0.147,
       "pass": true,
       "note": "3000 x 3000 pixels",
       "same_as_dicom": null
@@ -275,7 +275,7 @@
         "The DICOM file does not say whether the image is PA or AP. Make sure it is a frontal chest radiograph."
       ],
       "probability": 0.1261402815580368,
-      "seconds": 0.069,
+      "seconds": 0.06,
       "pass": true,
       "note": "",
       "same_as_dicom": null
@@ -292,7 +292,7 @@
         "The patient age in the file is 10. The application is intended for adults; the model was not evaluated separately on children."
       ],
       "probability": 0.1261402815580368,
-      "seconds": 0.071,
+      "seconds": 0.074,
       "pass": true,
       "note": "",
       "same_as_dicom": null
@@ -309,7 +309,7 @@
         "The DICOM file has no modality tag; it could not be confirmed to be a radiograph."
       ],
       "probability": 0.1261402815580368,
-      "seconds": 0.067,
+      "seconds": 0.068,
       "pass": true,
       "note": "",
       "same_as_dicom": null
@@ -344,7 +344,7 @@
         "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
       ],
       "probability": 0.06519422680139542,
-      "seconds": 0.081,
+      "seconds": 0.076,
       "pass": true,
       "note": "",
       "same_as_dicom": null
@@ -361,7 +361,7 @@
         "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
       ],
       "probability": 0.1261402815580368,
-      "seconds": 0.073,
+      "seconds": 0.064,
       "pass": true,
       "note": "",
       "same_as_dicom": null
@@ -395,7 +395,7 @@
         "The image file could not be read. It may be damaged or not a PNG or JPEG image."
       ],
       "probability": null,
-      "seconds": 0.121,
+      "seconds": 0.059,
       "pass": true,
       "note": "",
       "same_as_dicom": null
@@ -412,7 +412,7 @@
         "The image file could not be read. It may be damaged or not a PNG or JPEG image."
       ],
       "probability": null,
-      "seconds": 0.005,
+      "seconds": 0.004,
       "pass": true,
       "note": "PNG cut in half (interrupted download)",
       "same_as_dicom": null
@@ -446,7 +446,7 @@
         "The DICOM file could not be read. It may be damaged or use an unsupported compression."
       ],
       "probability": null,
-      "seconds": 0.001,
+      "seconds": 0.0,
       "pass": true,
       "note": "only the DICOM header",
       "same_as_dicom": null
@@ -463,7 +463,7 @@
         "The DICOM file could not be read. It may be damaged or use an unsupported compression."
       ],
       "probability": null,
-      "seconds": 0.001,
+      "seconds": 0.0,
       "pass": true,
       "note": "DICOM without pixel data (e.g. a report)",
       "same_as_dicom": null
@@ -583,7 +583,7 @@
         "PNG and JPEG files carry no information about the body part or the view. Make sure this is a frontal (PA or AP) adult chest radiograph. Results on exported images were not evaluated; the model was tested on DICOM files."
       ],
       "probability": null,
-      "seconds": 0.013,
+      "seconds": 0.009,
       "pass": true,
       "note": "",
       "same_as_dicom": null
@@ -633,10 +633,10 @@
       "expect": "rejected",
       "outcome": "rejected",
       "messages": [
-        "The DICOM modality is 'CT'. Only radiographs (CR, DX) are supported."
+        "The DICOM modality is 'CT'. Only radiographs (CR, DX, DR) are supported."
       ],
       "probability": null,
-      "seconds": 0.009,
+      "seconds": 0.007,
       "pass": true,
       "note": "",
       "same_as_dicom": null
@@ -653,7 +653,7 @@
         "The DICOM body part is 'KNEE'. Only chest radiographs are supported."
       ],
       "probability": null,
-      "seconds": 0.009,
+      "seconds": 0.007,
       "pass": true,
       "note": "",
       "same_as_dicom": null
@@ -670,7 +670,7 @@
         "The view is lateral ('LL'). Only frontal (PA or AP) images are supported."
       ],
       "probability": null,
-      "seconds": 0.009,
+      "seconds": 0.007,
       "pass": true,
       "note": "",
       "same_as_dicom": null
