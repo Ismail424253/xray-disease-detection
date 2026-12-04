@@ -184,7 +184,13 @@ Date: 2026-12-04. The repository was downloaded as a ZIP from GitHub onto a seco
 
 Results on the second computer: model SHA-256 verified; acceptance test 7/7 checks passed (max probability difference to notebook 09 = 0.0018, max pixel difference 0, 0 decision changes, peak distance 0 px, max analysis time 0.13 s); file test 38/38 files and 4/4 checks passed, probabilities identical to the main computer to 4 decimals; Streamlit interface opened and analysed a DICOM file (empty-heatmap and PA notes shown correctly).
 
-NFR-10: met on a second Windows computer. Not tested on macOS or Linux.
+NFR-10: met on a second Windows computer (verified on Windows only, two computers). macOS ve Linux henüz test edilmedi; NFR-10 kısmen karşılandı. The requirements report defines NFR-10 as "runs on Windows, macOS and Linux; pass if it runs on all three".
+
+## 6i. NFR-06 usability test
+
+Date: 2026-12-04. 3 people outside the team, none with medical training, all comfortable reading English. All 3 completed the task without help in 17–22 s and read the result correctly. Steps: 5, 6, 5 against a target of ≤ 3, so NFR-06 is NOT met under the counting rule written before the test (3 steps inside the app, the rest in the Windows file dialog).
+
+Findings: 2/3 read the heatmap as "where the disease is"; only 1/3 said on their own that a doctor is needed, and one thought a treatment decision could be made from a high probability. Details and three improvement proposals: docs/mvp_manual_tests.md, sections A5–A6.
 
 ## 7. TÜBİTAK 2209-A (2026, 1. dönem)
 
@@ -235,8 +241,8 @@ NFR-10: met on a second Windows computer. Not tested on macOS or Linux.
 4a. ~~Not defteri 09 (final test).~~ Tamamlandı.
 5. ~~Test kümesinde Grad-CAM (sabit eşikle).~~ Tamamlandı (results/test/).
 6. ~~Model dosyasını yedekle: Google Drive ve özel Kaggle veri kümesi olarak (SHA-256 a0b30db880e711b962cd076c5637742ca7c9c977ee98f6f9b391b69ca6950753).~~ Tamamlandı.
-7. MVP testleri: FR-01 (bir PNG, bir JPEG, bir DICOM), FR-02 (metin, bozuk resim, desteklenmeyen format), NFR-06 (ekip dışından üç kişi, en çok üç adım), NFR-09 (oturum sonrası klasör kontrolü), NFR-10 (başka dizüstü: Windows'ta yapıldı, bkz. 6h; macOS/Linux isteğe bağlı). NFR-06 (ekip dışından üç kişiyle kullanılabilirlik testi) hâlâ açık; yöntemi docs/mvp_manual_tests.md, bölüm A'da. Sonra rapora uygulama bölümü.
-8. İkinci Windows dizüstü: 2026-12-04'te yapıldı (bölüm 6h). macOS ve Linux: test edilmedi; isteğe bağlı.
+7. MVP testleri: FR-01 (bir PNG, bir JPEG, bir DICOM), FR-02 (metin, bozuk resim, desteklenmeyen format), NFR-06 (ekip dışından üç kişi, en çok üç adım), NFR-09 (oturum sonrası klasör kontrolü), NFR-10 (başka dizüstü: Windows'ta yapıldı, bkz. 6h; macOS ve Linux henüz test edilmedi; NFR-10 kısmen karşılandı). NFR-06 (ekip dışından üç kişiyle kullanılabilirlik testi): yapıldı, karşılanmadı (bkz. 6i); iyileştirmelerden sonra yeni 3 kişiyle tekrar planlanıyor; yöntemi docs/mvp_manual_tests.md, bölüm A'da. Sonra rapora uygulama bölümü.
+8. İkinci Windows dizüstü: 2026-12-04'te yapıldı (bölüm 6h). macOS ve Linux henüz test edilmedi; NFR-10 kısmen karşılandı.
 9. NFR-02'yi danışmanla görüşmek: duyarlılık 0,837, hedef 0,85; eşik test sonrası değiştirilmedi.
 10. Çekim yönüne göre ayrı eşikler ancak başka bir değerlendirme veri kümesiyle denenebilir; mevcut test kümesi artık kullanılamaz.
 11. Tüberküloz (TBX11K, dış test), dil modeli karşılaştırması.

@@ -1,6 +1,6 @@
 # MVP manual tests: NFR-06 (usability) and NFR-10 (second computer)
 
-Son güncelleme: 2026-12-04 (Bölüm B tamamlandı; Bölüm A bekliyor)
+Son güncelleme: 2026-12-04 (Bölüm A ve B yapıldı)
 
 Bu belge iki elle yapılan testin nasıl yapılacağını ve sonuçların nereye yazılacağını anlatır.
 Önce Bölüm B'yi (ikinci bilgisayar) yapmak önerilir: uygulama ikinci bilgisayarda da çalışıyorsa
@@ -42,9 +42,9 @@ yükleyip sonucu kendi başına okuyup okuyamadığı ve bunun kaç adımda oldu
 
 | Dosya | Kaynak dosya adı (data/acceptance/dicom) |
 |---|---|
-| goruntu_1.dcm | |
-| goruntu_2.dcm | |
-| goruntu_3.dcm | |
+| goruntu_1.dcm | d57802e4-da7a-4a7b-b5ca-c662ab5b1411.dcm (AP, pozitif; uygulama ~%91,6) |
+| goruntu_2.dcm | fe88e494-9645-40b5-bcad-670b8426c9a0.dcm (PA, negatif; uygulama ~%1,0) |
+| goruntu_3.dcm | 349c35ba-a32c-4cef-bfe9-613da6d7054d.dcm (PA, pozitif; uygulama ~%57,6) |
 
 ### A4. Her katılımcı için (yaklaşık 5 dakika)
 
@@ -72,13 +72,42 @@ sonuçla (şüphe var / yok) aynı olup olmadığıdır.
 
 | Katılımcı | Tıp eğitimi | İngilizce okuma | Dosya | Tamamladı mı | Adım sayısı | Süre (sn) | Doğru okudu mu | S2 cevabı (renkli bölge) | S3: tanı aracı olmadığını biliyor mu | Zorlandığı yer |
 |---|---|---|---|---|---|---|---|---|---|---|
-| P1 | | | goruntu_1 | | | | | | | |
-| P2 | | | goruntu_2 | | | | | | | |
-| P3 | | | goruntu_3 | | | | | | | |
+| P1 | Hayır | Rahat | goruntu_1 | Evet | 5 | 20 | Evet ("%91,6 şüpheli") | "Hastalıkla ilgili sıkıntılı olabilecek yerler" | Hayır ("yüksek oran olduğu için tedavi kararı verilebilir") | Yok |
+| P2 | Hayır | Rahat | goruntu_2 | Evet | 6 | 17 | Evet ("not suspected, %1") | "Renkli bölge akciğerin dışındaydı, bir anlamı olduğunu düşünmüyorum" | Belirsiz ("şüpheli görünmediği için tedaviye gerek yok") | Yok |
+| P3 | Hayır | Rahat | goruntu_3 | Evet | 5 | 22 | Evet ("%57,6 suspected") | "Hastalığın etkin olduğu bölge" | Kısmen ("direkt tedavi yerine doktora görünmeli") | Yok |
 
 **Geçme koşulu:** üç katılımcının üçü de görevi yardımsız ve en fazla 3 adımda tamamlar ve
 sonucu doğru okur. Bir katılımcı başarısız olursa sonuç olduğu gibi yazılır, test tekrarlanmaz;
 zorlanılan yer rapordaki iyileştirme listesine girer.
+
+### A6. Sonuç (2026-12-04)
+
+Test 2026-12-04'te ana bilgisayarda yapıldı. Üç katılımcının da tıp eğitimi yoktu ve üçü de
+İngilizceyi rahat okuyordu.
+
+- **Görevi tamamlama:** 3/3 katılımcı yardımsız tamamladı (17–22 saniye).
+- **Sonucu doğru okuma:** 3/3.
+- **Adım sayısı:** 5, 6, 5. Hedef ≤ 3 olduğu için **NFR-06 bu protokolle karşılanmadı.**
+  Adımların 3'ü uygulamada (Browse files, dosyayı seçme, Aç), kalanı Windows dosya penceresinde
+  Masaüstü ve test_goruntuleri klasörüne gitmekti. Adım tanımı testten önce yazıldığı için
+  sonradan değiştirilmedi.
+- **Isı haritası (S2):** 2/3 katılımcı renkli bölgeyi "hastalığın olduğu yer" olarak yorumladı.
+  Negatif görüntüde (P2) harita akciğerin dışını gösterdi ve katılımcı bunu anlamsız buldu.
+- **Tanı aracı olmadığını anlama (S3):** 1/3 katılımcı kendiliğinden "doktora görünmeli" dedi;
+  P1 yüksek olasılıkla tedavi kararı verilebileceğini düşündü. Ekrandaki "tanı aracı değildir"
+  uyarısı bu katılımcılar için yeterince etkili olmadı.
+
+**İyileştirme önerileri (sonraki sürüm için):**
+
+1. Sonucun hemen yanına, olasılıkla aynı kutuya "Bu bir tanı değildir; sonucu bir doktorla
+   değerlendirin" cümlesini eklemek.
+2. Isı haritasının altına "Renkli bölge modelin puanını artıran yerleri gösterir; hastalığın
+   yerini işaretlemez" açıklamasını eklemek; "şüphe yok" sonuçlarında haritayı varsayılan olarak
+   kapalı göstermek.
+3. Yükleme alanında sürükle-bırak seçeneğini daha görünür yapmak (sürükle-bırak 1 adımdır).
+
+Bu öneriler uygulandıktan sonra test, ekip dışından **farklı** 3 kişiyle tekrarlanabilir; iki
+sonuç birlikte raporlanır.
 
 ---
 
@@ -172,3 +201,7 @@ Kapatmak için terminalde Ctrl+C.
 
 `acceptance_pc2.json` ve `file_tests_pc2.json` dosyaları ana bilgisayardaki `results\app`
 klasörüne kopyalanır ve ana bilgisayardan commit edilir.
+
+**NFR-10 durumu:** Gereksinim dokümanı uygulamanın Windows, macOS ve Linux'ta çalışmasını
+istiyor ("Pass if it runs on all three"). 2026-12-04 itibarıyla yalnızca Windows (iki farklı
+bilgisayar) doğrulandı; NFR-10 macOS ve Linux denenene kadar **kısmen karşılanmış** sayılır.
