@@ -3,7 +3,7 @@
 Bu dosya projenin ortak hafızasıdır. Yeni bir yapay zekâ oturumu, yeni bir ekip üyesi ya da danışman, projede neyin neden yapıldığını önce buradan okur.
 Her adımın sonunda güncellenir. Ayrıntılı sayılar `results/` altındaki dosyalardadır; bu dosya kararları, kuralları ve açık işleri özetler.
 
-Son güncelleme: 2026-12-04 NFR-10 ikinci bilgisayar testi sonrası (önceki: 2026-11-23 Streamlit arayüzü sonrası (Antigravity, Claude Sonnet ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
+Son güncelleme: 2026-12-04 arayüz değişiklikleri sonrası (önceki: 2026-12-04 NFR-10 ikinci bilgisayar testi sonrası; daha önce: 2026-11-23 Streamlit arayüzü sonrası (Antigravity, Claude Sonnet ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
 
 ---
 
@@ -184,13 +184,24 @@ Date: 2026-12-04. The repository was downloaded as a ZIP from GitHub onto a seco
 
 Results on the second computer: model SHA-256 verified; acceptance test 7/7 checks passed (max probability difference to notebook 09 = 0.0018, max pixel difference 0, 0 decision changes, peak distance 0 px, max analysis time 0.13 s); file test 38/38 files and 4/4 checks passed, probabilities identical to the main computer to 4 decimals; Streamlit interface opened and analysed a DICOM file (empty-heatmap and PA notes shown correctly).
 
-NFR-10: met on a second Windows computer (verified on Windows only, two computers). macOS ve Linux henüz test edilmedi; NFR-10 kısmen karşılandı. The requirements report defines NFR-10 as "runs on Windows, macOS and Linux; pass if it runs on all three".
+Second Windows computer: all tests passed. macOS ve Linux henüz test edilmedi; NFR-10 kısmen karşılandı. The requirements report defines NFR-10 as "runs on Windows, macOS and Linux; pass if it runs on all three".
 
 ## 6i. NFR-06 usability test
 
 Date: 2026-12-04. 3 people outside the team, none with medical training, all comfortable reading English. All 3 completed the task without help in 17–22 s and read the result correctly. Steps: 5, 6, 5 against a target of ≤ 3, so NFR-06 is NOT met under the counting rule written before the test (3 steps inside the app, the rest in the Windows file dialog).
 
 Findings: 2/3 read the heatmap as "where the disease is"; only 1/3 said on their own that a doctor is needed, and one thought a treatment decision could be made from a high probability. Details and three improvement proposals: docs/mvp_manual_tests.md, sections A5–A6.
+
+## 6j. Interface changes after the NFR-06 test
+
+- The sentence "This is not a diagnosis. Only a doctor can evaluate the image; do not base any treatment decision on this result." is now inside the result box.
+- A visible explanation under the heatmap says the coloured areas show what raised the score, do not mark where a disease is and can fall outside the lungs, with an extra sentence for 'not suspected' results.
+- The page text and upload label mention drag and drop.
+- The heatmap is still shown for every prediction (NFR-07).
+- Acceptance and file tests re-run after the change, results as printed:
+  - acceptance_test.py: PASS FR-03_preprocessing_matches_training, FR-04_probabilities_match, FR-06_decisions_match, FR-07_heatmap_for_every_image, FR-07_peak_matches_nb09, NFR-05_every_analysis_within_10s, NFR-08_repeat_runs_identical (7/7); max |prob diff| 0.00179, max pixel diff 0, seconds median 0.06, max 0.10.
+  - file_tests.py: PASS FR-01 accepted formats analysed (incl. warnings); PASS FR-02 bad files rejected with a message; PASS no crash on any file; PASS NFR-09 no file written (4/4).
+  - Only timing values differed in results/app/acceptance.json and file_tests.json, so they were restored and not committed.
 
 ## 7. TÜBİTAK 2209-A (2026, 1. dönem)
 

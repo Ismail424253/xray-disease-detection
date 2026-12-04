@@ -23,6 +23,10 @@ from app import inference as inf  # noqa: E402
 from app.checks import check_input  # noqa: E402
 
 NOTICE = "This is an academic prototype and not a medical diagnostic tool."  # FR-08, exact wording
+NOT_A_DIAGNOSIS = ("This is not a diagnosis. Only a doctor can evaluate the image; "
+                   "do not base any treatment decision on this result.")
+HEATMAP_MEANING = ("The coloured areas show which parts of the image raised the model's pneumonia score. "
+                   "They do not mark where a disease is, and they can fall outside the lungs.")
 METRICS_FILE = ROOT / "results" / "test" / "metrics.json"
 DISPLAY_MAX = 640  # pixels, longest side of the displayed images
 
@@ -119,7 +123,8 @@ with st.sidebar:
         about_panel()
 
 st.header("Pneumonia finding on chest X-rays")
-st.caption("Upload a chest radiograph. The probability, the decision and the heatmap appear below.")
+st.caption("Drag a chest radiograph file onto the box below, or click **Browse files** to choose it. "
+           "The probability, the decision and the heatmap appear below.")
 
 try:
     model = get_model()
@@ -127,7 +132,8 @@ except Exception as exc:  # missing file or wrong SHA-256
     st.error(f"The model could not be loaded: {exc}")
     st.stop()
 
-uploaded = st.file_uploader("Chest X-ray (PNG, JPEG or DICOM)", type=None, accept_multiple_files=False)
+uploaded = st.file_uploader("Chest X-ray (PNG, JPEG or DICOM) – drag and drop the file here",
+                            type=None, accept_multiple_files=False)
 if uploaded is None:
     st.stop()
 
@@ -161,10 +167,12 @@ col_res, col_orig, col_heat = st.columns([1.1, 1.45, 1.45], gap="medium")
 with col_res:
     st.metric("Pneumonia probability", pct(res.probability),
               help="Probability of a pneumonia (lung opacity) finding, as labelled in the RSNA dataset.")
+    # The "not a diagnosis" sentence sits inside the result box itself: in the NFR-06 usability test
+    # (docs/mvp_manual_tests.md, A6) the notice at the top of the page was not enough.
     if res.suspected:
-        st.error("**Finding suspected**")
+        st.error("**Finding suspected**\n\n" + NOT_A_DIAGNOSIS)
     else:
-        st.success("**Finding not suspected**")
+        st.success("**Finding not suspected**\n\n" + NOT_A_DIAGNOSIS)
     st.caption(f"Decision threshold: {pct(inf.THRESHOLD)} (chosen on the validation set).")
 with col_orig:
     st.image(fit(img), caption="Original image", width="stretch")
@@ -173,10 +181,15 @@ with col_heat:
         st.image(fit(img), caption="Grad-CAM heatmap (empty)", width="stretch")
         st.info("No region of this image increased the pneumonia score, so the heatmap is empty.")
     else:
+        # The heatmap is always shown (NFR-07); its meaning is explained under it, and more strongly
+        # when no finding is suspected (NFR-06 usability test, docs/mvp_manual_tests.md, A6).
         st.image(fit(overlay(img, res.heatmap)), caption="Grad-CAM heatmap over the original image",
                  width="stretch")
-        st.caption("Red and yellow areas raised the pneumonia score most. The heatmap is not a lesion outline "
-                   "and may highlight areas outside the lungs.")
+        if res.suspected:
+            st.info(HEATMAP_MEANING)
+        else:
+            st.info(HEATMAP_MEANING + " No finding was suspected, so the coloured areas raised the score "
+                    "only slightly and should not be read as a problem area.")
 
 if m and not res.suspected:
     c = m["classification"]
