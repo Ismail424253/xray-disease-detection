@@ -1,0 +1,4 @@
+participant,image,medical_training,reads_english,completed_without_help,steps,seconds,read_result_correctly,heatmap_read_as_disease_location,said_doctor_needed
+P1,goruntu_1,no,yes,yes,5,20,yes,yes,no
+P2,goruntu_2,no,yes,yes,6,17,yes,no,no
+P3,goruntu_3,no,yes,yes,5,22,yes,yes,yes

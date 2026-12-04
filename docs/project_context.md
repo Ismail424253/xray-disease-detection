@@ -176,11 +176,13 @@ Date: 2026-12-04. The repository was downloaded as a ZIP from GitHub onto a seco
 
 | Item | Main computer | Second computer |
 |---|---|---|
-| Computer | (main laptop) | ASUS ROG Strix G16 (G614JU), 16 GB RAM |
-| OS | Windows | Windows 11 Home Single Language 10.0.26300 |
-| CPU | | Intel Core i7-13650HX (CPU only, no GPU used) |
+| Computer | Game Garaj Slayer X7T-5060, 32 GB RAM | ASUS ROG Strix G16 (G614JU), 16 GB RAM |
+| OS | Windows 11 Pro 10.0.26200 | Windows 11 Home Single Language 10.0.26300 |
+| CPU | Intel Core i7-14650HX (CPU only, no GPU used) | Intel Core i7-13650HX (CPU only, no GPU used) |
 | Python | 3.12.0 | 3.15.2 |
 | torch | 2.15.0+cpu | 2.15.0+cpu |
+
+Both laptops have a dedicated GPU; the CPU build of PyTorch was used on both, so no GPU was involved.
 
 Results on the second computer: model SHA-256 verified; acceptance test 7/7 checks passed (max probability difference to notebook 09 = 0.0018, max pixel difference 0, 0 decision changes, peak distance 0 px, max analysis time 0.13 s); file test 38/38 files and 4/4 checks passed, probabilities identical to the main computer to 4 decimals; Streamlit interface opened and analysed a DICOM file (empty-heatmap and PA notes shown correctly).
 
@@ -188,7 +190,7 @@ Second Windows computer: all tests passed. macOS ve Linux henüz test edilmedi; 
 
 ## 6i. NFR-06 usability test
 
-Date: 2026-12-04. 3 people outside the team, none with medical training, all comfortable reading English. All 3 completed the task without help in 17–22 s and read the result correctly. Steps: 5, 6, 5 against a target of ≤ 3, so NFR-06 is NOT met under the counting rule written before the test (3 steps inside the app, the rest in the Windows file dialog).
+Date: 2026-12-04. 3 people outside the team, none with medical training, all comfortable reading English. All 3 completed the task without help in 17–22 s and read the result correctly. Steps: 5, 6, 5 against a target of ≤ 3, so NFR-06 is NOT met under the counting rule written before the test (3 steps inside the app, the rest in the Windows file dialog). The image given to P1 (goruntu_1, d57802e4…) belongs to a 14-year-old patient; the application showed its under-18 warning. An adult image will be used in the repeated test.
 
 Findings: 2/3 read the heatmap as "where the disease is"; only 1/3 said on their own that a doctor is needed, and one thought a treatment decision could be made from a high probability. Details and three improvement proposals: docs/mvp_manual_tests.md, sections A5–A6.
 
