@@ -67,9 +67,11 @@ The interface is a single page with a sidebar. Its elements are as follows. <!--
 - **"About the model" panel (FR-09).** A panel in the sidebar lists the model (DenseNet-121 with ImageNet initialisation, 384 × 384 input, file name and the first 12 hexadecimal characters of the SHA-256 hash), the training data (RSNA Pneumonia Detection Challenge [@shih2019rsna], split by patient), the decision threshold and how it was chosen, an explanation of the heatmap, and the test-set results read from `results/test/metrics.json`: AUROC, sensitivity and specificity with 95% confidence intervals, the sensitivity and specificity on AP and PA images, and a statement that the sensitivity target in the requirements report was not met on the test set.
 - **File information.** An expandable section shows the metadata that were read from the file and the view that was used for the notes above.
 
-TODO(figure): screenshot of the interface with a 'finding suspected' result (adult AP image).
+![The interface after the analysis of an AP image from the acceptance sample with a pneumonia label. The probability is 73.4% and the decision is 'finding suspected'; the result box contains the sentence that the result is not a diagnosis. The heatmap is shown next to the original image, with the explanation of its meaning below it.](../../results/app/fig_app_suspected.jpg)
+<!-- source: results/app/acceptance.json (per_image, patientId a93bed75-231d-47cc-a21e-9a70c0d072b2) -->
 
-TODO(figure): screenshot of the interface with a 'finding not suspected' result on a PA image.
+![The interface after the analysis of a PA image from the acceptance sample without a pneumonia label. The probability is 1.0% and the decision is 'finding not suspected'. The hottest area of the heatmap lies at the lower left edge of the image, outside the body; the explanation below the heatmap states that for a 'not suspected' result such areas should not be read as a problem area. The note below the images states that a 'not suspected' result on a PA image is less reliable.](../../results/app/fig_app_not_suspected.jpg)
+<!-- source: results/app/acceptance.json (per_image, patientId fe88e494-9645-40b5-bcad-670b8426c9a0) -->
 
 ## Verification
 
