@@ -79,7 +79,7 @@ def check_input(img: np.ndarray, meta: dict, data: bytes) -> CheckResult:
         age = _age_in_years(meta.get("PatientAge"))
 
         if modality and modality not in ACCEPTED_MODALITIES:
-            r.errors.append(f"The DICOM modality is '{modality}'. Only radiographs (CR, DX) are supported.")
+            r.errors.append(f"The DICOM modality is '{modality}'. Only radiographs (CR, DX, DR) are supported.")
         elif not modality:
             r.warnings.append("The DICOM file has no modality tag; it could not be confirmed to be a radiograph.")
 
