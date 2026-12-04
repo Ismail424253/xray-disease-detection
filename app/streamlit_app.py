@@ -123,7 +123,7 @@ with st.sidebar:
         about_panel()
 
 st.header("Pneumonia finding on chest X-rays")
-st.caption("Drag a chest radiograph file onto the box below, or click **Browse files** to choose it. "
+st.caption("Drag a chest radiograph file onto the box below, or click **Upload** to choose it. "
            "The probability, the decision and the heatmap appear below.")
 
 try:

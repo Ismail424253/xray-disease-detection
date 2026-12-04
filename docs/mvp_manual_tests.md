@@ -19,7 +19,7 @@ yükleyip sonucu kendi başına okuyup okuyamadığı ve bunun kaç adımda oldu
   teste başlamadan kontrol edin; farklıysa bu satırı ona göre düzeltin.
 - **Adım** = kullanıcının yaptığı bir eylem: bir düğmeye tıklamak, bir dosya seçmek, dosya
   penceresinde "Aç"a basmak, sürükleyip bırakmak. Sayfayı kaydırmak ve okumak adım sayılmaz.
-- Beklenen yol: (1) "Browse files" düğmesine tıklamak, (2) dosyayı seçmek, (3) "Aç"a basmak.
+- Beklenen yol: (1) "Upload" düğmesine tıklamak, (2) dosyayı seçmek, (3) "Aç"a basmak.
   Sonuç kendiliğinden gelir. Dosyayı sürükleyip bırakan kişi için bu 1 adımdır.
 
 ### A2. Katılımcılar ve gizlilik
@@ -88,7 +88,7 @@ Test 2026-12-04'te ana bilgisayarda yapıldı. Üç katılımcının da tıp eğ
 - **Görevi tamamlama:** 3/3 katılımcı yardımsız tamamladı (17–22 saniye).
 - **Sonucu doğru okuma:** 3/3.
 - **Adım sayısı:** 5, 6, 5. Hedef ≤ 3 olduğu için **NFR-06 bu protokolle karşılanmadı.**
-  Adımların 3'ü uygulamada (Browse files, dosyayı seçme, Aç), kalanı Windows dosya penceresinde
+  Adımların 3'ü uygulamada (Upload, dosyayı seçme, Aç), kalanı Windows dosya penceresinde
   Masaüstü ve test_goruntuleri klasörüne gitmekti. Adım tanımı testten önce yazıldığı için
   sonradan değiştirilmedi.
 - **Isı haritası (S2):** 2/3 katılımcı renkli bölgeyi "hastalığın olduğu yer" olarak yorumladı.
