@@ -3,7 +3,7 @@
 Bu dosya projenin ortak hafızasıdır. Yeni bir yapay zekâ oturumu, yeni bir ekip üyesi ya da danışman, projede neyin neden yapıldığını önce buradan okur.
 Her adımın sonunda güncellenir. Ayrıntılı sayılar `results/` altındaki dosyalardadır; bu dosya kararları, kuralları ve açık işleri özetler.
 
-Son güncelleme: 2026-11-23 Streamlit arayüzü sonrası (Antigravity, Claude Sonnet ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
+Son güncelleme: 2026-12-04 NFR-10 ikinci bilgisayar testi sonrası (önceki: 2026-11-23 Streamlit arayüzü sonrası (Antigravity, Claude Sonnet ile hazırlandı, Muhammed İsmail Ketenci tarafından kontrol edilecek)
 
 ---
 
@@ -169,6 +169,22 @@ Ortak ayarlar: DenseNet-121 + ReLU + ortalama havuzlama + tek çıkışlı doğr
   - PASS  FR-02 bad files rejected with a message
   - PASS  no crash on any file
   - PASS  NFR-09 no file written
+
+## 6h. NFR-10 second computer test
+
+Date: 2026-12-04. The repository was downloaded as a ZIP from GitHub onto a second laptop and installed from scratch with requirements-app.txt (no files copied except the model and data/acceptance).
+
+| Item | Main computer | Second computer |
+|---|---|---|
+| Computer | (main laptop) | ASUS ROG Strix G16 (G614JU), 16 GB RAM |
+| OS | Windows | Windows 11 Home Single Language 10.0.26300 |
+| CPU | | Intel Core i7-13650HX (CPU only, no GPU used) |
+| Python | 3.12.0 | 3.15.2 |
+| torch | 2.15.0+cpu | 2.15.0+cpu |
+
+Results on the second computer: model SHA-256 verified; acceptance test 7/7 checks passed (max probability difference to notebook 09 = 0.0018, max pixel difference 0, 0 decision changes, peak distance 0 px, max analysis time 0.13 s); file test 38/38 files and 4/4 checks passed, probabilities identical to the main computer to 4 decimals; Streamlit interface opened and analysed a DICOM file (empty-heatmap and PA notes shown correctly).
+
+NFR-10: met on a second Windows computer. Not tested on macOS or Linux.
 
 ## 7. TÜBİTAK 2209-A (2026, 1. dönem)
 
